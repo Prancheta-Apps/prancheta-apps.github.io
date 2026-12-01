@@ -262,6 +262,10 @@ a.doc-brand { display: flex; align-items: center; gap: 10px; }
 
 .post .cta .button { color: var(--ink); background: var(--yellow); }
 
+.cta .cta-actions { flex: 0 0 auto; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+
+.post .cta .button-outline { color: #ffffff; background: transparent; border: 2px solid var(--yellow); }
+
 .tool { margin: 24px 0; padding: 20px; border-radius: 18px; background: var(--card); box-shadow: 0 6px 24px rgba(0, 60, 20, 0.1); }
 
 .tool h3 { margin-top: 0; }

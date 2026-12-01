@@ -11,6 +11,7 @@ const apps = {
     name: 'Tabela de Futebol',
     icon: 'tabela-de-futebol.png',
     id: 'com.prancheta.tabeladefutebol',
+    iosId: '6841417165',
     pitch: 'Cadastre os times, o app monta os jogos e a classificação sai sozinha a cada placar. Mata-mata, grupos, artilharia e PDF para o grupo.',
   },
   quadro: {
@@ -162,13 +163,19 @@ for (const p of posts) {
     });
   }
   const app = apps[p.app];
+  const ctaButtons = app.iosId
+    ? `<div class="cta-actions">
+            <a class="button" href="${playLink(p.app, p.slug)}" target="_blank" rel="noopener">Google Play</a>
+            <a class="button button-outline" href="https://apps.apple.com/app/id${app.iosId}" target="_blank" rel="noopener">App Store</a>
+          </div>`
+    : `<a class="button" href="${playLink(p.app, p.slug)}" target="_blank" rel="noopener">Baixar grátis</a>`;
   const cta = `<aside class="cta">
           <img src="../../assets/${app.icon}" alt="" width="72" height="72" loading="lazy" />
           <div>
             <strong>${app.name}</strong>
             <p>${app.pitch}</p>
           </div>
-          <a class="button" href="${playLink(p.app, p.slug)}" target="_blank" rel="noopener">Baixar grátis</a>
+          ${ctaButtons}
         </aside>`;
   const faq = p.faq?.length
     ? `<section class="faq">
