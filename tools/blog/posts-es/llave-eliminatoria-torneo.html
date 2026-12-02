@@ -1,0 +1,121 @@
+<!--
+{
+  "key": "chaveamento-mata-mata",
+  "title": "Llave eliminatoria: generador para 4 a 32 equipos",
+  "h1": "Llave eliminatoria de torneo: cómo armarla con cualquier número de equipos",
+  "description": "Genera la llave de eliminación directa gratis con 6, 10, 12 o cualquier cantidad de equipos. Entiende los pases directos (bye), cabezas de serie y el cruce 1.º vs último.",
+  "lead": "Con 8 o 16 equipos la llave se arma sola. Con 6, 10 o 12, alguien tiene que pasar directo, y ahí es donde suelen empezar las peleas. Mira la regla y genera la tuya.",
+  "tag": "Torneo",
+  "app": "tabela",
+  "date": "2026-11-27",
+  "order": 10,
+  "minutes": 5,
+  "keywords": ["llave eliminatoria", "generador de llaves torneo", "eliminación directa 6 equipos", "llave de 12 equipos", "cuadro eliminatorio fútbol", "cabeza de serie"],
+  "related": ["cuantos-partidos-tiene-un-torneo", "reglamento-torneo-futbol-amateur"],
+  "faq": [
+    {"q": "¿Cómo armar una llave eliminatoria con 6 equipos?", "a": "Completa hasta 8 (la siguiente potencia de 2). Faltan 2, así que los 2 mejores equipos pasan directo a semifinales y los otros 4 juegan la primera ronda: 3.º vs 6.º y 4.º vs 5.º."},
+    {"q": "¿Qué es un bye en una llave de torneo?", "a": "Es cuando un equipo avanza a la siguiente ronda sin jugar porque el número de equipos no cierra el cuadro. Los pases directos van a los cabezas de serie, por lo general los de mejor campaña."},
+    {"q": "¿Por qué el 1.º enfrenta al último en la eliminatoria?", "a": "Para premiar la campaña y evitar que los dos mejores se crucen demasiado pronto. En una llave bien armada, el 1.º y el 2.º solo pueden encontrarse en la final."}
+  ]
+}
+-->
+<section class="tool" id="gerador">
+          <h3>Generador de llave eliminatoria</h3>
+          <form id="ch" onsubmit="return false">
+            <label>Equipos en orden de campaña o nivel (el primero es el cabeza de serie 1)
+              <textarea id="h-times" spellcheck="false">Atlético Plaza
+Deportivo Sur
+Estrella del Norte
+Juventud FC
+Amigos FC
+Unión del Barrio</textarea>
+            </label>
+            <div class="row" style="margin-top:12px">
+              <label class="check"><input id="h-sorteio" type="checkbox" /> Sortear en lugar de usar el orden</label>
+            </div>
+            <button type="button" id="h-print">Imprimir</button>
+          </form>
+          <div class="result" id="h-out" aria-live="polite"></div>
+        </section>
+        <script>
+          (() => {
+            const $ = (id) => document.getElementById(id);
+            const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+            const nomeFase = (k) => ({ 1: 'Final', 2: 'Semifinales', 4: 'Cuartos de final', 8: 'Octavos de final', 16: 'Dieciseisavos de final', 32: 'Treintaidosavos' })[k];
+            function ordem(size) {
+              let o = [1];
+              while (o.length < size) { const m = o.length * 2 + 1; o = o.flatMap((s) => [s, m - s]); }
+              return o;
+            }
+            let embaralhado = null;
+            function gerar() {
+              let ts = [...new Set($('h-times').value.split('\n').map((s) => s.trim()).filter(Boolean))].slice(0, 64);
+              if (ts.length < 2) { $('h-out').innerHTML = '<p class="tip">Escribe al menos 2 equipos.</p>'; return; }
+              if ($('h-sorteio').checked) {
+                if (!embaralhado || embaralhado.length !== ts.length) embaralhado = ts.map((_, i) => i).sort(() => Math.random() - 0.5);
+                ts = embaralhado.map((i) => ts[i]);
+              } else embaralhado = null;
+              const size = 2 ** Math.ceil(Math.log2(ts.length));
+              const seeds = ordem(size).map((s) => (s <= ts.length ? ts[s - 1] : null));
+              let atual = [];
+              for (let i = 0; i < size; i += 2) atual.push([seeds[i], seeds[i + 1]]);
+              const fases = [];
+              let jogo = 0;
+              const primeira = [];
+              const prox = atual.map(([a, b]) => {
+                if (a && b) { jogo++; primeira.push(`<li>P${jogo}: ${esc(a)} vs ${esc(b)}</li>`); return `Gan. P${jogo}`; }
+                const quem = a || b;
+                primeira.push(`<li class="bye">${esc(quem)} pasa directo</li>`);
+                return esc(quem);
+              });
+              fases.push([nomeFase(size / 2), primeira]);
+              let lista = prox;
+              while (lista.length > 1) {
+                const itens = [], seguinte = [];
+                for (let i = 0; i < lista.length; i += 2) { jogo++; itens.push(`<li>P${jogo}: ${lista[i]} vs ${lista[i + 1]}</li>`); seguinte.push(`Gan. P${jogo}`); }
+                fases.push([nomeFase(lista.length / 2), itens]);
+                lista = seguinte;
+              }
+              const byes = size - ts.length;
+              $('h-out').innerHTML = `<p><strong>${ts.length} equipos, ${ts.length - 1} partidos${byes ? `, ${byes} pasa${byes > 1 ? 'n' : ''} directo de la 1.ª ronda` : ''}.</strong></p><div class="rounds">${fases.map(([n, li]) => `<div class="round"><b>${n}</b><ul>${li.join('')}</ul></div>`).join('')}</div>`;
+            }
+            $('ch').addEventListener('input', gerar);
+            $('h-print').addEventListener('click', () => { document.body.classList.add('print-rounds'); window.print(); });
+            window.addEventListener('afterprint', () => document.body.classList.remove('print-rounds'));
+            gerar();
+          })();
+        </script>
+
+        <h2>La regla de oro: potencia de 2</h2>
+        <p>Una eliminatoria cierra perfecto cuando el número de equipos es <strong>4, 8, 16 o 32</strong>. Con cualquier otro número, completa hasta la siguiente potencia de 2: la diferencia es la cantidad de equipos que <strong>pasan directo</strong> de la primera ronda (el famoso <em>bye</em>).</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th class="num">Equipos</th><th class="num">Cuadro de</th><th class="num">Pasan directo</th><th class="num">Partidos en 1.ª ronda</th></tr></thead>
+            <tbody>
+              <tr><td class="num">5</td><td class="num">8</td><td class="num">3</td><td class="num">1</td></tr>
+              <tr><td class="num">6</td><td class="num">8</td><td class="num">2</td><td class="num">2</td></tr>
+              <tr><td class="num">7</td><td class="num">8</td><td class="num">1</td><td class="num">3</td></tr>
+              <tr><td class="num">10</td><td class="num">16</td><td class="num">6</td><td class="num">2</td></tr>
+              <tr><td class="num">12</td><td class="num">16</td><td class="num">4</td><td class="num">4</td></tr>
+              <tr><td class="num">20</td><td class="num">32</td><td class="num">12</td><td class="num">4</td></tr>
+              <tr><td class="num">24</td><td class="num">32</td><td class="num">8</td><td class="num">8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Quienes pasan directo son los <strong>cabezas de serie</strong>: los de mejor campaña en la fase anterior, los campeones de la edición pasada o, si no hay criterio previo, los sorteados.</p>
+
+        <h2>Cruce: 1.º contra el último</h2>
+        <p>En una llave bien armada, el 1.º clasificado enfrenta al peor clasificado, el 2.º al penúltimo, y así sucesivamente. Además, el 1.º y el 2.º quedan en lados opuestos del cuadro, de modo que <strong>solo pueden encontrarse en la final</strong>. Con 8 equipos, los cruces quedan:</p>
+        <ul>
+          <li>Lado A: 1.º vs 8.º y 4.º vs 5.º</li>
+          <li>Lado B: 2.º vs 7.º y 3.º vs 6.º</li>
+        </ul>
+        <p>Es la misma lógica de los cuadros de tenis y de la NBA. El generador de arriba lo arma así automáticamente.</p>
+
+        <h2>¿Sorteo o campaña?</h2>
+        <p>Si la eliminatoria viene después de una fase de grupos o de liga, usa la campaña: es el premio para quien jugó mejor. Si es un torneo relámpago de un solo día sin fase previa, sortea —preferiblemente delante de todos.</p>
+
+        {{cta}}
+
+        <h2>Empate en la eliminatoria</h2>
+        <p>Deja claro en el <a href="../reglamento-torneo-futbol-amateur/">reglamento</a> qué ocurre si hay empate: penales directos, prórroga o ventaja para el equipo de mejor campaña. Y si es a ida y vuelta, si cuenta la diferencia de gol acumulada. Para saber cuántos partidos tendrá el torneo completo, usa la <a href="../cuantos-partidos-tiene-un-torneo/">calculadora de partidos</a>.</p>

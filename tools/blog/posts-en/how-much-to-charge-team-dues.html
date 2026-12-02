@@ -1,0 +1,97 @@
+<!--
+{
+  "key": "mensalidade-da-pelada",
+  "title": "Team dues calculator: how much to charge for pickup soccer",
+  "h1": "Team dues for pickup soccer: how much to charge and track without headaches",
+  "description": "Calculate fair monthly dues for your pickup game or amateur club, choose between regulars and drop-ins and collect smoothly. With a calculator and group chat template.",
+  "lead": "Every pickup group has one hero who books the field, buys the balls and chases everyone for money. If that is you, this guide helps you set a fair fee and stop covering other people's tabs.",
+  "tag": "Team Fund",
+  "app": "caixa",
+  "date": "2026-11-27",
+  "order": 4,
+  "minutes": 5,
+  "keywords": ["team dues calculator", "pickup soccer fees", "sports club treasurer", "how to collect team dues", "split pitch rental cost"],
+  "related": ["futsal-formations-explained", "how-many-games-in-a-tournament"],
+  "faq": [
+    {"q": "How do you calculate monthly team dues?", "a": "Add up all monthly costs (pitch rental, balls, bibs, water), include a 10% to 20% buffer and divide by the number of paying players. If goalkeepers play free, leave them out of the divisor."},
+    {"q": "Is monthly or pay-per-game better?", "a": "Monthly dues give steady cash to pay pitch invoices up front. Pay-per-game feels fairer for occasional players. Most long-running groups mix both: regulars pay monthly, and drop-ins pay a higher per-game rate."},
+    {"q": "How do you handle players who forget to pay?", "a": "Set one clear rule early—for example, anyone more than one cycle behind goes to the waitlist. Posting the list of who has already paid in the group chat usually nudges everyone else without awkward DMs."},
+    {"q": "Should goalkeepers pay dues?", "a": "Up to the group. Many pickup games let regular keepers play free because reliable keepers are hard to find, as long as everyone agrees upfront."}
+  ]
+}
+-->
+<h2>Step 1: add up the real monthly cost</h2>
+        <p>Before naming a number, list every cost your group actually pays. Most organizers forget small recurring items and slowly lose money:</p>
+        <ul>
+          <li><strong>Field or court rental:</strong> the main cost, usually billed per hour or per block.</li>
+          <li><strong>Gear:</strong> replacement balls every few months, bibs/pinnies, a pump.</li>
+          <li><strong>Extras:</strong> water, ice, basic first-aid kit, referee fees if you hire one.</li>
+          <li><strong>Buffer:</strong> 10% to 20% extra for the holiday month when half the group travels and the venue still charges full price.</li>
+        </ul>
+
+        <section class="tool" id="calculadora">
+          <h3>Team dues calculator</h3>
+          <form id="cx" onsubmit="return false">
+            <div class="row">
+              <label>Pitch rental per game ($)<input id="x-quadra" type="number" min="0" step="5" value="100" inputmode="decimal" /></label>
+              <label>Games per month<input id="x-jogos" type="number" min="1" max="31" value="4" inputmode="numeric" /></label>
+              <label>Other monthly costs ($)<input id="x-extra" type="number" min="0" step="5" value="20" inputmode="decimal" /></label>
+            </div>
+            <div class="row">
+              <label>Paying players<input id="x-pagantes" type="number" min="1" max="200" value="16" inputmode="numeric" /></label>
+              <label>Buffer (%)<input id="x-reserva" type="number" min="0" max="100" value="15" inputmode="numeric" /></label>
+            </div>
+          </form>
+          <div class="result" id="x-out" aria-live="polite"></div>
+        </section>
+        <script>
+          (() => {
+            const $ = (id) => document.getElementById(id);
+            const num = (id) => Math.max(0, parseFloat($(id).value) || 0);
+            const usd = (v) => v.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+            const stat = (v, t) => `<div class="stat"><b>${v}</b><span>${t}</span></div>`;
+            function calc() {
+              const jogos = Math.max(1, num('x-jogos'));
+              const pag = Math.max(1, num('x-pagantes'));
+              const custo = num('x-quadra') * jogos + num('x-extra');
+              const total = custo * (1 + num('x-reserva') / 100);
+              const mensal = Math.ceil(total / pag);
+              const avulso = Math.ceil((custo / jogos / pag) * 1.3);
+              $('x-out').innerHTML = `<div class="stats">${stat(usd(custo), 'monthly cost')}${stat(usd(mensal), 'monthly dues per player')}${stat(usd(avulso), 'suggested drop-in fee')}</div><p class="tip">Monthly dues include your buffer and round up to a clean number. The drop-in rate is ~30% higher per game to reward regulars who guarantee the pitch every month.</p>`;
+            }
+            $('cx').addEventListener('input', calc);
+            calc();
+          })();
+        </script>
+
+        <h2>Step 2: monthly, per game, or hybrid</h2>
+        <p>There is no single right answer—what works is the model everyone understands:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Model</th><th>Best for</th><th>Watch out for</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Fixed monthly dues</strong></td><td>Core group that plays every week</td><td>Players who miss games feel overcharged</td></tr>
+              <tr><td><strong>Pay-per-game</strong></td><td>Rotating crowd of players</td><td>Low-turnout nights leave a shortfall</td></tr>
+              <tr><td><strong>Hybrid</strong></td><td>Regulars + occasional drop-ins</td><td>Two lists to track</td></tr>
+              <tr><td><strong>Weekly or biweekly</strong></td><td>Groups that prefer smaller chunks</td><td>More frequent reminders</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Agree on exceptions too: free goalkeeper, discount for whoever brings the balls, or half-rate for someone who only plays half the session. Anything works once it is out in the open.</p>
+
+        <h2>Step 3: collect without feeling like a debt collector</h2>
+        <p>What burns organizers out is chasing people one by one in private messages. Three simple habits fix most of it:</p>
+        <ol>
+          <li><strong>Fixed due date.</strong> "Due by the 5th" beats "whenever you can."</li>
+          <li><strong>Public paid list.</strong> Post who <em>has</em> paid in the group chat rather than calling out who has not. People spot their missing name on their own.</li>
+          <li><strong>Monthly transparency.</strong> Once a month, share total collected, total spent and the remaining balance. Nobody minds paying when they see where the money goes.</li>
+        </ol>
+        <div class="tip">
+          <p><strong>Group chat template:</strong></p>
+          <p>⚽ Team Fund — November<br />✅ Paid: Alex, Ben, Chris, Sam, Marco (5 of 16)<br />💰 Dues: $30 · Due by Nov 5<br />📊 Fund balance: $64</p>
+        </div>
+
+        {{cta}}
+
+        <h2>Spreadsheet or app?</h2>
+        <p>A spreadsheet works until one player pays two months ahead, another pays half, the keeper is exempt and two guests paid cash for one night. A dedicated team fund app tracks each player and builds a ready-to-share payment summary image in one tap.</p>

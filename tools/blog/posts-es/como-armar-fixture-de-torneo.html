@@ -1,0 +1,118 @@
+<!--
+{
+  "key": "como-montar-tabela-de-jogos-do-campeonato",
+  "title": "Cómo armar el fixture de un torneo (generador gratis)",
+  "h1": "Cómo armar el fixture de un torneo de fútbol, fecha por fecha",
+  "description": "Genera el fixture de tu torneo gratis: escribe los equipos y obtén todas las fechas. Aprende el método de rotación, la fecha libre y la localía.",
+  "lead": "Armar el fixture en un cuaderno parece fácil hasta que el tercer equipo aparece dos veces en la misma fecha. Existe un método sencillo que nunca falla, y un generador aquí abajo que lo hace solo.",
+  "tag": "Torneo",
+  "app": "tabela",
+  "date": "2026-11-27",
+  "order": 2,
+  "minutes": 6,
+  "keywords": ["cómo armar un fixture", "generador de fixture", "fixture todos contra todos", "calendario de torneo de fútbol", "fixture para imprimir"],
+  "related": ["cuantos-partidos-tiene-un-torneo", "criterios-de-desempate-en-futbol"],
+  "faq": [
+    {"q": "¿Cómo armar un fixture con número impar de equipos?", "a": "Agrega un equipo ficticio llamado Libre y arma el fixture normalmente. Quien se cruce con Libre descansa esa fecha. Con 5 equipos, por ejemplo, cada uno descansa una vez en 5 fechas."},
+    {"q": "¿Cómo sortear el fixture?", "a": "Sortea el orden de los equipos antes de aplicar la rotación. La posición sorteada define los cruces de cada fecha, y el método garantiza que nadie repita rival."},
+    {"q": "¿Cómo armar la segunda rueda (vuelta)?", "a": "Repite las fechas de la primera rueda en el mismo orden invirtiendo la localía: quien fue local en la ida pasa a ser visitante en la vuelta."},
+    {"q": "¿Puedo imprimir el fixture generado?", "a": "Sí. Genera las fechas y pulsa el botón Imprimir. La página oculta el resto del sitio al imprimir y deja solo los partidos."}
+  ]
+}
+-->
+<section class="tool" id="gerador">
+          <h3>Generador de fixture de torneo</h3>
+          <form id="gen" onsubmit="return false">
+            <label>Equipos (uno por línea)
+              <textarea id="g-times" spellcheck="false">Atlético Plaza
+Deportivo Sur
+Estrella del Norte
+Juventud FC
+Amigos FC
+Unión del Barrio</textarea>
+            </label>
+            <div class="row" style="margin-top:12px">
+              <label class="check"><input id="g-volta" type="checkbox" /> Ida y vuelta</label>
+              <label class="check"><input id="g-sorteio" type="checkbox" /> Sortear el orden</label>
+            </div>
+            <button type="button" id="g-print">Imprimir</button>
+          </form>
+          <div class="result" id="g-out" aria-live="polite"></div>
+        </section>
+        <script>
+          (() => {
+            const $ = (id) => document.getElementById(id);
+            const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+            let ordem = null;
+            function rodizio(nomes) {
+              const t = nomes.slice();
+              if (t.length % 2) t.push(null);
+              const n = t.length, rodadas = [];
+              for (let r = 0; r < n - 1; r++) {
+                const jogos = [];
+                for (let i = 0; i < n / 2; i++) {
+                  let a = t[i], b = t[n - 1 - i];
+                  if (i === 0 && r % 2) [a, b] = [b, a];
+                  jogos.push([a, b]);
+                }
+                rodadas.push(jogos);
+                t.splice(1, 0, t.pop());
+              }
+              return rodadas;
+            }
+            function gerar() {
+              let nomes = $('g-times').value.split('\n').map((s) => s.trim()).filter(Boolean);
+              nomes = [...new Set(nomes)].slice(0, 40);
+              if (nomes.length < 2) { $('g-out').innerHTML = '<p class="tip">Escribe al menos 2 equipos.</p>'; return; }
+              if ($('g-sorteio').checked) {
+                if (!ordem || ordem.length !== nomes.length) ordem = nomes.map((_, i) => i).sort(() => Math.random() - 0.5);
+                nomes = ordem.map((i) => nomes[i]);
+              } else ordem = null;
+              let rodadas = rodizio(nomes);
+              if ($('g-volta').checked) rodadas = rodadas.concat(rodadas.map((js) => js.map(([a, b]) => [b, a])));
+              const total = rodadas.reduce((s, js) => s + js.filter(([a, b]) => a && b).length, 0);
+              $('g-out').innerHTML = `<p><strong>${nomes.length} equipos, ${rodadas.length} fechas, ${total} partidos.</strong></p><div class="rounds">${rodadas.map((js, i) => `<div class="round"><b>Fecha ${i + 1}</b><ul>${js.map(([a, b]) => a && b ? `<li>${esc(a)} vs ${esc(b)}</li>` : `<li class="bye">Libre: ${esc(a || b)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+            }
+            $('gen').addEventListener('input', gerar);
+            $('g-print').addEventListener('click', () => { document.body.classList.add('print-rounds'); window.print(); });
+            window.addEventListener('afterprint', () => document.body.classList.remove('print-rounds'));
+            gerar();
+          })();
+        </script>
+
+        <h2>El método de rotación (el mismo de las federaciones)</h2>
+        <p>La forma más usada para armar un fixture todos contra todos se llama <strong>método del polígono</strong> o sistema Berger. Garantiza tres cosas que a mano cuestan mucho: todos juegan contra todos, nadie juega dos veces en la misma fecha y nadie repite rival.</p>
+        <h3>Paso a paso con 6 equipos</h3>
+        <ol>
+          <li>Numera los equipos del 1 al 6 y escríbelos en dos filas: 1, 2, 3 arriba y 6, 5, 4 abajo.</li>
+          <li>Los de arriba juegan contra los de abajo: 1 vs 6, 2 vs 5, 3 vs 4. Esa es la Fecha 1.</li>
+          <li>El equipo 1 queda fijo. Todos los demás giran un lugar en sentido horario.</li>
+          <li>Lee los nuevos cruces. Repite hasta completar 5 fechas (número de equipos menos uno).</li>
+        </ol>
+        <p>Con los equipos del ejemplo del generador, el resultado queda así:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Fecha</th><th>Partidos</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Atlético Plaza vs Unión del Barrio · Deportivo Sur vs Amigos FC · Estrella del Norte vs Juventud FC</td></tr>
+              <tr><td>2</td><td>Amigos FC vs Atlético Plaza · Unión del Barrio vs Juventud FC · Deportivo Sur vs Estrella del Norte</td></tr>
+              <tr><td>3</td><td>Atlético Plaza vs Juventud FC · Amigos FC vs Estrella del Norte · Unión del Barrio vs Deportivo Sur</td></tr>
+              <tr><td>4</td><td>Estrella del Norte vs Atlético Plaza · Juventud FC vs Deportivo Sur · Amigos FC vs Unión del Barrio</td></tr>
+              <tr><td>5</td><td>Atlético Plaza vs Deportivo Sur · Estrella del Norte vs Unión del Barrio · Juventud FC vs Amigos FC</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Son 15 partidos, exactamente lo que prevé la fórmula de <a href="../cuantos-partidos-tiene-un-torneo/">cuántos partidos tiene un torneo</a> para 6 equipos.</p>
+
+        <h2>Número impar de equipos: la fecha libre</h2>
+        <p>Con 5, 7 o 9 equipos, agrega un equipo imaginario llamado <strong>Libre</strong> y arma el fixture normalmente. Quien "enfrenta" a Libre descansa en esa fecha. Cada equipo descansa exactamente una vez por rueda, y el torneo suma una fecha más.</p>
+
+        <h2>Localía y segunda rueda</h2>
+        <p>La rotación ya alterna la localía del equipo fijo para que no juegue siempre en casa. Si el torneo tiene ida y vuelta, repite las fechas en el mismo orden e invierte la localía: quien fue local en la ida pasa a visitante en la vuelta.</p>
+        <div class="tip">Consejo de organizador: deja los partidos más esperados (los clásicos del barrio) para las últimas fechas. El torneo llega vivo al cierre y el público acompaña.</div>
+
+        {{cta}}
+
+        <h2>Después del fixture viene la parte pesada</h2>
+        <p>Generar los cruces es solo el comienzo. Durante el torneo tendrás que cargar resultados, actualizar la tabla de posiciones, calcular diferencia de gol, resolver empates y enviarlo todo al grupo de WhatsApp cada semana. Ahí es donde el cuaderno suele fallar y empiezan las discusiones.</p>
+        <p>Antes del primer partido, deja por escrito en el reglamento el orden de los <a href="../criterios-de-desempate-en-futbol/">criterios de desempate</a>. Eso evita la mitad de los reclamos.</p>

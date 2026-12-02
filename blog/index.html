@@ -7,6 +7,10 @@
     <title>Blog da Prancheta: campeonato, pelada e tática</title>
     <meta name="description" content="Guias práticos para quem organiza campeonato, pelada e time amador: tabela de jogos, desempate, mensalidade e esquemas táticos." />
     <link rel="canonical" href="https://prancheta.cloud/blog/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/" />
+    <link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/" />
+    <link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/" />
+    <link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://prancheta.cloud/blog/" />
     <meta property="og:title" content="Blog da Prancheta: campeonato, pelada e tática" />
@@ -25,10 +29,19 @@
   <body>
     <header class="doc-header">
       <a class="doc-brand" href="../"><img src="../assets/logo.png" alt="" width="40" height="40" />Prancheta <span>Apps</span></a>
+      <div class="header-right">
       <nav class="top-nav" aria-label="Principal">
         <a href="../">Apps</a>
-        <a href="../blog/" aria-current="page">Blog</a>
+        <a href="./" aria-current="page">Blog</a>
       </nav>
+      <label class="lang-picker" aria-label="Idioma / Language">
+        <select onchange="if (this.value) location.href = this.value">
+          <option value="" selected>🇧🇷 Português</option>
+          <option value="../en/blog/">🇬🇧 English</option>
+          <option value="../es/blog/">🇪🇸 Español</option>
+        </select>
+      </label>
+      </div>
     </header>
     <main>
       <section class="blog-hero">
@@ -174,7 +187,7 @@
       </ul>
     </main>
     <footer class="footer">
-      <a href="../blog/">Blog</a>
+      <a href="./">Blog</a>
       <a href="../termos/">Termos e privacidade</a>
       <a href="mailto:contato@prancheta.cloud">Contato</a>
       <span>© 2026 Prancheta Apps. Todos os direitos reservados.</span>

@@ -29,6 +29,8 @@
   <body>
     <header class="doc-header">
       <h1 class="doc-brand"><img src="../assets/logo.png" alt="" width="40" height="40" />Prancheta <span>Apps</span></h1>
+      <div class="header-right">
+      <nav class="top-nav" aria-label="Principal"><a href="blog/">Blog</a></nav>
       <label class="lang-picker" aria-label="Idioma / Language">
         <select onchange="if (this.value) location.href = this.value">
           <option value="../">🇧🇷 Português</option>
@@ -39,6 +41,7 @@
           <option value="../de/">🇩🇪 Deutsch</option>
         </select>
       </label>
+      </div>
     </header>
     <main>
       <section id="apps" class="section">
@@ -85,9 +88,72 @@
         </ul>
         <p class="more"><a href="https://play.google.com/store/apps/dev?id=7964185345858453468&amp;hl=es" target="_blank" rel="noopener">Todas las apps en Google Play →</a></p>
       </section>
+      <!-- blog-home -->
+      <section id="blog" class="section home-blog">
+        <h2>Del blog</h2>
+        <p class="home-blog-sub">Calculadoras, generadores y guías para quienes organizan torneos, partidos y equipos.</p>
+        <ul class="post-list">
+          <li class="post-card">
+            <span class="post-cover"></span>
+            <a href="blog/cuantos-partidos-tiene-un-torneo/">
+              <span class="tag">Torneo</span>
+              <h3>¿Cuántos partidos tiene un torneo? Calcúlalo en segundos</h3>
+              <p>Calcula cuántos partidos y fechas tiene tu torneo en liga (todos contra todos), eliminación directa o grupos. Tabla lista de 3 a 20 equipos y la fórmula explicada.</p>
+              <span class="read">Leer →</span>
+            </a>
+          </li>
+          <li class="post-card">
+            <span class="post-cover"></span>
+            <a href="blog/como-armar-fixture-de-torneo/">
+              <span class="tag">Torneo</span>
+              <h3>Cómo armar el fixture de un torneo de fútbol, fecha por fecha</h3>
+              <p>Genera el fixture de tu torneo gratis: escribe los equipos y obtén todas las fechas. Aprende el método de rotación, la fecha libre y la localía.</p>
+              <span class="read">Leer →</span>
+            </a>
+          </li>
+          <li class="post-card">
+            <span class="post-cover"></span>
+            <a href="blog/criterios-de-desempate-en-futbol/">
+              <span class="tag">Reglamento</span>
+              <h3>Criterios de desempate en el fútbol: el orden correcto y cómo usarlos en tu torneo</h3>
+              <p>¿Victorias, diferencia de gol, goles a favor o enfrentamiento directo? Mira el orden de desempate del Mundial 2026 y las ligas, un ejemplo práctico y un modelo para tu reglamento.</p>
+              <span class="read">Leer →</span>
+            </a>
+          </li>
+          <li class="post-card">
+            <span class="post-cover"></span>
+            <a href="blog/cuota-del-equipo-de-futbol/">
+              <span class="tag">Equipo</span>
+              <h3>Cuota del equipo de fútbol: cuánto cobrar y cómo llevar la caja sin dolores de cabeza</h3>
+              <p>Calcula la cuota justa para tu grupo de fútbol, elige entre fijos e invitados y cobra sin incomodidad. Con calculadora y modelo de mensaje para WhatsApp.</p>
+              <span class="read">Leer →</span>
+            </a>
+          </li>
+          <li class="post-card">
+            <span class="post-cover"></span>
+            <a href="blog/formaciones-tacticas-de-futsal/">
+              <span class="tag">Táctica</span>
+              <h3>Formaciones tácticas de futsal: 3-1, 2-2, 4-0 y portero-jugador explicadas</h3>
+              <p>Entiende los principales sistemas de fútbol sala con dibujos en cancha: 3-1 (rombo), 2-2 (cuadrado), 4-0 (rotación) y portero-jugador. Funciones de cierre, ala y pívot.</p>
+              <span class="read">Leer →</span>
+            </a>
+          </li>
+          <li class="post-card">
+            <span class="post-cover"></span>
+            <a href="blog/futbol-de-chapas-como-jugar/">
+              <span class="tag">Fútbol de botones</span>
+              <h3>Fútbol de chapas y botones: cómo jugar, reglas básicas y modalidades</h3>
+              <p>Aprende a jugar al fútbol de botones o chapas: materiales, cómo se hace cada toque, modalidades de 1, 3 y 12 toques y cómo jugar en el celular. Guía inicial.</p>
+              <span class="read">Leer →</span>
+            </a>
+          </li>
+        </ul>
+        <p class="more"><a href="blog/">Ver los 15 artículos →</a></p>
+      </section>
+      <!-- /blog-home -->
       <section class="section follow">
         <h2>Síguenos</h2>
-        <p>Novedades, videos y detrás de escena de las apps.</p>
+        <p>Novedades, videos y detrás de escena de las apps. Y guías para quienes organizan torneos y partidos en el <a href="blog/">blog</a>.</p>
         <div class="social">
           <a class="button button-outline" href="https://www.youtube.com/@prancheta_apps" target="_blank" rel="noopener">YouTube</a>
           <a class="button button-outline" href="https://www.instagram.com/prancheta_apps/" target="_blank" rel="noopener">Instagram</a>
@@ -95,6 +161,7 @@
       </section>
     </main>
     <footer class="footer">
+      <a href="blog/">Blog</a>
       <a href="../termos/">Términos y privacidad</a>
       <a href="mailto:contato@prancheta.cloud">Contacto</a>
       <span>© 2026 Prancheta Apps. Todos los derechos reservados.</span>

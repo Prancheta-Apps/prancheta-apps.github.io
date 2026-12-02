@@ -65,21 +65,386 @@
   <url><loc>https://prancheta.cloud/termos/tabela-de-futebol/</loc></url>
   <url><loc>https://prancheta.cloud/termos/caixa-da-pelada/</loc></url>
   <!-- blog -->
-  <url><loc>https://prancheta.cloud/blog/</loc></url>
-  <url><loc>https://prancheta.cloud/blog/quantos-jogos-tem-um-campeonato/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://prancheta.cloud/blog/como-montar-tabela-de-jogos-do-campeonato/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://prancheta.cloud/blog/criterios-de-desempate-no-futebol/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://prancheta.cloud/blog/mensalidade-da-pelada/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://prancheta.cloud/blog/esquemas-taticos-do-futsal/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://prancheta.cloud/blog/futebol-de-botao-como-jogar/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://prancheta.cloud/blog/futebol-de-botao-online/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://prancheta.cloud/blog/como-sortear-times-equilibrados/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://prancheta.cloud/blog/como-organizar-pelada-fixa/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://prancheta.cloud/blog/chaveamento-mata-mata/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://prancheta.cloud/blog/regulamento-de-campeonato-amador/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://prancheta.cloud/blog/como-organizar-interclasse/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://prancheta.cloud/blog/esquemas-taticos-do-fut7/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://prancheta.cloud/blog/formacoes-do-futebol-de-campo/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://prancheta.cloud/blog/jogadas-de-escanteio-no-futsal/</loc><lastmod>2026-11-27</lastmod></url>
+  <url>
+    <loc>https://prancheta.cloud/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/blog/quantos-jogos-tem-um-campeonato/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/quantos-jogos-tem-um-campeonato/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/how-many-games-in-a-tournament/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/cuantos-partidos-tiene-un-torneo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/quantos-jogos-tem-um-campeonato/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/blog/como-montar-tabela-de-jogos-do-campeonato/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/como-montar-tabela-de-jogos-do-campeonato/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/round-robin-schedule-generator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-armar-fixture-de-torneo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/como-montar-tabela-de-jogos-do-campeonato/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/blog/criterios-de-desempate-no-futebol/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/criterios-de-desempate-no-futebol/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/soccer-tiebreaker-rules/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/criterios-de-desempate-en-futbol/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/criterios-de-desempate-no-futebol/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/blog/mensalidade-da-pelada/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/mensalidade-da-pelada/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/how-much-to-charge-team-dues/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/cuota-del-equipo-de-futbol/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/mensalidade-da-pelada/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/blog/esquemas-taticos-do-futsal/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/esquemas-taticos-do-futsal/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/futsal-formations-explained/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/formaciones-tacticas-de-futsal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/esquemas-taticos-do-futsal/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/blog/futebol-de-botao-como-jogar/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/futebol-de-botao-como-jogar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/button-football-how-to-play/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/futbol-de-chapas-como-jugar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/futebol-de-botao-como-jogar/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/blog/futebol-de-botao-online/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/futebol-de-botao-online/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/button-football-online/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/futbol-de-chapas-online/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/futebol-de-botao-online/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/blog/como-sortear-times-equilibrados/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/como-sortear-times-equilibrados/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/balanced-team-generator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-sortear-equipos-equilibrados/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/como-sortear-times-equilibrados/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/blog/como-organizar-pelada-fixa/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/como-organizar-pelada-fixa/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/how-to-organize-weekly-pickup-soccer/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-organizar-partido-semanal-amigos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/como-organizar-pelada-fixa/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/blog/chaveamento-mata-mata/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/chaveamento-mata-mata/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/knockout-bracket-generator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/llave-eliminatoria-torneo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/chaveamento-mata-mata/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/blog/regulamento-de-campeonato-amador/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/regulamento-de-campeonato-amador/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/amateur-soccer-tournament-rules-template/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/reglamento-torneo-futbol-amateur/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/regulamento-de-campeonato-amador/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/blog/como-organizar-interclasse/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/como-organizar-interclasse/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/how-to-organize-school-soccer-tournament/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-organizar-torneo-intercolegial/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/como-organizar-interclasse/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/blog/esquemas-taticos-do-fut7/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/esquemas-taticos-do-fut7/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/7-a-side-soccer-formations/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/formaciones-tacticas-futbol-7/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/esquemas-taticos-do-fut7/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/blog/formacoes-do-futebol-de-campo/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/formacoes-do-futebol-de-campo/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/11-a-side-soccer-formations/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/formaciones-de-futbol-11/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/formacoes-do-futebol-de-campo/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/blog/jogadas-de-escanteio-no-futsal/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/jogadas-de-escanteio-no-futsal/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/futsal-corner-kick-plays/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/jugadas-de-corner-en-futsal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/jogadas-de-escanteio-no-futsal/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/en/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/en/blog/how-many-games-in-a-tournament/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/quantos-jogos-tem-um-campeonato/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/how-many-games-in-a-tournament/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/cuantos-partidos-tiene-un-torneo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/quantos-jogos-tem-um-campeonato/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/en/blog/round-robin-schedule-generator/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/como-montar-tabela-de-jogos-do-campeonato/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/round-robin-schedule-generator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-armar-fixture-de-torneo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/como-montar-tabela-de-jogos-do-campeonato/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/en/blog/soccer-tiebreaker-rules/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/criterios-de-desempate-no-futebol/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/soccer-tiebreaker-rules/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/criterios-de-desempate-en-futbol/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/criterios-de-desempate-no-futebol/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/en/blog/how-much-to-charge-team-dues/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/mensalidade-da-pelada/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/how-much-to-charge-team-dues/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/cuota-del-equipo-de-futbol/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/mensalidade-da-pelada/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/en/blog/futsal-formations-explained/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/esquemas-taticos-do-futsal/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/futsal-formations-explained/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/formaciones-tacticas-de-futsal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/esquemas-taticos-do-futsal/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/en/blog/button-football-how-to-play/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/futebol-de-botao-como-jogar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/button-football-how-to-play/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/futbol-de-chapas-como-jugar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/futebol-de-botao-como-jogar/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/en/blog/button-football-online/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/futebol-de-botao-online/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/button-football-online/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/futbol-de-chapas-online/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/futebol-de-botao-online/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/en/blog/balanced-team-generator/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/como-sortear-times-equilibrados/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/balanced-team-generator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-sortear-equipos-equilibrados/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/como-sortear-times-equilibrados/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/en/blog/how-to-organize-weekly-pickup-soccer/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/como-organizar-pelada-fixa/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/how-to-organize-weekly-pickup-soccer/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-organizar-partido-semanal-amigos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/como-organizar-pelada-fixa/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/en/blog/knockout-bracket-generator/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/chaveamento-mata-mata/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/knockout-bracket-generator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/llave-eliminatoria-torneo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/chaveamento-mata-mata/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/en/blog/amateur-soccer-tournament-rules-template/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/regulamento-de-campeonato-amador/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/amateur-soccer-tournament-rules-template/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/reglamento-torneo-futbol-amateur/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/regulamento-de-campeonato-amador/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/en/blog/how-to-organize-school-soccer-tournament/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/como-organizar-interclasse/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/how-to-organize-school-soccer-tournament/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-organizar-torneo-intercolegial/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/como-organizar-interclasse/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/en/blog/7-a-side-soccer-formations/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/esquemas-taticos-do-fut7/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/7-a-side-soccer-formations/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/formaciones-tacticas-futbol-7/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/esquemas-taticos-do-fut7/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/en/blog/11-a-side-soccer-formations/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/formacoes-do-futebol-de-campo/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/11-a-side-soccer-formations/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/formaciones-de-futbol-11/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/formacoes-do-futebol-de-campo/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/en/blog/futsal-corner-kick-plays/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/jogadas-de-escanteio-no-futsal/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/futsal-corner-kick-plays/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/jugadas-de-corner-en-futsal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/jogadas-de-escanteio-no-futsal/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/es/blog/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/es/blog/cuantos-partidos-tiene-un-torneo/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/quantos-jogos-tem-um-campeonato/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/how-many-games-in-a-tournament/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/cuantos-partidos-tiene-un-torneo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/quantos-jogos-tem-um-campeonato/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/es/blog/como-armar-fixture-de-torneo/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/como-montar-tabela-de-jogos-do-campeonato/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/round-robin-schedule-generator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-armar-fixture-de-torneo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/como-montar-tabela-de-jogos-do-campeonato/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/es/blog/criterios-de-desempate-en-futbol/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/criterios-de-desempate-no-futebol/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/soccer-tiebreaker-rules/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/criterios-de-desempate-en-futbol/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/criterios-de-desempate-no-futebol/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/es/blog/cuota-del-equipo-de-futbol/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/mensalidade-da-pelada/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/how-much-to-charge-team-dues/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/cuota-del-equipo-de-futbol/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/mensalidade-da-pelada/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/es/blog/formaciones-tacticas-de-futsal/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/esquemas-taticos-do-futsal/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/futsal-formations-explained/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/formaciones-tacticas-de-futsal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/esquemas-taticos-do-futsal/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/es/blog/futbol-de-chapas-como-jugar/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/futebol-de-botao-como-jogar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/button-football-how-to-play/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/futbol-de-chapas-como-jugar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/futebol-de-botao-como-jogar/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/es/blog/futbol-de-chapas-online/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/futebol-de-botao-online/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/button-football-online/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/futbol-de-chapas-online/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/futebol-de-botao-online/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/es/blog/como-sortear-equipos-equilibrados/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/como-sortear-times-equilibrados/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/balanced-team-generator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-sortear-equipos-equilibrados/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/como-sortear-times-equilibrados/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/es/blog/como-organizar-partido-semanal-amigos/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/como-organizar-pelada-fixa/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/how-to-organize-weekly-pickup-soccer/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-organizar-partido-semanal-amigos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/como-organizar-pelada-fixa/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/es/blog/llave-eliminatoria-torneo/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/chaveamento-mata-mata/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/knockout-bracket-generator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/llave-eliminatoria-torneo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/chaveamento-mata-mata/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/es/blog/reglamento-torneo-futbol-amateur/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/regulamento-de-campeonato-amador/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/amateur-soccer-tournament-rules-template/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/reglamento-torneo-futbol-amateur/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/regulamento-de-campeonato-amador/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/es/blog/como-organizar-torneo-intercolegial/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/como-organizar-interclasse/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/how-to-organize-school-soccer-tournament/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-organizar-torneo-intercolegial/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/como-organizar-interclasse/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/es/blog/formaciones-tacticas-futbol-7/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/esquemas-taticos-do-fut7/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/7-a-side-soccer-formations/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/formaciones-tacticas-futbol-7/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/esquemas-taticos-do-fut7/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/es/blog/formaciones-de-futbol-11/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/formacoes-do-futebol-de-campo/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/11-a-side-soccer-formations/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/formaciones-de-futbol-11/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/formacoes-do-futebol-de-campo/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/es/blog/jugadas-de-corner-en-futsal/</loc>
+    <lastmod>2026-11-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/jogadas-de-escanteio-no-futsal/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/futsal-corner-kick-plays/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/jugadas-de-corner-en-futsal/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/jogadas-de-escanteio-no-futsal/" />
+  </url>
   <!-- /blog -->
 </urlset>

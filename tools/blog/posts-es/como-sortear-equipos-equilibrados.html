@@ -1,0 +1,97 @@
+<!--
+{
+  "key": "como-sortear-times-equilibrados",
+  "title": "Cómo sortear equipos equilibrados de fútbol (sorteador gratis)",
+  "h1": "Cómo sortear equipos equilibrados para el partido con amigos, sin quejas",
+  "description": "Sorteador de equipos gratis por nivel de jugadores: escribe los nombres, ponles puntaje y divide en equipos parejos. Conoce también los métodos de capitanes y bombos.",
+  "lead": "Un equipo fuerte contra uno flojo arruina el partido: un lado se divierte y el otro pasa la noche sacando la pelota del arco. Mira las mejores formas de armar equipos parejos y usa el sorteador de abajo.",
+  "tag": "Partido",
+  "app": "caixa",
+  "date": "2026-11-27",
+  "order": 8,
+  "minutes": 5,
+  "keywords": ["sortear equipos de fútbol", "generador de equipos equilibrados", "dividir equipos por nivel", "armar equipos parejos", "sorteo de equipos fútbol 5"],
+  "related": ["cuota-del-equipo-de-futbol", "como-organizar-partido-semanal-amigos"],
+  "faq": [
+    {"q": "¿Cuál es la forma más justa de armar equipos en un partido con amigos?", "a": "Darle una nota de nivel a cada jugador y repartirlos en zigzag: el mejor va al equipo A, el segundo al B, el tercero al B, el cuarto al A, y así sucesivamente. Así la suma de nivel queda muy pareja."},
+    {"q": "¿Cómo separar a los porteros en el sorteo?", "a": "Sortea a los porteros aparte, uno para cada equipo, y luego reparte a los jugadores de campo. En el sorteador de esta página, marca al portero con (P) después del nombre."},
+    {"q": "¿Y si sobra un jugador?", "a": "Quien sobra espera el primer partido y entra por el perdedor, o el grupo acuerda rotar por tiempo. El sorteador deja los equipos con una diferencia máxima de un jugador."}
+  ]
+}
+-->
+<section class="tool" id="sorteador">
+          <h3>Sorteador de equipos por nivel</h3>
+          <form id="st" onsubmit="return false">
+            <label>Jugadores, uno por línea, con puntaje del 1 al 5 (opcional). Portero: escribe (P) después del nombre.
+              <textarea id="s-nomes" spellcheck="false">Carlos 5
+Diego 4
+Fabián 3
+Gustavo 2
+Andrés 4
+Iván 3
+Julián 5
+Leo 2
+Marcos (P) 4
+Nico (P) 3</textarea>
+            </label>
+            <div class="row" style="margin-top:12px">
+              <label>Número de equipos<input id="s-times" type="number" min="2" max="8" value="2" inputmode="numeric" /></label>
+            </div>
+            <button type="button" id="s-go">Sortear de nuevo</button>
+          </form>
+          <div class="result" id="s-out" aria-live="polite"></div>
+        </section>
+        <script>
+          (() => {
+            const $ = (id) => document.getElementById(id);
+            const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+            const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+            function sortear() {
+              const n = Math.min(8, Math.max(2, parseInt($('s-times').value, 10) || 2));
+              const lista = $('s-nomes').value.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
+                const gk = /\((p|g|a)\)/i.test(l);
+                const m = l.replace(/\((p|g|a)\)/i, '').trim().match(/^(.*?)(?:\s+([1-5]))?$/);
+                return { nome: m[1].trim(), nota: m[2] ? Number(m[2]) : 3, gk };
+              });
+              if (lista.length < n) { $('s-out').innerHTML = '<p class="tip">Faltan jugadores para ese número de equipos.</p>'; return; }
+              const times = Array.from({ length: n }, () => ({ js: [], soma: 0 }));
+              const distribuir = (grupo) => {
+                shuffle(grupo).sort((a, b) => b.nota - a.nota);
+                grupo.forEach((j) => {
+                  const alvo = times.slice().sort((a, b) => a.js.length - b.js.length || a.soma - b.soma)[0];
+                  alvo.js.push(j); alvo.soma += j.nota;
+                });
+              };
+              distribuir(lista.filter((j) => j.gk));
+              distribuir(lista.filter((j) => !j.gk));
+              $('s-out').innerHTML = `<div class="rounds">${times.map((t, i) => `<div class="round"><b>Equipo ${String.fromCharCode(65 + i)} · nivel ${t.soma}</b><ul>${t.js.map((j) => `<li>${esc(j.nome)}${j.gk ? ' 🧤' : ''} <span class="bye">(${j.nota})</span></li>`).join('')}</ul></div>`).join('')}</div>`;
+            }
+            $('st').addEventListener('input', sortear);
+            $('s-go').addEventListener('click', sortear);
+            sortear();
+          })();
+        </script>
+        <p>El sorteador separa primero a los porteros y luego asigna a cada jugador al equipo con menos integrantes y menor suma de nivel. Los jugadores con el mismo puntaje se mezclan al azar, así que cada clic en "Sortear de nuevo" genera una combinación distinta y siempre equilibrada.</p>
+
+        <h2>Las 4 formas clásicas de armar equipos</h2>
+        <h3>1. Capitanes eligiendo por turno</h3>
+        <p>Dos capitanes eligen de forma alternada. Es rápido y todo el mundo lo conoce, pero al último en ser elegido siempre le incomoda, y los capitanes suelen elegir a sus amigos.</p>
+        <h3>2. Sorteo puro</h3>
+        <p>Nombres en papel o en una app al azar. Nadie puede quejarse de favoritismo, pero suele dejar equipos muy desparejos: basta con que los tres mejores caigan juntos.</p>
+        <h3>3. Bombos por nivel</h3>
+        <p>Divide a los jugadores en bombos según su nivel (los mejores, los intermedios, los principiantes) y sortea uno de cada bombo para cada equipo, como en el Mundial. Equilibra bien sin necesidad de puntuar al detalle.</p>
+        <h3>4. Puntajes y zigzag</h3>
+        <p>Cada jugador tiene una nota del 1 al 5. Los equipos reciben jugadores en zigzag (A, B, B, A, A, B…) del mejor al menos experimentado. El sorteador de arriba usa una variante de este método que también iguala la cantidad de jugadores. Es el sistema más justo.</p>
+
+        <div class="tip">¿Quién pone las notas? Lo ideal es que el grupo las acuerde y las revise de vez en cuando. Si se manejan de forma privada por el organizador, se evitan roces innecesarios.</div>
+
+        <h2>Consejos para que el partido fluya</h2>
+        <ul>
+          <li><strong>Porteros separados.</strong> Un portero de verdad en cada arco pesa más que cualquier ajuste en los jugadores de campo.</li>
+          <li><strong>Cambia tras 2 goleadas.</strong> Si el mismo equipo gana muy fácil dos veces seguidas, vuelve a sortear.</li>
+          <li><strong>Pecheras o camisetas por color.</strong> Evita el clásico "pensé que eras de mi equipo".</li>
+        </ul>
+
+        {{cta}}
+
+        <p>Con los equipos listos, queda el resto: lista de confirmados, cancha paga y caja al día. Mira <a href="../como-organizar-partido-semanal-amigos/">cómo organizar un partido semanal fijo</a> y <a href="../cuota-del-equipo-de-futbol/">cuánto cobrar de cuota</a>.</p>

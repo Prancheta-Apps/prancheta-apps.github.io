@@ -1,0 +1,97 @@
+<!--
+{
+  "key": "mensalidade-da-pelada",
+  "title": "Cuota del equipo de fútbol: cuánto cobrar y cómo organizar la caja",
+  "h1": "Cuota del equipo de fútbol: cuánto cobrar y cómo llevar la caja sin dolores de cabeza",
+  "description": "Calcula la cuota justa para tu grupo de fútbol, elige entre fijos e invitados y cobra sin incomodidad. Con calculadora y modelo de mensaje para WhatsApp.",
+  "lead": "Todo grupo de fútbol tiene un héroe que reserva la cancha, compra el balón y persigue a los amigos para cobrar. Si ese eres tú, esta guía te ayuda a fijar una cuota justa y dejar de poner plata de tu bolsillo.",
+  "tag": "Equipo",
+  "app": "caixa",
+  "date": "2026-11-27",
+  "order": 4,
+  "minutes": 5,
+  "keywords": ["cuota equipo de fútbol", "caja del equipo", "cuánto cobrar alquiler cancha", "control de pagos fútbol amateur", "dividir gastos cancha"],
+  "related": ["formaciones-tacticas-de-futsal", "cuantos-partidos-tiene-un-torneo"],
+  "faq": [
+    {"q": "¿Cómo calcular el valor de la cuota mensual del equipo?", "a": "Suma los gastos del mes (alquiler de cancha, balón, pecheras, agua), añade una reserva del 10% al 20% y divide entre los jugadores que pagan. Si el grupo acuerda que el portero no paga, queda fuera de esa división."},
+    {"q": "¿Conviene cobrar cuota mensual o por partido?", "a": "La cuota mensual da previsibilidad para pagar la cancha. Cobrar por partido es más justo para quien va poco. Muchos grupos combinan ambos: los fijos pagan por mes y los invitados pagan por partido, un poco más caro."},
+    {"q": "¿Qué hacer con quien no paga?", "a": "Acuerda una regla antes: por ejemplo, quien deba más de un período no entra en la lista del partido. Enviar al grupo la lista de quienes ya pagaron, sin señalar a nadie, resuelve la mayoría de los casos."},
+    {"q": "¿El portero paga cuota?", "a": "Depende del grupo. Es habitual que el portero fijo no pague porque cuesta conseguir uno, pero no es obligatorio. Lo importante es acordarlo y dejarlo claro para todos."}
+  ]
+}
+-->
+<h2>Paso 1: suma el costo real del mes</h2>
+        <p>Antes de definir un monto, anota todo lo que gasta el grupo. La mayoría se olvida de los gastos chicos y termina perdiendo dinero:</p>
+        <ul>
+          <li><strong>Alquiler de la cancha:</strong> el gasto más grande, casi siempre por hora.</li>
+          <li><strong>Material:</strong> balón nuevo cada pocos meses, pecheras, inflador.</li>
+          <li><strong>Extras:</strong> agua, hielo, botiquín básico, árbitro cuando hay.</li>
+          <li><strong>Reserva:</strong> entre un 10% y un 20% para el mes en que falta medio grupo y la cancha sigue cobrando igual.</li>
+        </ul>
+
+        <section class="tool" id="calculadora">
+          <h3>Calculadora de cuota del equipo</h3>
+          <form id="cx" onsubmit="return false">
+            <div class="row">
+              <label>Alquiler por partido ($)<input id="x-quadra" type="number" min="0" step="5" value="80" inputmode="decimal" /></label>
+              <label>Partidos al mes<input id="x-jogos" type="number" min="1" max="31" value="4" inputmode="numeric" /></label>
+              <label>Otros gastos al mes ($)<input id="x-extra" type="number" min="0" step="5" value="20" inputmode="decimal" /></label>
+            </div>
+            <div class="row">
+              <label>Jugadores que pagan<input id="x-pagantes" type="number" min="1" max="200" value="16" inputmode="numeric" /></label>
+              <label>Reserva (%)<input id="x-reserva" type="number" min="0" max="100" value="15" inputmode="numeric" /></label>
+            </div>
+          </form>
+          <div class="result" id="x-out" aria-live="polite"></div>
+        </section>
+        <script>
+          (() => {
+            const $ = (id) => document.getElementById(id);
+            const num = (id) => Math.max(0, parseFloat($(id).value) || 0);
+            const fmt = (v) => `$${v.toLocaleString('es-ES', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+            const stat = (v, t) => `<div class="stat"><b>${v}</b><span>${t}</span></div>`;
+            function calc() {
+              const jogos = Math.max(1, num('x-jogos'));
+              const pag = Math.max(1, num('x-pagantes'));
+              const custo = num('x-quadra') * jogos + num('x-extra');
+              const total = custo * (1 + num('x-reserva') / 100);
+              const mensal = Math.ceil(total / pag);
+              const avulso = Math.ceil((custo / jogos / pag) * 1.3);
+              $('x-out').innerHTML = `<div class="stats">${stat(fmt(custo), 'costo mensual')}${stat(fmt(mensal), 'cuota por jugador')}${stat(fmt(avulso), 'sugerencia para invitado, por partido')}</div><p class="tip">La cuota ya incluye la reserva y está redondeada hacia arriba. El invitado paga alrededor de un 30% más por partido que el fijo, para compensar a quienes aseguran la cancha todo el mes.</p>`;
+            }
+            $('cx').addEventListener('input', calc);
+            calc();
+          })();
+        </script>
+
+        <h2>Paso 2: fijo, por partido o mixto</h2>
+        <p>No existe un único modelo correcto. Cada grupo tiene su dinámica, y lo que funciona es lo que todos entienden desde el principio:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Modelo</th><th>Ideal para</th><th>Cuidado con</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Cuota mensual fija</strong></td><td>Grupo estable que juega todas las semanas</td><td>Quien paga y falta siente que perdió plata</td></tr>
+              <tr><td><strong>Por partido</strong></td><td>Grupo que cambia mucho</td><td>Un mes flojo deja la cancha sin cubrir</td></tr>
+              <tr><td><strong>Mixto</strong></td><td>Base de fijos + invitados</td><td>Requiere llevar dos listas</td></tr>
+              <tr><td><strong>Semanal o quincenal</strong></td><td>Quien prefiere no pagar todo de golpe</td><td>Más cobros al mes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Acuerda también las excepciones: portero exento, descuento para quien lleva los balones o tarifa reducida para quien solo juega medio tiempo. Todo sirve si está hablado de antemano.</p>
+
+        <h2>Paso 3: cobrar sin volverte el pesado del grupo</h2>
+        <p>Lo que desgasta no es cobrar, sino escribirle uno por uno por privado. Tres reglas que funcionan:</p>
+        <ol>
+          <li><strong>Fecha fija.</strong> "Pago hasta el día 5" funciona mucho mejor que "cuando puedas".</li>
+          <li><strong>Lista pública.</strong> Envía al grupo quiénes ya pagaron, no quiénes deben. Quien no aparece en la lista lo entiende solo.</li>
+          <li><strong>Transparencia.</strong> Una vez al mes muestra cuánto entró, cuánto salió y cuánto quedó en caja. Nadie se queja de pagar cuando ve a dónde va el dinero.</li>
+        </ol>
+        <div class="tip">
+          <p><strong>Modelo de mensaje:</strong></p>
+          <p>⚽ Caja del equipo, noviembre<br />✅ Pagos: Juan, Marcos, Pedro, Lucas, Rafa (5 de 16)<br />💰 Cuota: $25 · Transferencia hasta el día 5<br />📊 Saldo en caja: $48</p>
+        </div>
+
+        {{cta}}
+
+        <h2>¿Planilla o app?</h2>
+        <p>Una hoja de cálculo sirve mientras el organizador tiene paciencia. El problema aparece cuando alguien paga por adelantado, otro paga la mitad, el portero está exento y un invitado pagó un solo partido. Una app de caja del equipo guarda todo por jugador y genera la imagen de cobro lista para el grupo, sin armarla a mano cada semana.</p>

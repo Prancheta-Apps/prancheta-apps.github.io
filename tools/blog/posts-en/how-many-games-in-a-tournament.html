@@ -1,0 +1,157 @@
+<!--
+{
+  "key": "quantos-jogos-tem-um-campeonato",
+  "title": "How many games in a tournament? Free calculator & table",
+  "h1": "How many games are in a tournament? Calculate it in seconds",
+  "description": "Calculate how many matches and rounds your tournament needs for round-robin, knockout or groups + playoffs. Ready-made table for 3 to 20 teams plus the formula.",
+  "lead": "Before booking the pitch and setting dates, you need to know how many games your tournament will take. The math is simple, and the calculator below does it for you.",
+  "tag": "Tournament",
+  "app": "tabela",
+  "date": "2026-11-27",
+  "order": 1,
+  "minutes": 5,
+  "keywords": ["how many games in a tournament", "round robin games calculator", "how many games 8 teams", "knockout tournament games", "group stage calculator"],
+  "related": ["round-robin-schedule-generator", "soccer-tiebreaker-rules"],
+  "faq": [
+    {"q": "How many games are in an 8-team round-robin tournament?", "a": "In a single round-robin there are 28 games split into 7 rounds of 4 matches. With home-and-away (double round-robin), it is 56 games across 14 rounds."},
+    {"q": "How many games are in a 16-team knockout bracket?", "a": "Single elimination takes 15 games: 8 in the round of 16, 4 quarterfinals, 2 semifinals and 1 final. Add a third-place match and it becomes 16."},
+    {"q": "What is the formula for round-robin tournament games?", "a": "Multiply the number of teams by teams minus one, then divide by two: n × (n − 1) ÷ 2. For double round-robin, skip dividing by two."},
+    {"q": "What happens with an odd number of teams?", "a": "The total number of games follows the exact same formula, but one team gets a bye each round. That adds one extra round: 7 teams play 21 games across 7 rounds."}
+  ]
+}
+-->
+<nav class="toc" aria-label="In this guide">
+          <strong>In this guide</strong>
+          <ol>
+            <li><a href="#calculadora">Tournament games calculator</a></li>
+            <li><a href="#round-robin">Round-robin: the formula</a></li>
+            <li><a href="#knockout">Knockout: the easiest math</a></li>
+            <li><a href="#groups">Groups + knockout</a></li>
+            <li><a href="#table">Ready-made table for 3 to 20 teams</a></li>
+          </ol>
+        </nav>
+
+        <section class="tool" id="calculadora">
+          <h3>Tournament games calculator</h3>
+          <form id="calc" onsubmit="return false">
+            <div class="row">
+              <label>Number of teams<input id="c-times" type="number" min="2" max="128" value="8" inputmode="numeric" /></label>
+              <label>Format
+                <select id="c-formato">
+                  <option value="liga">Round-robin (league)</option>
+                  <option value="mata">Knockout (single elimination)</option>
+                  <option value="grupos">Groups + knockout</option>
+                </select>
+              </label>
+              <label id="c-grupos-wrap" hidden>Number of groups<input id="c-grupos" type="number" min="1" max="32" value="2" inputmode="numeric" /></label>
+              <label id="c-passam-wrap" hidden>Qualify per group<input id="c-passam" type="number" min="1" max="16" value="2" inputmode="numeric" /></label>
+              <label>Games per day<input id="c-dia" type="number" min="1" max="50" value="4" inputmode="numeric" /></label>
+            </div>
+            <label class="check"><input id="c-volta" type="checkbox" /> <span id="c-volta-txt">Home and away (double round)</span></label>
+            <label class="check"><input id="c-terceiro" type="checkbox" /> Third-place match</label>
+          </form>
+          <div class="result" id="c-out" aria-live="polite"></div>
+        </section>
+        <script>
+          (() => {
+            const $ = (id) => document.getElementById(id);
+            const int = (id, min) => Math.max(min, parseInt($(id).value, 10) || min);
+            const liga = (n, turnos) => ({ jogos: (n * (n - 1)) / 2 * turnos, rodadas: (n % 2 ? n : n - 1) * turnos });
+            const fases = (n) => Math.ceil(Math.log2(n));
+            const stat = (v, t) => `<div class="stat"><b>${v.toLocaleString('en-US')}</b><span>${t}</span></div>`;
+            function calc() {
+              const n = int('c-times', 2);
+              const formato = $('c-formato').value;
+              const volta = $('c-volta').checked ? 2 : 1;
+              const terceiro = $('c-terceiro').checked ? 1 : 0;
+              const porDia = int('c-dia', 1);
+              $('c-grupos-wrap').hidden = $('c-passam-wrap').hidden = formato !== 'grupos';
+              $('c-volta-txt').textContent = formato === 'grupos' ? 'Home and away in group stage' : 'Home and away (double round)';
+              $('c-terceiro').parentElement.hidden = formato === 'liga';
+              let jogos, etapas, nota = '';
+              if (formato === 'liga') {
+                const r = liga(n, volta);
+                jogos = r.jogos;
+                etapas = stat(r.rodadas, 'rounds') + stat(Math.floor(n / 2), 'games per round');
+                if (n % 2) nota = 'Because the number of teams is odd, one team gets a bye in every round.';
+              } else if (formato === 'mata') {
+                const f = fases(n);
+                jogos = (n - 1) * volta + terceiro;
+                etapas = stat(f, 'rounds');
+                const byes = 2 ** f - n;
+                if (byes) nota = `${byes} team${byes > 1 ? 's get' : ' gets'} a first-round bye because ${n} is not a power of 2 (4, 8, 16, 32…).`;
+              } else {
+                const g = Math.min(int('c-grupos', 1), Math.floor(n / 2));
+                const base = Math.floor(n / g), extra = n % g;
+                let jg = 0;
+                for (let i = 0; i < g; i++) jg += liga(base + (i < extra ? 1 : 0), volta).jogos;
+                const q = Math.min(int('c-passam', 1), base);
+                const cls = g * q;
+                const jm = cls > 1 ? cls - 1 + terceiro : 0;
+                jogos = jg + jm;
+                etapas = stat(jg, 'group games') + stat(jm, 'knockout games');
+                nota = `${g} groups of ${extra ? `${base} to ${base + 1}` : base} teams; ${cls} advance to the knockout stage.`;
+                if (cls > 1 && (cls & (cls - 1))) nota += ' Since the number of qualifiers is not a power of 2, some teams get a first-round bye (or you can add best third-place finishers).';
+              }
+              $('c-out').innerHTML = `<div class="stats">${stat(jogos, 'total games')}${etapas}${stat(Math.ceil(jogos / porDia), 'match days')}</div>${nota ? `<p class="tip">${nota}</p>` : ''}`;
+            }
+            $('calc').addEventListener('input', calc);
+            calc();
+          })();
+        </script>
+
+        <h2 id="round-robin">Round-robin: every team plays every other team</h2>
+        <p>In a round-robin (or league) format, each team faces every opponent once. The formula is:</p>
+        <p class="tip"><strong>Games = n × (n − 1) ÷ 2</strong>, where <em>n</em> is the number of teams. For home-and-away (double round-robin), do not divide by two.</p>
+        <p>Example with 8 teams: 8 × 7 ÷ 2 = <strong>28 games</strong>. Since each round fits 4 matches (8 teams playing at the same time), that takes <strong>7 rounds</strong>.</p>
+        <p>With an odd number of teams, one team sits out each round on a bye. The total match count stays the same, but you need one extra round: 7 teams play 21 games across 7 rounds of 3 matches.</p>
+        <p>Round-robin is the fairest format because one off day will not eliminate anyone. The catch is how quickly it scales: doubling the teams nearly quadruples the games. At 16 teams, a single round-robin already requires 120 games.</p>
+
+        <h2 id="knockout">Knockout: always one fewer game than teams</h2>
+        <p>In single elimination, every match knocks out one team. To end with a single champion, every other team must lose once, so:</p>
+        <p class="tip"><strong>Games = n − 1</strong> (single leg). With two legs in every round, double it. Add 1 if you play a third-place match.</p>
+        <p>16 teams take 15 games: 8 in the round of 16, 4 quarterfinals, 2 semifinals and the final. Whenever the team count is not a power of 2 (4, 8, 16, 32), some teams get a first-round bye. With 12 teams, for example, 4 seeded teams skip straight to the quarterfinals.</p>
+        <p>It is the fastest format and great for one-day cups. The downside is that a team might pay an entry fee, travel and play only once.</p>
+
+        <h2 id="groups">Groups + knockout: the World Cup format</h2>
+        <p>The most popular middle ground in amateur tournaments is splitting teams into small round-robin groups, then sending the top finishers to a knockout bracket. Add the two stages together:</p>
+        <ul>
+          <li><strong>Group stage:</strong> apply n × (n − 1) ÷ 2 to each group and add them up.</li>
+          <li><strong>Knockout stage:</strong> number of qualifiers − 1.</li>
+        </ul>
+        <p>Example: 16 teams in 4 groups of 4, top 2 advance. Each group has 6 games (24 total), and the 8-team knockout bracket has 7 games. <strong>Total: 31 games</strong> instead of 120 in a full league—and every team is guaranteed at least 3 matches.</p>
+
+        {{cta}}
+
+        <h2 id="table">Ready-made table: games for 3 to 20 teams</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Teams</th><th class="num">Single round-robin</th><th class="num">Rounds</th><th class="num">Double round-robin</th><th class="num">Knockout</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>3</td><td class="num">3</td><td class="num">3</td><td class="num">6</td><td class="num">2</td></tr>
+              <tr><td>4</td><td class="num">6</td><td class="num">3</td><td class="num">12</td><td class="num">3</td></tr>
+              <tr><td>5</td><td class="num">10</td><td class="num">5</td><td class="num">20</td><td class="num">4</td></tr>
+              <tr><td>6</td><td class="num">15</td><td class="num">5</td><td class="num">30</td><td class="num">5</td></tr>
+              <tr><td>7</td><td class="num">21</td><td class="num">7</td><td class="num">42</td><td class="num">6</td></tr>
+              <tr><td>8</td><td class="num">28</td><td class="num">7</td><td class="num">56</td><td class="num">7</td></tr>
+              <tr><td>9</td><td class="num">36</td><td class="num">9</td><td class="num">72</td><td class="num">8</td></tr>
+              <tr><td>10</td><td class="num">45</td><td class="num">9</td><td class="num">90</td><td class="num">9</td></tr>
+              <tr><td>12</td><td class="num">66</td><td class="num">11</td><td class="num">132</td><td class="num">11</td></tr>
+              <tr><td>14</td><td class="num">91</td><td class="num">13</td><td class="num">182</td><td class="num">13</td></tr>
+              <tr><td>16</td><td class="num">120</td><td class="num">15</td><td class="num">240</td><td class="num">15</td></tr>
+              <tr><td>18</td><td class="num">153</td><td class="num">17</td><td class="num">306</td><td class="num">17</td></tr>
+              <tr><td>20</td><td class="num">190</td><td class="num">19</td><td class="num">380</td><td class="num">19</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>For reference: the Premier League and LaLiga have 20 teams playing home and away, which works out to 380 matches across 38 matchweeks.</p>
+
+        <h2>Which format should you pick?</h2>
+        <ul>
+          <li><strong>One day only (festival, charity cup, school day):</strong> knockout or groups of 3 with a short playoff.</li>
+          <li><strong>A few weekends:</strong> groups + knockout. Everyone plays multiple matches and you still get a dramatic final.</li>
+          <li><strong>A full season over several months:</strong> round-robin, ideally home and away.</li>
+        </ul>
+        <p>Once you pick a format, the next step is <a href="../round-robin-schedule-generator/">building the round-by-round schedule</a> and agreeing on <a href="../soccer-tiebreaker-rules/">tiebreaker rules</a> before kickoff.</p>

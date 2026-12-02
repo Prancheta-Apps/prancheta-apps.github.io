@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#23803a" />
+    <title>Knockout bracket generator for 4 to 32 teams (free)</title>
+    <meta name="description" content="Free single-elimination bracket generator for 6, 10, 12 or any number of teams. Learn how byes, seeding and 1 vs last matchups work." />
+    <link rel="canonical" href="https://prancheta.cloud/en/blog/knockout-bracket-generator/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/chaveamento-mata-mata/" />
+    <link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/knockout-bracket-generator/" />
+    <link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/llave-eliminatoria-torneo/" />
+    <link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/chaveamento-mata-mata/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://prancheta.cloud/en/blog/knockout-bracket-generator/" />
+    <meta property="og:title" content="Knockout bracket generator for 4 to 32 teams (free)" />
+    <meta property="og:description" content="Free single-elimination bracket generator for 6, 10, 12 or any number of teams. Learn how byes, seeding and 1 vs last matchups work." />
+    <meta property="og:image" content="https://prancheta.cloud/assets/og.jpg" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Prancheta Apps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="Prancheta Blog" href="https://prancheta.cloud/en/blog/feed.xml" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Knockout tournament bracket: how to set one up for any number of teams","description":"Free single-elimination bracket generator for 6, 10, 12 or any number of teams. Learn how byes, seeding and 1 vs last matchups work.","datePublished":"2026-11-27","dateModified":"2026-11-27","inLanguage":"en","mainEntityOfPage":"https://prancheta.cloud/en/blog/knockout-bracket-generator/","image":"https://prancheta.cloud/assets/og.jpg","author":{"@type":"Organization","@id":"https://prancheta.cloud/#org","name":"Prancheta Apps","url":"https://prancheta.cloud/","logo":"https://prancheta.cloud/assets/logo.png"},"publisher":{"@type":"Organization","@id":"https://prancheta.cloud/#org","name":"Prancheta Apps","url":"https://prancheta.cloud/","logo":"https://prancheta.cloud/assets/logo.png"},"keywords":"knockout bracket generator, tournament bracket maker, 6 team bracket, 12 team bracket, single elimination byes, tournament seeding"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Prancheta Apps","item":"https://prancheta.cloud/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://prancheta.cloud/en/blog/"},{"@type":"ListItem","position":3,"name":"Knockout tournament bracket: how to set one up for any number of teams","item":"https://prancheta.cloud/en/blog/knockout-bracket-generator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you make a 6-team knockout bracket?","acceptedAnswer":{"@type":"Answer","text":"Round up to 8 (the next power of 2). Since 8 − 6 = 2, the top 2 seeds get a bye straight to the semifinals while the other 4 play the first round: #3 vs #6 and #4 vs #5."}},{"@type":"Question","name":"What is a bye in a tournament bracket?","acceptedAnswer":{"@type":"Answer","text":"A bye lets a team advance past the opening round without playing because the team count does not fill a full bracket. Byes go to the highest seeds."}},{"@type":"Question","name":"Why does the #1 seed face the lowest seed?","acceptedAnswer":{"@type":"Answer","text":"To reward a strong group stage or season and keep the top two teams apart until the end. In a standard seeded bracket, #1 and #2 can only meet in the final."}}]}]}</script>
+    <link rel="icon" href="../../../assets/icone-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../../../assets/icone-192.png" />
+    <link rel="preload" href="../../../assets/oswald-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../../styles.css" />
+  </head>
+  <body>
+    <header class="doc-header">
+      <a class="doc-brand" href="../../"><img src="../../../assets/logo.png" alt="" width="40" height="40" />Prancheta <span>Apps</span></a>
+      <div class="header-right">
+      <nav class="top-nav" aria-label="Main">
+        <a href="../../">Apps</a>
+        <a href="../" aria-current="page">Blog</a>
+      </nav>
+      <label class="lang-picker" aria-label="Language / Idioma">
+        <select onchange="if (this.value) location.href = this.value">
+          <option value="../../../blog/chaveamento-mata-mata/">🇧🇷 Português</option>
+          <option value="" selected>🇬🇧 English</option>
+          <option value="../../../es/blog/llave-eliminatoria-torneo/">🇪🇸 Español</option>
+        </select>
+      </label>
+      </div>
+    </header>
+    <main>
+      <article class="post">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> › <a href="../">Blog</a> › Tournament</nav>
+        <h1>Knockout tournament bracket: how to set one up for any number of teams</h1>
+        <p class="lead">With 8 or 16 teams, a knockout bracket builds itself. With 6, 10 or 12, some teams need a first-round bye—and that is where arguments start. Here is the rule and a free generator.</p>
+        <p class="meta">By Prancheta Apps · <time datetime="2026-11-27">November 27, 2026</time> · 5 min read</p>
+        <section class="tool" id="gerador">
+          <h3>Knockout bracket generator</h3>
+          <form id="ch" onsubmit="return false">
+            <label>Teams in seed or standings order (the first line is the #1 seed)
+              <textarea id="h-times" spellcheck="false">Northside FC
+Park Rovers
+East End United
+Riverside Athletic
+Sunday City
+Valley Wanderers</textarea>
+            </label>
+            <div class="row" style="margin-top:12px">
+              <label class="check"><input id="h-sorteio" type="checkbox" /> Random draw instead of seeding</label>
+            </div>
+            <button type="button" id="h-print">Print</button>
+          </form>
+          <div class="result" id="h-out" aria-live="polite"></div>
+        </section>
+        <script>
+          (() => {
+            const $ = (id) => document.getElementById(id);
+            const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+            const nomeFase = (k) => ({ 1: 'Final', 2: 'Semifinals', 4: 'Quarterfinals', 8: 'Round of 16', 16: 'Round of 32', 32: 'Round of 64' })[k];
+            function ordem(size) {
+              let o = [1];
+              while (o.length < size) { const m = o.length * 2 + 1; o = o.flatMap((s) => [s, m - s]); }
+              return o;
+            }
+            let embaralhado = null;
+            function gerar() {
+              let ts = [...new Set($('h-times').value.split('\n').map((s) => s.trim()).filter(Boolean))].slice(0, 64);
+              if (ts.length < 2) { $('h-out').innerHTML = '<p class="tip">Enter at least 2 teams.</p>'; return; }
+              if ($('h-sorteio').checked) {
+                if (!embaralhado || embaralhado.length !== ts.length) embaralhado = ts.map((_, i) => i).sort(() => Math.random() - 0.5);
+                ts = embaralhado.map((i) => ts[i]);
+              } else embaralhado = null;
+              const size = 2 ** Math.ceil(Math.log2(ts.length));
+              const seeds = ordem(size).map((s) => (s <= ts.length ? ts[s - 1] : null));
+              let atual = [];
+              for (let i = 0; i < size; i += 2) atual.push([seeds[i], seeds[i + 1]]);
+              const fases = [];
+              let jogo = 0;
+              const primeira = [];
+              const prox = atual.map(([a, b]) => {
+                if (a && b) { jogo++; primeira.push(`<li>M${jogo}: ${esc(a)} vs ${esc(b)}</li>`); return `Winner M${jogo}`; }
+                const quem = a || b;
+                primeira.push(`<li class="bye">${esc(quem)} gets a bye</li>`);
+                return esc(quem);
+              });
+              fases.push([nomeFase(size / 2), primeira]);
+              let lista = prox;
+              while (lista.length > 1) {
+                const itens = [], seguinte = [];
+                for (let i = 0; i < lista.length; i += 2) { jogo++; itens.push(`<li>M${jogo}: ${lista[i]} vs ${lista[i + 1]}</li>`); seguinte.push(`Winner M${jogo}`); }
+                fases.push([nomeFase(lista.length / 2), itens]);
+                lista = seguinte;
+              }
+              const byes = size - ts.length;
+              $('h-out').innerHTML = `<p><strong>${ts.length} teams, ${ts.length - 1} games${byes ? `, ${byes} first-round bye${byes > 1 ? 's' : ''}` : ''}.</strong></p><div class="rounds">${fases.map(([n, li]) => `<div class="round"><b>${n}</b><ul>${li.join('')}</ul></div>`).join('')}</div>`;
+            }
+            $('ch').addEventListener('input', gerar);
+            $('h-print').addEventListener('click', () => { document.body.classList.add('print-rounds'); window.print(); });
+            window.addEventListener('afterprint', () => document.body.classList.remove('print-rounds'));
+            gerar();
+          })();
+        </script>
+
+        <h2>The golden rule: powers of 2</h2>
+        <p>A knockout bracket closes cleanly when you have <strong>4, 8, 16 or 32 teams</strong>. For any other number, round up to the next power of 2: the difference is how many teams receive a <strong>first-round bye</strong> and skip straight to round two.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th class="num">Teams</th><th class="num">Bracket size</th><th class="num">Byes</th><th class="num">Round 1 games</th></tr></thead>
+            <tbody>
+              <tr><td class="num">5</td><td class="num">8</td><td class="num">3</td><td class="num">1</td></tr>
+              <tr><td class="num">6</td><td class="num">8</td><td class="num">2</td><td class="num">2</td></tr>
+              <tr><td class="num">7</td><td class="num">8</td><td class="num">1</td><td class="num">3</td></tr>
+              <tr><td class="num">10</td><td class="num">16</td><td class="num">6</td><td class="num">2</td></tr>
+              <tr><td class="num">12</td><td class="num">16</td><td class="num">4</td><td class="num">4</td></tr>
+              <tr><td class="num">20</td><td class="num">32</td><td class="num">12</td><td class="num">4</td></tr>
+              <tr><td class="num">24</td><td class="num">32</td><td class="num">8</td><td class="num">8</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Byes go to the <strong>top seeds</strong>: the best records from the group stage, defending champions, or drawn teams if there is no prior ranking.</p>
+
+        <h2>Seeding: #1 against the lowest seed</h2>
+        <p>In a balanced bracket, #1 plays the lowest seed, #2 plays the second lowest, and so on. Even better, #1 and #2 sit on opposite halves so they <strong>can only meet in the final</strong>. With 8 teams, the matchups are:</p>
+        <ul>
+          <li>Top half: #1 vs #8 and #4 vs #5</li>
+          <li>Bottom half: #2 vs #7 and #3 vs #6</li>
+        </ul>
+        <p>It is the same structure used in tennis draws and the NBA playoffs, and the generator above builds it automatically.</p>
+
+        <h2>Seeded or random draw?</h2>
+        <p>If your knockout stage follows a league or group phase, use seeding to reward strong play. For a standalone one-day cup with no prior standings, do a random draw—ideally live in front of the captains.</p>
+
+        <aside class="cta">
+          <img src="../../../assets/tabela-de-futebol.png" alt="" width="72" height="72" loading="lazy" />
+          <div>
+            <strong>Football Table</strong>
+            <p>Add the teams, let the app build the schedule and update standings after every score. Knockout brackets, groups, top scorers and instant PDFs.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.prancheta.tabeladefutebol&amp;hl=en&amp;referrer=utm_source%3Dblog%26utm_medium%3Dpost%26utm_campaign%3Dknockout-bracket-generator" target="_blank" rel="noopener">Google Play</a>
+            <a class="button button-outline" href="https://apps.apple.com/app/id6841417165" target="_blank" rel="noopener">App Store</a>
+          </div>
+        </aside>
+
+        <h2>Draws in knockout matches</h2>
+        <p>Spell out in your <a href="../amateur-soccer-tournament-rules-template/">tournament rules</a> what happens when a knockout game ends level: straight to penalties, extra time, or higher seed advances. If you play two legs, clarify whether aggregate goal difference decides it. To count total games across any format, use the <a href="../how-many-games-in-a-tournament/">tournament games calculator</a>.</p>
+        <aside class="cta">
+          <img src="../../../assets/tabela-de-futebol.png" alt="" width="72" height="72" loading="lazy" />
+          <div>
+            <strong>Football Table</strong>
+            <p>Add the teams, let the app build the schedule and update standings after every score. Knockout brackets, groups, top scorers and instant PDFs.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.prancheta.tabeladefutebol&amp;hl=en&amp;referrer=utm_source%3Dblog%26utm_medium%3Dpost%26utm_campaign%3Dknockout-bracket-generator" target="_blank" rel="noopener">Google Play</a>
+            <a class="button button-outline" href="https://apps.apple.com/app/id6841417165" target="_blank" rel="noopener">App Store</a>
+          </div>
+        </aside>
+        <section class="faq">
+          <h2>Frequently asked questions</h2>
+          <details><summary>How do you make a 6-team knockout bracket?</summary><p>Round up to 8 (the next power of 2). Since 8 − 6 = 2, the top 2 seeds get a bye straight to the semifinals while the other 4 play the first round: #3 vs #6 and #4 vs #5.</p></details>
+          <details><summary>What is a bye in a tournament bracket?</summary><p>A bye lets a team advance past the opening round without playing because the team count does not fill a full bracket. Byes go to the highest seeds.</p></details>
+          <details><summary>Why does the #1 seed face the lowest seed?</summary><p>To reward a strong group stage or season and keep the top two teams apart until the end. In a standard seeded bracket, #1 and #2 can only meet in the final.</p></details>
+        </section>
+        <section class="related">
+          <h2>Read next</h2>
+          <ul>
+            <li><a href="../how-many-games-in-a-tournament/">How many games are in a tournament? Calculate it in seconds</a></li>
+            <li><a href="../amateur-soccer-tournament-rules-template/">Amateur soccer tournament rules: a complete template to copy and adapt</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="footer">
+      <a href="../">Blog</a>
+      <a href="../../../termos/">Terms and privacy</a>
+      <a href="mailto:contato@prancheta.cloud">Contact</a>
+      <span>© 2026 Prancheta Apps. All rights reserved.</span>
+    </footer>
+  </body>
+</html>

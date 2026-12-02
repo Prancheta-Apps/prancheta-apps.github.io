@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#23803a" />
+    <title>Balanced team generator for pickup soccer (free tool)</title>
+    <meta name="description" content="Free skill-based team generator: enter player names, add ratings from 1 to 5 and split fair teams. Plus a look at captains, pots and pure random draws." />
+    <link rel="canonical" href="https://prancheta.cloud/en/blog/balanced-team-generator/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/como-sortear-times-equilibrados/" />
+    <link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/balanced-team-generator/" />
+    <link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-sortear-equipos-equilibrados/" />
+    <link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/como-sortear-times-equilibrados/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://prancheta.cloud/en/blog/balanced-team-generator/" />
+    <meta property="og:title" content="Balanced team generator for pickup soccer (free tool)" />
+    <meta property="og:description" content="Free skill-based team generator: enter player names, add ratings from 1 to 5 and split fair teams. Plus a look at captains, pots and pure random draws." />
+    <meta property="og:image" content="https://prancheta.cloud/assets/og.jpg" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Prancheta Apps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="Prancheta Blog" href="https://prancheta.cloud/en/blog/feed.xml" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to split balanced pickup soccer teams so nobody complains","description":"Free skill-based team generator: enter player names, add ratings from 1 to 5 and split fair teams. Plus a look at captains, pots and pure random draws.","datePublished":"2026-11-27","dateModified":"2026-11-27","inLanguage":"en","mainEntityOfPage":"https://prancheta.cloud/en/blog/balanced-team-generator/","image":"https://prancheta.cloud/assets/og.jpg","author":{"@type":"Organization","@id":"https://prancheta.cloud/#org","name":"Prancheta Apps","url":"https://prancheta.cloud/","logo":"https://prancheta.cloud/assets/logo.png"},"publisher":{"@type":"Organization","@id":"https://prancheta.cloud/#org","name":"Prancheta Apps","url":"https://prancheta.cloud/","logo":"https://prancheta.cloud/assets/logo.png"},"keywords":"balanced team generator, pickup soccer team maker, split teams by skill, fair team picker, 5 a side team generator"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Prancheta Apps","item":"https://prancheta.cloud/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://prancheta.cloud/en/blog/"},{"@type":"ListItem","position":3,"name":"How to split balanced pickup soccer teams so nobody complains","item":"https://prancheta.cloud/en/blog/balanced-team-generator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the fairest way to pick pickup soccer teams?","acceptedAnswer":{"@type":"Answer","text":"Rate each player's skill level and distribute them in snake order: the top player goes to Team A, second to Team B, third to Team B, fourth to Team A, and so on. That keeps overall team strength very close."}},{"@type":"Question","name":"How do you split goalkeepers fairly?","acceptedAnswer":{"@type":"Answer","text":"Assign goalkeepers separately first—one per team—before splitting outfield players. In the generator on this page, add (GK) after a keeper's name."}},{"@type":"Question","name":"What if you have an odd number of players?","acceptedAnswer":{"@type":"Answer","text":"Rotate a sub on a timer, or let the extra player join whichever team is behind. The generator keeps team sizes within one player of each other."}}]}]}</script>
+    <link rel="icon" href="../../../assets/icone-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../../../assets/icone-192.png" />
+    <link rel="preload" href="../../../assets/oswald-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../../styles.css" />
+  </head>
+  <body>
+    <header class="doc-header">
+      <a class="doc-brand" href="../../"><img src="../../../assets/logo.png" alt="" width="40" height="40" />Prancheta <span>Apps</span></a>
+      <div class="header-right">
+      <nav class="top-nav" aria-label="Main">
+        <a href="../../">Apps</a>
+        <a href="../" aria-current="page">Blog</a>
+      </nav>
+      <label class="lang-picker" aria-label="Language / Idioma">
+        <select onchange="if (this.value) location.href = this.value">
+          <option value="../../../blog/como-sortear-times-equilibrados/">🇧🇷 Português</option>
+          <option value="" selected>🇬🇧 English</option>
+          <option value="../../../es/blog/como-sortear-equipos-equilibrados/">🇪🇸 Español</option>
+        </select>
+      </label>
+      </div>
+    </header>
+    <main>
+      <article class="post">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> › <a href="../">Blog</a> › Pickup</nav>
+        <h1>How to split balanced pickup soccer teams so nobody complains</h1>
+        <p class="lead">A stacked team against a weak one ruins pickup night: one side coasts while the other chases shadows. Here are the best ways to balance teams—and a free generator below.</p>
+        <p class="meta">By Prancheta Apps · <time datetime="2026-11-27">November 27, 2026</time> · 5 min read</p>
+        <section class="tool" id="sorteador">
+          <h3>Skill-based team generator</h3>
+          <form id="st" onsubmit="return false">
+            <label>Players, one per line, with an optional 1–5 rating. Goalkeeper: add (GK) after the name.
+              <textarea id="s-nomes" spellcheck="false">Alex 5
+Daniel 4
+Chris 3
+Sam 2
+Marco 4
+Liam 3
+Jordan 5
+Noah 2
+Ben (GK) 4
+Lucas (GK) 3</textarea>
+            </label>
+            <div class="row" style="margin-top:12px">
+              <label>Number of teams<input id="s-times" type="number" min="2" max="8" value="2" inputmode="numeric" /></label>
+            </div>
+            <button type="button" id="s-go">Shuffle again</button>
+          </form>
+          <div class="result" id="s-out" aria-live="polite"></div>
+        </section>
+        <script>
+          (() => {
+            const $ = (id) => document.getElementById(id);
+            const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+            const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+            function sortear() {
+              const n = Math.min(8, Math.max(2, parseInt($('s-times').value, 10) || 2));
+              const lista = $('s-nomes').value.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
+                const gk = /\((gk|g)\)/i.test(l);
+                const m = l.replace(/\((gk|g)\)/i, '').trim().match(/^(.*?)(?:\s+([1-5]))?$/);
+                return { nome: m[1].trim(), nota: m[2] ? Number(m[2]) : 3, gk };
+              });
+              if (lista.length < n) { $('s-out').innerHTML = '<p class="tip">Not enough players for that many teams.</p>'; return; }
+              const times = Array.from({ length: n }, () => ({ js: [], soma: 0 }));
+              const distribuir = (grupo) => {
+                shuffle(grupo).sort((a, b) => b.nota - a.nota);
+                grupo.forEach((j) => {
+                  const alvo = times.slice().sort((a, b) => a.js.length - b.js.length || a.soma - b.soma)[0];
+                  alvo.js.push(j); alvo.soma += j.nota;
+                });
+              };
+              distribuir(lista.filter((j) => j.gk));
+              distribuir(lista.filter((j) => !j.gk));
+              $('s-out').innerHTML = `<div class="rounds">${times.map((t, i) => `<div class="round"><b>Team ${String.fromCharCode(65 + i)} · rating ${t.soma}</b><ul>${t.js.map((j) => `<li>${esc(j.nome)}${j.gk ? ' 🧤' : ''} <span class="bye">(${j.nota})</span></li>`).join('')}</ul></div>`).join('')}</div>`;
+            }
+            $('st').addEventListener('input', sortear);
+            $('s-go').addEventListener('click', sortear);
+            sortear();
+          })();
+        </script>
+        <p>The generator separates goalkeepers first, then places each outfield player on the team with the fewest players and lowest total rating. Players with the same rating are shuffled, so every click on "Shuffle again" gives a fresh, balanced lineup.</p>
+
+        <h2>The 4 classic ways to pick teams</h2>
+        <h3>1. Captains picking turns</h3>
+        <p>Two captains alternate picks. It is quick and familiar, but nobody enjoys being picked last—and captains naturally favor their closest friends.</p>
+        <h3>2. Pure random draw</h3>
+        <p>Names out of a hat or a randomizer. Nobody can accuse anyone of bias, but random draws often create blowouts when the three best players land on the same side.</p>
+        <h3>3. Skill pots</h3>
+        <p>Group players into tiers (strong, solid, beginners) and draw one from each pot per team, like a World Cup draw. Great balance without needing exact numbers.</p>
+        <h3>4. Ratings and snake draft</h3>
+        <p>Give every player a 1–5 rating and assign them in snake order (A, B, B, A, A, B…) from highest to lowest. The generator above uses a variation that also keeps headcounts equal—easily the fairest method.</p>
+
+        <div class="tip">Who sets the ratings? Keep ratings private with the organizer (and tweak them quietly over time) to avoid awkward debates in the group chat.</div>
+
+        <h2>Quick tips to keep pickup games fun</h2>
+        <ul>
+          <li><strong>Split goalkeepers first.</strong> One real keeper on each side matters more than any outfield tweak.</li>
+          <li><strong>Reshuffle after two blowouts.</strong> If one side wins easily twice in a row, swap two players and keep the night competitive.</li>
+          <li><strong>Bring bibs/pinnies.</strong> Nothing slows a game down like "wait, are you on my team?"</li>
+        </ul>
+
+        <aside class="cta">
+          <img src="../../../assets/caixa-da-pelada.png" alt="" width="72" height="72" loading="lazy" />
+          <div>
+            <strong>Team Fund</strong>
+            <p>Track who paid, see who still owes and send a ready-made summary to the group chat. Weekly, biweekly or monthly, regulars or drop-ins.</p>
+          </div>
+          <a class="button" href="https://play.google.com/store/apps/details?id=com.prancheta.financafacil&amp;hl=en&amp;referrer=utm_source%3Dblog%26utm_medium%3Dpost%26utm_campaign%3Dbalanced-team-generator" target="_blank" rel="noopener">Download free</a>
+        </aside>
+
+        <p>Once teams are balanced, the rest is attendance, pitch booking and dues. Check out <a href="../how-to-organize-weekly-pickup-soccer/">how to organize a weekly pickup game</a> and <a href="../how-much-to-charge-team-dues/">how much to charge for team dues</a>.</p>
+        <aside class="cta">
+          <img src="../../../assets/caixa-da-pelada.png" alt="" width="72" height="72" loading="lazy" />
+          <div>
+            <strong>Team Fund</strong>
+            <p>Track who paid, see who still owes and send a ready-made summary to the group chat. Weekly, biweekly or monthly, regulars or drop-ins.</p>
+          </div>
+          <a class="button" href="https://play.google.com/store/apps/details?id=com.prancheta.financafacil&amp;hl=en&amp;referrer=utm_source%3Dblog%26utm_medium%3Dpost%26utm_campaign%3Dbalanced-team-generator" target="_blank" rel="noopener">Download free</a>
+        </aside>
+        <section class="faq">
+          <h2>Frequently asked questions</h2>
+          <details><summary>What is the fairest way to pick pickup soccer teams?</summary><p>Rate each player's skill level and distribute them in snake order: the top player goes to Team A, second to Team B, third to Team B, fourth to Team A, and so on. That keeps overall team strength very close.</p></details>
+          <details><summary>How do you split goalkeepers fairly?</summary><p>Assign goalkeepers separately first—one per team—before splitting outfield players. In the generator on this page, add (GK) after a keeper's name.</p></details>
+          <details><summary>What if you have an odd number of players?</summary><p>Rotate a sub on a timer, or let the extra player join whichever team is behind. The generator keeps team sizes within one player of each other.</p></details>
+        </section>
+        <section class="related">
+          <h2>Read next</h2>
+          <ul>
+            <li><a href="../how-much-to-charge-team-dues/">Team dues for pickup soccer: how much to charge and track without headaches</a></li>
+            <li><a href="../how-to-organize-weekly-pickup-soccer/">How to organize a weekly pickup soccer game that lasts for years</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="footer">
+      <a href="../">Blog</a>
+      <a href="../../../termos/">Terms and privacy</a>
+      <a href="mailto:contato@prancheta.cloud">Contact</a>
+      <span>© 2026 Prancheta Apps. All rights reserved.</span>
+    </footer>
+  </body>
+</html>

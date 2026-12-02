@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#23803a" />
+    <title>¿Cuántos partidos tiene un torneo? Calculadora y tabla</title>
+    <meta name="description" content="Calcula cuántos partidos y fechas tiene tu torneo en liga (todos contra todos), eliminación directa o grupos. Tabla lista de 3 a 20 equipos y la fórmula explicada." />
+    <link rel="canonical" href="https://prancheta.cloud/es/blog/cuantos-partidos-tiene-un-torneo/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/quantos-jogos-tem-um-campeonato/" />
+    <link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/how-many-games-in-a-tournament/" />
+    <link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/cuantos-partidos-tiene-un-torneo/" />
+    <link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/quantos-jogos-tem-um-campeonato/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://prancheta.cloud/es/blog/cuantos-partidos-tiene-un-torneo/" />
+    <meta property="og:title" content="¿Cuántos partidos tiene un torneo? Calculadora y tabla" />
+    <meta property="og:description" content="Calcula cuántos partidos y fechas tiene tu torneo en liga (todos contra todos), eliminación directa o grupos. Tabla lista de 3 a 20 equipos y la fórmula explicada." />
+    <meta property="og:image" content="https://prancheta.cloud/assets/og.jpg" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Prancheta Apps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="Blog de Prancheta" href="https://prancheta.cloud/es/blog/feed.xml" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"¿Cuántos partidos tiene un torneo? Calcúlalo en segundos","description":"Calcula cuántos partidos y fechas tiene tu torneo en liga (todos contra todos), eliminación directa o grupos. Tabla lista de 3 a 20 equipos y la fórmula explicada.","datePublished":"2026-11-27","dateModified":"2026-11-27","inLanguage":"es","mainEntityOfPage":"https://prancheta.cloud/es/blog/cuantos-partidos-tiene-un-torneo/","image":"https://prancheta.cloud/assets/og.jpg","author":{"@type":"Organization","@id":"https://prancheta.cloud/#org","name":"Prancheta Apps","url":"https://prancheta.cloud/","logo":"https://prancheta.cloud/assets/logo.png"},"publisher":{"@type":"Organization","@id":"https://prancheta.cloud/#org","name":"Prancheta Apps","url":"https://prancheta.cloud/","logo":"https://prancheta.cloud/assets/logo.png"},"keywords":"cuántos partidos tiene un torneo, cuántos partidos con 8 equipos, calcular partidos campeonato, todos contra todos, eliminación directa, fase de grupos"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Prancheta Apps","item":"https://prancheta.cloud/es/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://prancheta.cloud/es/blog/"},{"@type":"ListItem","position":3,"name":"¿Cuántos partidos tiene un torneo? Calcúlalo en segundos","item":"https://prancheta.cloud/es/blog/cuantos-partidos-tiene-un-torneo/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cuántos partidos tiene un torneo con 8 equipos todos contra todos?","acceptedAnswer":{"@type":"Answer","text":"A una sola rueda son 28 partidos, repartidos en 7 fechas de 4 partidos. A ida y vuelta son 56 partidos en 14 fechas."}},{"@type":"Question","name":"¿Cuántos partidos tiene una eliminatoria con 16 equipos?","acceptedAnswer":{"@type":"Answer","text":"Son 15 partidos a encuentro único: 8 en octavos, 4 en cuartos, 2 en semifinales y 1 en la final. Con partido por el 3.º puesto, 16 partidos."}},{"@type":"Question","name":"¿Cuál es la fórmula para calcular los partidos en todos contra todos?","acceptedAnswer":{"@type":"Answer","text":"Multiplica el número de equipos por el número de equipos menos uno y divide entre dos: n × (n − 1) ÷ 2. Con ida y vuelta, no dividas entre dos."}},{"@type":"Question","name":"¿Y cuando el número de equipos es impar?","acceptedAnswer":{"@type":"Answer","text":"El total de partidos sigue la misma fórmula, pero en cada fecha un equipo queda libre. Por eso el torneo tiene una fecha más: con 7 equipos son 21 partidos en 7 fechas."}}]}]}</script>
+    <link rel="icon" href="../../../assets/icone-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../../../assets/icone-192.png" />
+    <link rel="preload" href="../../../assets/oswald-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../../styles.css" />
+  </head>
+  <body>
+    <header class="doc-header">
+      <a class="doc-brand" href="../../"><img src="../../../assets/logo.png" alt="" width="40" height="40" />Prancheta <span>Apps</span></a>
+      <div class="header-right">
+      <nav class="top-nav" aria-label="Principal">
+        <a href="../../">Apps</a>
+        <a href="../" aria-current="page">Blog</a>
+      </nav>
+      <label class="lang-picker" aria-label="Idioma / Language">
+        <select onchange="if (this.value) location.href = this.value">
+          <option value="../../../blog/quantos-jogos-tem-um-campeonato/">🇧🇷 Português</option>
+          <option value="../../../en/blog/how-many-games-in-a-tournament/">🇬🇧 English</option>
+          <option value="" selected>🇪🇸 Español</option>
+        </select>
+      </label>
+      </div>
+    </header>
+    <main>
+      <article class="post">
+        <nav class="crumbs" aria-label="Ruta"><a href="../../">Inicio</a> › <a href="../">Blog</a> › Torneo</nav>
+        <h1>¿Cuántos partidos tiene un torneo? Calcúlalo en segundos</h1>
+        <p class="lead">Antes de alquilar la cancha y fijar las fechas, necesitas saber cuántos partidos va a tener el torneo. La cuenta es sencilla y la calculadora de abajo la hace por ti.</p>
+        <p class="meta">Por Prancheta Apps · <time datetime="2026-11-27">27 de noviembre de 2026</time> · 5 min de lectura</p>
+        <nav class="toc" aria-label="En esta guía">
+          <strong>En esta guía</strong>
+          <ol>
+            <li><a href="#calculadora">Calculadora de partidos</a></li>
+            <li><a href="#todos-contra-todos">Todos contra todos: la fórmula</a></li>
+            <li><a href="#eliminacion">Eliminación directa: la cuenta más fácil</a></li>
+            <li><a href="#grupos">Grupos + eliminatoria</a></li>
+            <li><a href="#tabela">Tabla lista de 3 a 20 equipos</a></li>
+          </ol>
+        </nav>
+
+        <section class="tool" id="calculadora">
+          <h3>Calculadora de partidos del torneo</h3>
+          <form id="calc" onsubmit="return false">
+            <div class="row">
+              <label>Número de equipos<input id="c-times" type="number" min="2" max="128" value="8" inputmode="numeric" /></label>
+              <label>Formato
+                <select id="c-formato">
+                  <option value="liga">Todos contra todos</option>
+                  <option value="mata">Eliminación directa</option>
+                  <option value="grupos">Grupos + eliminatoria</option>
+                </select>
+              </label>
+              <label id="c-grupos-wrap" hidden>Cuántos grupos<input id="c-grupos" type="number" min="1" max="32" value="2" inputmode="numeric" /></label>
+              <label id="c-passam-wrap" hidden>Clasifican por grupo<input id="c-passam" type="number" min="1" max="16" value="2" inputmode="numeric" /></label>
+              <label>Partidos por día<input id="c-dia" type="number" min="1" max="50" value="4" inputmode="numeric" /></label>
+            </div>
+            <label class="check"><input id="c-volta" type="checkbox" /> <span id="c-volta-txt">Ida y vuelta</span></label>
+            <label class="check"><input id="c-terceiro" type="checkbox" /> Partido por el 3.º puesto</label>
+          </form>
+          <div class="result" id="c-out" aria-live="polite"></div>
+        </section>
+        <script>
+          (() => {
+            const $ = (id) => document.getElementById(id);
+            const int = (id, min) => Math.max(min, parseInt($(id).value, 10) || min);
+            const liga = (n, turnos) => ({ jogos: (n * (n - 1)) / 2 * turnos, rodadas: (n % 2 ? n : n - 1) * turnos });
+            const fases = (n) => Math.ceil(Math.log2(n));
+            const stat = (v, t) => `<div class="stat"><b>${v.toLocaleString('es-ES')}</b><span>${t}</span></div>`;
+            function calc() {
+              const n = int('c-times', 2);
+              const formato = $('c-formato').value;
+              const volta = $('c-volta').checked ? 2 : 1;
+              const terceiro = $('c-terceiro').checked ? 1 : 0;
+              const porDia = int('c-dia', 1);
+              $('c-grupos-wrap').hidden = $('c-passam-wrap').hidden = formato !== 'grupos';
+              $('c-volta-txt').textContent = formato === 'grupos' ? 'Ida y vuelta en los grupos' : 'Ida y vuelta';
+              $('c-terceiro').parentElement.hidden = formato === 'liga';
+              let jogos, etapas, nota = '';
+              if (formato === 'liga') {
+                const r = liga(n, volta);
+                jogos = r.jogos;
+                etapas = stat(r.rodadas, 'fechas') + stat(Math.floor(n / 2), 'partidos por fecha');
+                if (n % 2) nota = 'Como el número de equipos es impar, un equipo descansa en cada fecha.';
+              } else if (formato === 'mata') {
+                const f = fases(n);
+                jogos = (n - 1) * volta + terceiro;
+                etapas = stat(f, 'rondas');
+                const byes = 2 ** f - n;
+                if (byes) nota = `${byes} equipo${byes > 1 ? 's pasan' : ' pasa'} directo de la primera ronda, porque ${n} no es potencia de 2 (4, 8, 16, 32…).`;
+              } else {
+                const g = Math.min(int('c-grupos', 1), Math.floor(n / 2));
+                const base = Math.floor(n / g), extra = n % g;
+                let jg = 0;
+                for (let i = 0; i < g; i++) jg += liga(base + (i < extra ? 1 : 0), volta).jogos;
+                const q = Math.min(int('c-passam', 1), base);
+                const cls = g * q;
+                const jm = cls > 1 ? cls - 1 + terceiro : 0;
+                jogos = jg + jm;
+                etapas = stat(jg, 'partidos en grupos') + stat(jm, 'partidos en eliminatoria');
+                nota = `${g} grupos de ${extra ? `${base} a ${base + 1}` : base} equipos; ${cls} clasificados a la eliminatoria.`;
+                if (cls > 1 && (cls & (cls - 1))) nota += ' Como el número de clasificados no es potencia de 2, algunos pasan directo de la primera ronda (o usa los mejores terceros).';
+              }
+              $('c-out').innerHTML = `<div class="stats">${stat(jogos, 'partidos en total')}${etapas}${stat(Math.ceil(jogos / porDia), 'días de juego')}</div>${nota ? `<p class="tip">${nota}</p>` : ''}`;
+            }
+            $('calc').addEventListener('input', calc);
+            calc();
+          })();
+        </script>
+
+        <h2 id="todos-contra-todos">Todos contra todos: cada equipo juega contra todos</h2>
+        <p>En el sistema de liga (también llamado todos contra todos o round-robin), cada equipo enfrenta una vez a todos los demás. La fórmula es:</p>
+        <p class="tip"><strong>Partidos = n × (n − 1) ÷ 2</strong>, donde <em>n</em> es el número de equipos. Si es a ida y vuelta, simplemente no dividas entre dos.</p>
+        <p>Ejemplo con 8 equipos: 8 × 7 ÷ 2 = <strong>28 partidos</strong>. Como cada fecha tiene 4 partidos (8 equipos jugando a la vez), son <strong>7 fechas</strong>.</p>
+        <p>Con número impar de equipos, siempre queda uno libre en cada fecha. El total de partidos es el mismo de la fórmula, pero el torneo suma una fecha más: 7 equipos dan 21 partidos en 7 fechas de 3 partidos.</p>
+        <p>Todos contra todos es el formato más justo, porque un mal partido no deja fuera a nadie. Lo malo es que crece rápido: duplicar los equipos casi cuadruplica los partidos. Con 16 equipos ya son 120 partidos a una sola rueda.</p>
+
+        <h2 id="eliminacion">Eliminación directa: siempre un partido menos que el número de equipos</h2>
+        <p>En una llave eliminatoria cada partido deja fuera a un equipo. Para que quede un campeón, todos los demás deben ser eliminados, así que:</p>
+        <p class="tip"><strong>Partidos = n − 1</strong> (a partido único). Con ida y vuelta en todas las fases, el doble. Con partido por el 3.º puesto, suma 1.</p>
+        <p>16 equipos dan 15 partidos: 8 en octavos, 4 en cuartos, 2 en semifinales y la final. Cuando el número de equipos no es potencia de 2 (4, 8, 16, 32), algunos equipos pasan directo de la primera ronda. Con 12 equipos, por ejemplo, 4 pasan directo a cuartos.</p>
+        <p>Es el formato más rápido, ideal para un torneo de un solo día. El riesgo es que un equipo pague inscripción, viaje y juegue un solo partido.</p>
+
+        <h2 id="grupos">Grupos + eliminatoria: el formato de la Copa</h2>
+        <p>El punto medio más usado en torneos amateur es dividir a los equipos en grupos de todos contra todos y llevar a los mejores a la llave eliminatoria. Para contar los partidos, suma ambas etapas:</p>
+        <ul>
+          <li><strong>Grupos:</strong> aplica n × (n − 1) ÷ 2 en cada grupo y suma.</li>
+          <li><strong>Eliminatoria:</strong> número de clasificados − 1.</li>
+        </ul>
+        <p>Ejemplo: 16 equipos en 4 grupos de 4, clasificando los 2 mejores. Cada grupo tiene 6 partidos (24 en total) y la eliminatoria con 8 equipos tiene 7 partidos. <strong>Total: 31 partidos</strong>, frente a 120 si fuera liga completa. Cada equipo juega al menos 3 veces.</p>
+
+        <aside class="cta">
+          <img src="../../../assets/tabela-de-futebol.png" alt="" width="72" height="72" loading="lazy" />
+          <div>
+            <strong>Tabla de Fútbol</strong>
+            <p>Carga los equipos, la app arma el fixture y la tabla de posiciones se actualiza sola con cada resultado. Eliminatorias, grupos, goleadores y PDF para el grupo.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.prancheta.tabeladefutebol&amp;hl=es&amp;referrer=utm_source%3Dblog%26utm_medium%3Dpost%26utm_campaign%3Dcuantos-partidos-tiene-un-torneo" target="_blank" rel="noopener">Google Play</a>
+            <a class="button button-outline" href="https://apps.apple.com/app/id6841417165" target="_blank" rel="noopener">App Store</a>
+          </div>
+        </aside>
+
+        <h2 id="tabela">Tabla lista: partidos de 3 a 20 equipos</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Equipos</th><th class="num">Todos contra todos</th><th class="num">Fechas</th><th class="num">Ida y vuelta</th><th class="num">Eliminatoria</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>3</td><td class="num">3</td><td class="num">3</td><td class="num">6</td><td class="num">2</td></tr>
+              <tr><td>4</td><td class="num">6</td><td class="num">3</td><td class="num">12</td><td class="num">3</td></tr>
+              <tr><td>5</td><td class="num">10</td><td class="num">5</td><td class="num">20</td><td class="num">4</td></tr>
+              <tr><td>6</td><td class="num">15</td><td class="num">5</td><td class="num">30</td><td class="num">5</td></tr>
+              <tr><td>7</td><td class="num">21</td><td class="num">7</td><td class="num">42</td><td class="num">6</td></tr>
+              <tr><td>8</td><td class="num">28</td><td class="num">7</td><td class="num">56</td><td class="num">7</td></tr>
+              <tr><td>9</td><td class="num">36</td><td class="num">9</td><td class="num">72</td><td class="num">8</td></tr>
+              <tr><td>10</td><td class="num">45</td><td class="num">9</td><td class="num">90</td><td class="num">9</td></tr>
+              <tr><td>12</td><td class="num">66</td><td class="num">11</td><td class="num">132</td><td class="num">11</td></tr>
+              <tr><td>14</td><td class="num">91</td><td class="num">13</td><td class="num">182</td><td class="num">13</td></tr>
+              <tr><td>16</td><td class="num">120</td><td class="num">15</td><td class="num">240</td><td class="num">15</td></tr>
+              <tr><td>18</td><td class="num">153</td><td class="num">17</td><td class="num">306</td><td class="num">17</td></tr>
+              <tr><td>20</td><td class="num">190</td><td class="num">19</td><td class="num">380</td><td class="num">19</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Como referencia: las grandes ligas de 20 equipos a ida y vuelta (como LaLiga o la Premier League) suman exactamente 380 partidos en 38 jornadas.</p>
+
+        <h2>¿Qué formato elegir?</h2>
+        <ul>
+          <li><strong>Tienes un solo día (relámpago, evento, intercolegial):</strong> eliminación directa o grupos de 3 con llave corta.</li>
+          <li><strong>Tienes varios fines de semana:</strong> grupos + eliminatoria. Todos juegan varios partidos y además hay final.</li>
+          <li><strong>Es una liga que dura meses:</strong> todos contra todos, mejor si es a ida y vuelta.</li>
+        </ul>
+        <p>Elegido el formato, el siguiente paso es <a href="../como-armar-fixture-de-torneo/">armar el fixture fecha por fecha</a> y dejar escritos en el reglamento los <a href="../criterios-de-desempate-en-futbol/">criterios de desempate</a>.</p>
+        <aside class="cta">
+          <img src="../../../assets/tabela-de-futebol.png" alt="" width="72" height="72" loading="lazy" />
+          <div>
+            <strong>Tabla de Fútbol</strong>
+            <p>Carga los equipos, la app arma el fixture y la tabla de posiciones se actualiza sola con cada resultado. Eliminatorias, grupos, goleadores y PDF para el grupo.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.prancheta.tabeladefutebol&amp;hl=es&amp;referrer=utm_source%3Dblog%26utm_medium%3Dpost%26utm_campaign%3Dcuantos-partidos-tiene-un-torneo" target="_blank" rel="noopener">Google Play</a>
+            <a class="button button-outline" href="https://apps.apple.com/app/id6841417165" target="_blank" rel="noopener">App Store</a>
+          </div>
+        </aside>
+        <section class="faq">
+          <h2>Preguntas frecuentes</h2>
+          <details><summary>¿Cuántos partidos tiene un torneo con 8 equipos todos contra todos?</summary><p>A una sola rueda son 28 partidos, repartidos en 7 fechas de 4 partidos. A ida y vuelta son 56 partidos en 14 fechas.</p></details>
+          <details><summary>¿Cuántos partidos tiene una eliminatoria con 16 equipos?</summary><p>Son 15 partidos a encuentro único: 8 en octavos, 4 en cuartos, 2 en semifinales y 1 en la final. Con partido por el 3.º puesto, 16 partidos.</p></details>
+          <details><summary>¿Cuál es la fórmula para calcular los partidos en todos contra todos?</summary><p>Multiplica el número de equipos por el número de equipos menos uno y divide entre dos: n × (n − 1) ÷ 2. Con ida y vuelta, no dividas entre dos.</p></details>
+          <details><summary>¿Y cuando el número de equipos es impar?</summary><p>El total de partidos sigue la misma fórmula, pero en cada fecha un equipo queda libre. Por eso el torneo tiene una fecha más: con 7 equipos son 21 partidos en 7 fechas.</p></details>
+        </section>
+        <section class="related">
+          <h2>Lee también</h2>
+          <ul>
+            <li><a href="../como-armar-fixture-de-torneo/">Cómo armar el fixture de un torneo de fútbol, fecha por fecha</a></li>
+            <li><a href="../criterios-de-desempate-en-futbol/">Criterios de desempate en el fútbol: el orden correcto y cómo usarlos en tu torneo</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="footer">
+      <a href="../">Blog</a>
+      <a href="../../../termos/">Términos y privacidad</a>
+      <a href="mailto:contato@prancheta.cloud">Contacto</a>
+      <span>© 2026 Prancheta Apps. Todos los derechos reservados.</span>
+    </footer>
+  </body>
+</html>

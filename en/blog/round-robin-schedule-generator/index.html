@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#23803a" />
+    <title>Round-robin schedule generator: build fixtures free</title>
+    <meta name="description" content="Free round-robin fixture generator: enter your teams and get every round instantly. Learn the circle method, how byes work and how to alternate home and away." />
+    <link rel="canonical" href="https://prancheta.cloud/en/blog/round-robin-schedule-generator/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/como-montar-tabela-de-jogos-do-campeonato/" />
+    <link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/round-robin-schedule-generator/" />
+    <link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-armar-fixture-de-torneo/" />
+    <link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/como-montar-tabela-de-jogos-do-campeonato/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://prancheta.cloud/en/blog/round-robin-schedule-generator/" />
+    <meta property="og:title" content="Round-robin schedule generator: build fixtures free" />
+    <meta property="og:description" content="Free round-robin fixture generator: enter your teams and get every round instantly. Learn the circle method, how byes work and how to alternate home and away." />
+    <meta property="og:image" content="https://prancheta.cloud/assets/og.jpg" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Prancheta Apps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="Prancheta Blog" href="https://prancheta.cloud/en/blog/feed.xml" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"How to build a round-robin tournament schedule, round by round","description":"Free round-robin fixture generator: enter your teams and get every round instantly. Learn the circle method, how byes work and how to alternate home and away.","datePublished":"2026-11-27","dateModified":"2026-11-27","inLanguage":"en","mainEntityOfPage":"https://prancheta.cloud/en/blog/round-robin-schedule-generator/","image":"https://prancheta.cloud/assets/og.jpg","author":{"@type":"Organization","@id":"https://prancheta.cloud/#org","name":"Prancheta Apps","url":"https://prancheta.cloud/","logo":"https://prancheta.cloud/assets/logo.png"},"publisher":{"@type":"Organization","@id":"https://prancheta.cloud/#org","name":"Prancheta Apps","url":"https://prancheta.cloud/","logo":"https://prancheta.cloud/assets/logo.png"},"keywords":"round robin schedule generator, tournament fixture generator, soccer schedule maker, circle method round robin, printable tournament schedule"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Prancheta Apps","item":"https://prancheta.cloud/en/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://prancheta.cloud/en/blog/"},{"@type":"ListItem","position":3,"name":"How to build a round-robin tournament schedule, round by round","item":"https://prancheta.cloud/en/blog/round-robin-schedule-generator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you make a round-robin schedule with an odd number of teams?","acceptedAnswer":{"@type":"Answer","text":"Add a placeholder team called Bye and build the schedule as usual. Whoever is paired with Bye sits out that round. With 5 teams, each team gets exactly one bye across 5 rounds."}},{"@type":"Question","name":"How do you draw or randomize fixtures?","acceptedAnswer":{"@type":"Answer","text":"Shuffle the team list before applying the rotation method. Each team's drawn slot decides who they face each round, and the method guarantees zero duplicate matchups."}},{"@type":"Question","name":"How do you build the second half (return fixtures)?","acceptedAnswer":{"@type":"Answer","text":"Repeat the first-half rounds in the same order and flip home and away: every home team in the first half plays away in the second."}},{"@type":"Question","name":"Can I print the generated schedule?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enter your teams and click Print. The page automatically hides the rest of the site and prints only the rounds."}}]}]}</script>
+    <link rel="icon" href="../../../assets/icone-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../../../assets/icone-192.png" />
+    <link rel="preload" href="../../../assets/oswald-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../../styles.css" />
+  </head>
+  <body>
+    <header class="doc-header">
+      <a class="doc-brand" href="../../"><img src="../../../assets/logo.png" alt="" width="40" height="40" />Prancheta <span>Apps</span></a>
+      <div class="header-right">
+      <nav class="top-nav" aria-label="Main">
+        <a href="../../">Apps</a>
+        <a href="../" aria-current="page">Blog</a>
+      </nav>
+      <label class="lang-picker" aria-label="Language / Idioma">
+        <select onchange="if (this.value) location.href = this.value">
+          <option value="../../../blog/como-montar-tabela-de-jogos-do-campeonato/">🇧🇷 Português</option>
+          <option value="" selected>🇬🇧 English</option>
+          <option value="../../../es/blog/como-armar-fixture-de-torneo/">🇪🇸 Español</option>
+        </select>
+      </label>
+      </div>
+    </header>
+    <main>
+      <article class="post">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> › <a href="../">Blog</a> › Tournament</nav>
+        <h1>How to build a round-robin tournament schedule, round by round</h1>
+        <p class="lead">Writing out a fixture list on paper looks easy until the same team shows up twice in round three. There is a simple rotation method that never fails—and a free generator below that does it for you.</p>
+        <p class="meta">By Prancheta Apps · <time datetime="2026-11-27">November 27, 2026</time> · 6 min read</p>
+        <section class="tool" id="gerador">
+          <h3>Round-robin schedule generator</h3>
+          <form id="gen" onsubmit="return false">
+            <label>Teams (one per line)
+              <textarea id="g-times" spellcheck="false">Northside FC
+Park Rovers
+East End United
+Riverside Athletic
+Sunday City
+Valley Wanderers</textarea>
+            </label>
+            <div class="row" style="margin-top:12px">
+              <label class="check"><input id="g-volta" type="checkbox" /> Home and away (double round)</label>
+              <label class="check"><input id="g-sorteio" type="checkbox" /> Randomize order</label>
+            </div>
+            <button type="button" id="g-print">Print</button>
+          </form>
+          <div class="result" id="g-out" aria-live="polite"></div>
+        </section>
+        <script>
+          (() => {
+            const $ = (id) => document.getElementById(id);
+            const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+            let ordem = null;
+            function rodizio(nomes) {
+              const t = nomes.slice();
+              if (t.length % 2) t.push(null);
+              const n = t.length, rodadas = [];
+              for (let r = 0; r < n - 1; r++) {
+                const jogos = [];
+                for (let i = 0; i < n / 2; i++) {
+                  let a = t[i], b = t[n - 1 - i];
+                  if (i === 0 && r % 2) [a, b] = [b, a];
+                  jogos.push([a, b]);
+                }
+                rodadas.push(jogos);
+                t.splice(1, 0, t.pop());
+              }
+              return rodadas;
+            }
+            function gerar() {
+              let nomes = $('g-times').value.split('\n').map((s) => s.trim()).filter(Boolean);
+              nomes = [...new Set(nomes)].slice(0, 40);
+              if (nomes.length < 2) { $('g-out').innerHTML = '<p class="tip">Enter at least 2 teams.</p>'; return; }
+              if ($('g-sorteio').checked) {
+                if (!ordem || ordem.length !== nomes.length) ordem = nomes.map((_, i) => i).sort(() => Math.random() - 0.5);
+                nomes = ordem.map((i) => nomes[i]);
+              } else ordem = null;
+              let rodadas = rodizio(nomes);
+              if ($('g-volta').checked) rodadas = rodadas.concat(rodadas.map((js) => js.map(([a, b]) => [b, a])));
+              const total = rodadas.reduce((s, js) => s + js.filter(([a, b]) => a && b).length, 0);
+              $('g-out').innerHTML = `<p><strong>${nomes.length} teams, ${rodadas.length} rounds, ${total} games.</strong></p><div class="rounds">${rodadas.map((js, i) => `<div class="round"><b>Round ${i + 1}</b><ul>${js.map(([a, b]) => a && b ? `<li>${esc(a)} vs ${esc(b)}</li>` : `<li class="bye">Bye: ${esc(a || b)}</li>`).join('')}</ul></div>`).join('')}</div>`;
+            }
+            $('gen').addEventListener('input', gerar);
+            $('g-print').addEventListener('click', () => { document.body.classList.add('print-rounds'); window.print(); });
+            window.addEventListener('afterprint', () => document.body.classList.remove('print-rounds'));
+            gerar();
+          })();
+        </script>
+
+        <h2>The circle method (used by leagues worldwide)</h2>
+        <p>The standard way to build a round-robin schedule is called the <strong>circle method</strong> (or Berger tables). It guarantees three things that are surprisingly tricky by hand: every team plays every other team, nobody plays twice in the same round, and no matchup repeats.</p>
+        <h3>Step by step with 6 teams</h3>
+        <ol>
+          <li>Number the teams 1 to 6 and write them in two rows: 1, 2, 3 on top and 6, 5, 4 underneath.</li>
+          <li>Pair top against bottom: 1 vs 6, 2 vs 5, 3 vs 4. That is Round 1.</li>
+          <li>Keep team 1 fixed in place. Rotate every other team one step clockwise.</li>
+          <li>Read the new matchups. Repeat until you complete 5 rounds (number of teams minus one).</li>
+        </ol>
+        <p>Using the example teams from the generator above, the full schedule looks like this:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Round</th><th>Matches</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Northside FC vs Valley Wanderers · Park Rovers vs Sunday City · East End United vs Riverside Athletic</td></tr>
+              <tr><td>2</td><td>Sunday City vs Northside FC · Valley Wanderers vs Riverside Athletic · Park Rovers vs East End United</td></tr>
+              <tr><td>3</td><td>Northside FC vs Riverside Athletic · Sunday City vs East End United · Valley Wanderers vs Park Rovers</td></tr>
+              <tr><td>4</td><td>East End United vs Northside FC · Riverside Athletic vs Park Rovers · Sunday City vs Valley Wanderers</td></tr>
+              <tr><td>5</td><td>Northside FC vs Park Rovers · East End United vs Valley Wanderers · Riverside Athletic vs Sunday City</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>That gives 15 matches—matching the formula in <a href="../how-many-games-in-a-tournament/">how many games are in a tournament</a> for 6 teams.</p>
+
+        <h2>Odd number of teams: how byes work</h2>
+        <p>With 5, 7 or 9 teams, add a dummy team called <strong>Bye</strong> and run the circle method normally. Whichever team is matched against Bye rests that round. Every team gets exactly one bye per cycle, and the league gains one extra round.</p>
+
+        <h2>Home-and-away balance</h2>
+        <p>The circle method alternates home and away for the fixed team so it does not play every match at home. For a double round-robin, repeat the rounds in the same order and flip home and away for the return leg.</p>
+        <div class="tip">Organizer tip: schedule the biggest local derbies near the end of the season. It keeps the title race alive and brings a better crowd on the final matchdays.</div>
+
+        <aside class="cta">
+          <img src="../../../assets/tabela-de-futebol.png" alt="" width="72" height="72" loading="lazy" />
+          <div>
+            <strong>Football Table</strong>
+            <p>Add the teams, let the app build the schedule and update standings after every score. Knockout brackets, groups, top scorers and instant PDFs.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.prancheta.tabeladefutebol&amp;hl=en&amp;referrer=utm_source%3Dblog%26utm_medium%3Dpost%26utm_campaign%3Dround-robin-schedule-generator" target="_blank" rel="noopener">Google Play</a>
+            <a class="button button-outline" href="https://apps.apple.com/app/id6841417165" target="_blank" rel="noopener">App Store</a>
+          </div>
+        </aside>
+
+        <h2>The hard part starts after the schedule</h2>
+        <p>Generating the fixture list is just step one. Once the league kicks off, you have to log scores, recalculate standings, track goal difference, break ties and send updates to the group chat every week. That is where spreadsheets and notebooks break down.</p>
+        <p>Before matchday one, put your <a href="../soccer-tiebreaker-rules/">tiebreaker rules</a> in writing. It prevents half of all mid-season arguments.</p>
+        <aside class="cta">
+          <img src="../../../assets/tabela-de-futebol.png" alt="" width="72" height="72" loading="lazy" />
+          <div>
+            <strong>Football Table</strong>
+            <p>Add the teams, let the app build the schedule and update standings after every score. Knockout brackets, groups, top scorers and instant PDFs.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.prancheta.tabeladefutebol&amp;hl=en&amp;referrer=utm_source%3Dblog%26utm_medium%3Dpost%26utm_campaign%3Dround-robin-schedule-generator" target="_blank" rel="noopener">Google Play</a>
+            <a class="button button-outline" href="https://apps.apple.com/app/id6841417165" target="_blank" rel="noopener">App Store</a>
+          </div>
+        </aside>
+        <section class="faq">
+          <h2>Frequently asked questions</h2>
+          <details><summary>How do you make a round-robin schedule with an odd number of teams?</summary><p>Add a placeholder team called Bye and build the schedule as usual. Whoever is paired with Bye sits out that round. With 5 teams, each team gets exactly one bye across 5 rounds.</p></details>
+          <details><summary>How do you draw or randomize fixtures?</summary><p>Shuffle the team list before applying the rotation method. Each team's drawn slot decides who they face each round, and the method guarantees zero duplicate matchups.</p></details>
+          <details><summary>How do you build the second half (return fixtures)?</summary><p>Repeat the first-half rounds in the same order and flip home and away: every home team in the first half plays away in the second.</p></details>
+          <details><summary>Can I print the generated schedule?</summary><p>Yes. Enter your teams and click Print. The page automatically hides the rest of the site and prints only the rounds.</p></details>
+        </section>
+        <section class="related">
+          <h2>Read next</h2>
+          <ul>
+            <li><a href="../how-many-games-in-a-tournament/">How many games are in a tournament? Calculate it in seconds</a></li>
+            <li><a href="../soccer-tiebreaker-rules/">Soccer tiebreaker rules: the right order and how to use them in your league</a></li>
+          </ul>
+        </section>
+      </article>
+    </main>
+    <footer class="footer">
+      <a href="../">Blog</a>
+      <a href="../../../termos/">Terms and privacy</a>
+      <a href="mailto:contato@prancheta.cloud">Contact</a>
+      <span>© 2026 Prancheta Apps. All rights reserved.</span>
+    </footer>
+  </body>
+</html>
