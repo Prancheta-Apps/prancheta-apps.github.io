@@ -60,6 +60,12 @@ const locales = {
         iosId: '6841417165',
         pitch: 'Cadastre os times, o app monta os jogos e a classificação sai sozinha a cada placar. Mata-mata, grupos, artilharia e PDF para o grupo.',
       },
+      beach: {
+        name: 'Tabela de Beach Tennis',
+        icon: 'tabela-de-beach-tennis.png',
+        id: 'com.prancheta.tabeladebeachtennis',
+        pitch: 'Super 8 (de 5 a 20 jogadores), Rei da Quadra e torneio de duplas: placar em games, tie-break, ranking automático, imagem pro WhatsApp e PDF.',
+      },
       quadro: {
         name: 'Quadro Tático',
         icon: 'quadro-tatico.png',
@@ -133,6 +139,12 @@ const locales = {
         iosId: '6841417165',
         pitch: 'Carga los equipos, la app arma el fixture y la tabla de posiciones se actualiza sola con cada resultado. Eliminatorias, grupos, goleadores y PDF para el grupo.',
       },
+      beach: {
+        name: 'Tabla de Beach Tennis',
+        icon: 'tabela-de-beach-tennis.png',
+        id: 'com.prancheta.tabeladebeachtennis',
+        pitch: 'Super 8 (de 5 a 20 jugadores), Rey de la Cancha y torneos de parejas: marcador en juegos, tie-break, ranking automático, imagen para WhatsApp y PDF.',
+      },
       quadro: {
         name: 'Pizarra Táctica',
         icon: 'quadro-tatico.png',
@@ -205,6 +217,12 @@ const locales = {
         id: 'com.prancheta.tabeladefutebol',
         iosId: '6841417165',
         pitch: 'Add the teams, let the app build the schedule and update standings after every score. Knockout brackets, groups, top scorers and instant PDFs.',
+      },
+      beach: {
+        name: 'Beach Tennis Table',
+        icon: 'tabela-de-beach-tennis.png',
+        id: 'com.prancheta.tabeladebeachtennis',
+        pitch: 'Super 8 (5 to 20 players), King of the Court and doubles tournaments: game scores, tiebreaks, automatic rankings, WhatsApp images and PDFs.',
       },
       quadro: {
         name: 'Tactical Board',

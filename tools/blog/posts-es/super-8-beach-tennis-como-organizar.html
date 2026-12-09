@@ -1,0 +1,106 @@
+<!--
+{
+  "key": "super-8-beach-tennis",
+  "title": "Super 8 de beach tennis: cómo organizar + generador gratis",
+  "h1": "Cómo organizar un Super 8 de beach tennis (con generador de rondas)",
+  "description": "Genera gratis las 7 rondas del Super 8 de beach tennis: todos juegan con cada compañero una vez. Reglas, puntuación y cuándo usar Rey de la Cancha.",
+  "lead": "En el Super 8, ocho jugadores se reparten en dos canchas y cambian de pareja en cada ronda. Armar los cruces sin repetir compañero a mano cuesta — genera la tabla lista aquí abajo en segundos.",
+  "tag": "Beach Tennis",
+  "app": "beach",
+  "date": "2026-12-09",
+  "order": 1,
+  "minutes": 4,
+  "keywords": ["super 8 beach tennis", "tabla super 8 beach tennis", "como organizar super 8", "generador super 8 beach tennis", "rey de la cancha beach tennis", "torneo americano beach tennis"],
+  "related": ["como-armar-fixture-de-torneo", "llave-eliminatoria-torneo"],
+  "faq": [
+    {"q": "¿Cuántas rondas tiene un Super 8 de beach tennis?", "a": "Son exactamente 7 rondas en 2 canchas (14 partidos en total). Así cada jugador hace pareja una vez con cada uno de los otros 7 y enfrenta a cada rival dos veces."},
+    {"q": "¿Cómo se puntúa en el Super 8?", "a": "El ranking es individual: cada jugador suma los juegos ganados en todos sus partidos (por ejemplo, en un 4-2 los ganadores suman 4 juegos y los rivales 2). En caso de empate decide la diferencia de juegos."},
+    {"q": "¿Cuánto dura un Super 8?", "a": "Con sets a 4 juegos o partidos por tiempo de 12 a 15 minutos en dos canchas, las 7 rondas duran alrededor de 1h45 a 2 horas."},
+    {"q": "¿Y si somos 7, 10 o 12 jugadores?", "a": "El formato americano funciona de 5 a 20 jugadores. Cuando el total no es múltiplo de 4, el descanso rota en cada ronda para que todos jueguen la misma cantidad de partidos."}
+  ]
+}
+-->
+<section class="tool" id="gerador">
+          <h3>Generador de tabla Super 8</h3>
+          <form id="s8" onsubmit="return false">
+            <label>8 jugadores (uno por línea)
+              <textarea id="s8-nomes" spellcheck="false">Ana
+Bruno
+Carla
+Diego
+Eva
+Felipe
+Gabi
+Hugo</textarea>
+            </label>
+            <div class="row" style="margin-top:12px">
+              <label class="check"><input id="s8-sorteio" type="checkbox" /> Sortear el orden</label>
+            </div>
+            <button type="button" id="s8-print">Imprimir</button>
+          </form>
+          <div class="result" id="s8-out" aria-live="polite"></div>
+        </section>
+        <script>
+          (() => {
+            const $ = (id) => document.getElementById(id);
+            const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+            const rondas = [
+              [[0, 1, 2, 3], [4, 5, 6, 7]],
+              [[0, 2, 4, 6], [1, 3, 5, 7]],
+              [[0, 3, 4, 7], [1, 2, 5, 6]],
+              [[0, 4, 1, 5], [2, 6, 3, 7]],
+              [[0, 5, 2, 7], [1, 4, 3, 6]],
+              [[0, 6, 3, 5], [1, 7, 2, 4]],
+              [[0, 7, 1, 6], [2, 5, 3, 4]],
+            ];
+            let orden = null;
+            function generar() {
+              let nombres = $('s8-nomes').value.split('\n').map((s) => s.trim()).filter(Boolean);
+              if (nombres.length !== 8) {
+                $('s8-out').innerHTML = `<p class="tip">Escribe exactamente 8 jugadores (ahora hay ${nombres.length}). Para de 5 a 20 jugadores, usa la app Tabla de Beach Tennis.</p>`;
+                return;
+              }
+              if ($('s8-sorteio').checked) {
+                if (!orden) orden = [0, 1, 2, 3, 4, 5, 6, 7].sort(() => Math.random() - 0.5);
+                nombres = orden.map((i) => nombres[i]);
+              } else orden = null;
+              $('s8-out').innerHTML = `<p><strong>8 jugadores, 7 rondas, 14 partidos en 2 canchas.</strong> Cada uno juega 1 vez con cada compañero.</p><div class="rounds">${rondas.map((qs, i) => `<div class="round"><b>Ronda ${i + 1}</b><ul>${qs.map(([a, b, c, d], q) => `<li>Cancha ${q + 1}: ${esc(nombres[a])} y ${esc(nombres[b])} × ${esc(nombres[c])} y ${esc(nombres[d])}</li>`).join('')}</ul></div>`).join('')}</div>`;
+            }
+            $('s8').addEventListener('input', generar);
+            $('s8-print').addEventListener('click', () => { document.body.classList.add('print-rounds'); window.print(); });
+            window.addEventListener('afterprint', () => document.body.classList.remove('print-rounds'));
+            generar();
+          })();
+        </script>
+
+        <h2>Cómo funciona el Super 8</h2>
+        <p>El <strong>Super 8</strong> (torneo americano de 8 jugadores) es el formato más usado en los clubes de beach tennis cuando nadie quiere jugar con pareja fija. En <strong>7 rondas</strong> usando 2 canchas en paralelo:</p>
+        <ul>
+          <li>Cada jugador hace pareja <strong>una sola vez</strong> con cada uno de los otros 7 participantes.</li>
+          <li>Cada jugador enfrenta a cada rival <strong>exactamente dos veces</strong>.</li>
+          <li>Nadie descansa en ninguna ronda.</li>
+        </ul>
+
+        <h2>Marcador y clasificación individual</h2>
+        <p>Como las parejas cambian en cada ronda, la tabla es <strong>individual</strong>. Los formatos más usados para terminar en unas 2 horas son:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Formato de partido</th><th>Definición</th><th>Duración media (7 rondas)</th></tr></thead>
+            <tbody>
+              <tr><td>Set a 4 juegos</td><td>Tie-break en 3-3 o 4-4</td><td>~1h45</td></tr>
+              <tr><td>Set a 6 juegos</td><td>Tie-break en 6-6</td><td>~2h30</td></tr>
+              <tr><td>Por tiempo (12–15 min)</td><td>Vale el marcador al sonar el silbato</td><td>~1h45</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Al terminar cada partido, los dos integrantes de la pareja suman los <strong>juegos ganados</strong>. Gana quien acumule más juegos; en caso de empate suele definir la <strong>diferencia de juegos</strong>.</p>
+
+        {{cta}}
+
+        <h2>Cuando no son exactamente 8 jugadores</h2>
+        <p>En la práctica casi siempre se suma alguien a último momento o falta un jugador. Hay dos salidas muy fáciles:</p>
+        <ul>
+          <li><strong>Super de 5 a 20 jugadores</strong>: mantiene la rotación de parejas en cada ronda. Cuando el número no es múltiplo de 4 (7, 9 o 10), el descanso se reparte por igual.</li>
+          <li><strong>Rey de la Cancha</strong>: ideal para 8, 12 o 16 jugadores. Quien gana sube de cancha, quien pierde baja y las parejas se desarman para la siguiente ronda.</li>
+        </ul>
+        <div class="tip">Consejo de organizador: carga los marcadores en el celular al cerrar cada ronda y manda la imagen del ranking al grupo de WhatsApp para mantener la emoción hasta el final.</div>
