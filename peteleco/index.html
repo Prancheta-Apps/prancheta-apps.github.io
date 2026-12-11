@@ -33,8 +33,15 @@
         var qs = new URLSearchParams(window.location.search);
         if (qs.get('no-redirect') === '1') return;
         var ua = navigator.userAgent || '';
+        var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
         var isAndroid = /Android/i.test(ua);
+        var iosUrl = 'https://apps.apple.com/app/id6846058076';
         var androidBase = 'https://play.google.com/store/apps/details?id=com.prancheta.peteleco';
+
+        if (isIOS && iosUrl) {
+          window.location.replace(iosUrl);
+          return;
+        }
         if (isAndroid) {
           var utm = [];
           ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) {
@@ -52,7 +59,8 @@
       <h1>Peteleco Cards</h1>
       <p>Futebol de botão com cartas de habilidade: Rota do Brasil, Desafio do Dia, contra o computador ou a dois no mesmo aparelho.</p>
       <div class="redirect-actions">
-        <a class="button" href="https://play.google.com/store/apps/details?id=com.prancheta.peteleco&amp;hl=pt-BR" rel="noopener">Baixar no Google Play (Android)</a>
+        <a class="button" href="https://apps.apple.com/app/id6846058076" rel="noopener">Baixar na App Store (iPhone / iPad)</a>
+        <a class="button button-outline" href="https://play.google.com/store/apps/details?id=com.prancheta.peteleco&amp;hl=pt-BR" rel="noopener">Baixar no Google Play (Android)</a>
       </div>
       <div class="redirect-links">
         <a href="./privacidade/">Privacidade</a>

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, follow" />
-    <title>Quadro Tático — Baixar grátis</title>
+    <title>Quadro Tático — Baixar grátis (iOS e Android)</title>
     <meta name="description" content="Prancheta tática com jogada animada: 14 modalidades, formações prontas, material de treino e envio para o time." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Quadro Tático: Futebol e Futsal — Baixar grátis" />
@@ -22,7 +22,6 @@
       .redirect-card p { color: var(--muted); margin: 0 0 24px; font-size: 0.96rem; }
       .redirect-actions { display: flex; flex-direction: column; gap: 10px; }
       .redirect-actions .button { width: 100%; text-align: center; justify-content: center; }
-      .redirect-note { font-size: 0.85rem; color: var(--muted); margin-top: 12px; }
       .redirect-back { display: inline-block; margin-top: 20px; color: var(--muted); font-size: 0.88rem; text-decoration: none; }
       .redirect-back:hover { text-decoration: underline; }
     </style>
@@ -33,7 +32,7 @@
         var ua = navigator.userAgent || '';
         var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
         var isAndroid = /Android/i.test(ua);
-        var iosUrl = '';
+        var iosUrl = 'https://apps.apple.com/app/id6845693041';
         var androidBase = 'https://play.google.com/store/apps/details?id=com.prancheta.quadrotaticodeesportes';
 
         if (isIOS && iosUrl) {
@@ -57,9 +56,9 @@
       <h1>Quadro Tático</h1>
       <p>Prancheta tática com jogada animada: monte os passos, dê play e envie ao time.</p>
       <div class="redirect-actions">
-        <a class="button" href="https://play.google.com/store/apps/details?id=com.prancheta.quadrotaticodeesportes&amp;hl=pt-BR" rel="noopener">Baixar no Google Play (Android)</a>
+        <a class="button" href="https://apps.apple.com/app/id6845693041" rel="noopener">Baixar na App Store (iPhone / iPad)</a>
+        <a class="button button-outline" href="https://play.google.com/store/apps/details?id=com.prancheta.quadrotaticodeesportes&amp;hl=pt-BR" rel="noopener">Baixar no Google Play (Android)</a>
       </div>
-      <p class="redirect-note">Versão para iPhone/iPad em aprovação na App Store.</p>
       <a class="redirect-back" href="../">Ver todos os apps da Prancheta →</a>
     </main>
   </body>
