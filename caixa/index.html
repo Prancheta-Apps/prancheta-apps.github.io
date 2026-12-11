@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Caixa da Pelada — Baixar grátis</title>
+    <meta name="description" content="Controle o caixa e as mensalidades da pelada: marque quem pagou, veja quem deve e mande o resumo no grupo." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Caixa da Pelada: Mensalidade — Baixar grátis" />
+    <meta property="og:description" content="Controle o caixa e as mensalidades da pelada: marque quem pagou e mande o resumo no grupo." />
+    <meta property="og:url" content="https://prancheta.cloud/caixa/" />
+    <meta property="og:image" content="https://prancheta.cloud/assets/caixa-da-pelada.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="../assets/icone-192.png" type="image/png" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      body { min-height: 100svh; display: grid; place-items: center; padding: 24px; }
+      .redirect-card { width: 100%; max-width: 420px; background: var(--card); border-radius: 20px; padding: 32px 24px; text-align: center; box-shadow: 0 12px 32px rgba(13, 42, 20, 0.08); border: 1px solid rgba(13, 42, 20, 0.08); }
+      .redirect-card img { width: 96px; height: 96px; border-radius: 22px; margin-bottom: 16px; box-shadow: 0 6px 16px rgba(13, 42, 20, 0.14); }
+      .redirect-card h1 { font-size: 1.75rem; margin-bottom: 10px; }
+      .redirect-card p { color: var(--muted); margin: 0 0 24px; font-size: 0.96rem; }
+      .redirect-actions { display: flex; flex-direction: column; gap: 10px; }
+      .redirect-actions .button { width: 100%; text-align: center; justify-content: center; }
+      .redirect-note { font-size: 0.85rem; color: var(--muted); margin-top: 12px; }
+      .redirect-back { display: inline-block; margin-top: 20px; color: var(--muted); font-size: 0.88rem; text-decoration: none; }
+      .redirect-back:hover { text-decoration: underline; }
+    </style>
+    <script>
+      (function () {
+        var qs = new URLSearchParams(window.location.search);
+        if (qs.get('no-redirect') === '1') return;
+        var ua = navigator.userAgent || '';
+        var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+        var isAndroid = /Android/i.test(ua);
+        var iosUrl = '';
+        var androidBase = 'https://play.google.com/store/apps/details?id=com.prancheta.financafacil';
+
+        if (isIOS && iosUrl) {
+          window.location.replace(iosUrl);
+          return;
+        }
+        if (isAndroid) {
+          var utm = [];
+          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) {
+            if (qs.get(k)) utm.push(k + '=' + qs.get(k));
+          });
+          var target = utm.length ? androidBase + '&referrer=' + encodeURIComponent(utm.join('&')) : androidBase;
+          window.location.replace(target);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="redirect-card">
+      <img src="../assets/caixa-da-pelada.png" alt="Caixa da Pelada" width="96" height="96" />
+      <h1>Caixa da Pelada</h1>
+      <p>Controle o caixa e as mensalidades da pelada: marque quem pagou e mande o resumo no grupo.</p>
+      <div class="redirect-actions">
+        <a class="button" href="https://play.google.com/store/apps/details?id=com.prancheta.financafacil&amp;hl=pt-BR" rel="noopener">Baixar no Google Play (Android)</a>
+      </div>
+      <p class="redirect-note">Disponível para Android.</p>
+      <a class="redirect-back" href="../">Ver todos os apps da Prancheta →</a>
+    </main>
+  </body>
+</html>
