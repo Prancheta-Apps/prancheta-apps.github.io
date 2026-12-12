@@ -344,3 +344,27 @@ figcaption { margin-top: 6px; font-size: 0.9rem; color: var(--muted); text-align
 .post-card h3 { font-size: 1.35rem; color: var(--ink); }
 
 .follow p a { color: var(--green-dark); font-weight: 700; }
+
+.live-card { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: 860px; margin: 0 auto; padding: 36px 24px; border-radius: 24px; color: #ffffff; background: radial-gradient(circle at 85% 0%, rgba(255, 196, 0, 0.22), transparent 45%), linear-gradient(135deg, var(--green-dark), #0d2a14); box-shadow: 0 12px 32px rgba(13, 42, 20, 0.22); }
+
+.live-card h2 { color: #ffffff; }
+
+.live-card p { max-width: 620px; margin: 0; color: rgba(255, 255, 255, 0.88); }
+
+.live-card .live-works { font-size: 0.92rem; color: var(--yellow); font-weight: 700; }
+
+.live-tag { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #0d2a14; background: var(--yellow); }
+
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #e0242b; animation: live-pulse 1.4s ease-in-out infinite; }
+
+@keyframes live-pulse { 50% { opacity: 0.3; } }
+
+.live-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
+
+.live-button { color: #0d2a14; background: var(--yellow); }
+
+.live-outline { color: #ffffff; border-color: rgba(255, 255, 255, 0.6); }
+
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+
+#aovivo { padding-top: 40px; }
