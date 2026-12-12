@@ -27,8 +27,9 @@
     <link rel="stylesheet" href="../styles.css" />
   </head>
   <body>
-    <header class="doc-header">
-      <h1 class="doc-brand"><img src="../assets/logo.png" alt="" width="40" height="40" />Prancheta <span>Apps</span></h1>
+    <header class="hero">
+      <div class="top">
+      <a class="doc-brand" href="./"><img src="../assets/logo.png" alt="" width="40" height="40" />Prancheta <span>Apps</span></a>
       <label class="lang-picker" aria-label="Lingua / Language">
         <select onchange="if (this.value) location.href = this.value">
           <option value="../">🇧🇷 Português</option>
@@ -39,10 +40,29 @@
           <option value="../de/">🇩🇪 Deutsch</option>
         </select>
       </label>
+      </div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>App per chi <span>organizza il gioco</span></h1>
+          <p>Tabellone del torneo, beach tennis, lavagna tattica e cassa della squadra. Gratis, fatte in Brasile, per Android e iPhone.</p>
+          <div class="hero-actions">
+            <a class="button" href="#apps">Vedi le app</a>
+            <a class="button button-ghost" href="#aovivo"><span class="live-dot"></span>Il tuo torneo in diretta in TV</a>
+          </div>
+        </div>
+        <div class="hero-icons" aria-hidden="true">
+          <img src="../assets/tabela-de-futebol.png" alt="" width="120" height="120" />
+          <img src="../assets/tabela-de-beach-tennis.png" alt="" width="120" height="120" />
+          <img src="../assets/peteleco-cards.png" alt="" width="120" height="120" />
+          <img src="../assets/quadro-tatico.png" alt="" width="120" height="120" />
+          <img src="../assets/caixa-da-pelada.png" alt="" width="120" height="120" />
+        </div>
+      </div>
     </header>
     <main>
       <section id="aovivo" class="section">
         <div class="live-card">
+          <div class="live-copy">
           <span class="live-tag"><span class="live-dot"></span>Novità</span>
           <h2>Prancheta Live</h2>
           <p>Il tuo torneo in diretta sul maxischermo e su ogni telefono. Inserisci il risultato nell’app e la TV del circolo e il telefono di ogni giocatore si aggiornano subito, con il tuo marchio, gli sponsor e il podio finale.</p>
@@ -51,6 +71,8 @@
             <a class="button live-button" href="https://aovivo.prancheta.cloud/?lang=en&amp;utm_source=prancheta_home#demo" target="_blank" rel="noopener">Guarda la demo dal vivo</a>
             <a class="button button-outline live-outline" href="https://aovivo.prancheta.cloud/?lang=en&amp;utm_source=prancheta_home" target="_blank" rel="noopener">Come funziona</a>
           </div>
+          </div>
+          <a class="live-tv" href="https://aovivo.prancheta.cloud/fut/demo-futebol?tv=1" target="_blank" rel="noopener"><img src="../assets/aovivo-tv.jpg" alt="Schermo del circolo con Prancheta Live" width="1200" height="675" loading="lazy" /></a>
         </div>
       </section>
       <section id="apps" class="section">
