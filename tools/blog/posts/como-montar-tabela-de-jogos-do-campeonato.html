@@ -1,14 +1,14 @@
 <!--
 {
-  "title": "Como montar a tabela de jogos do campeonato (gerador grátis)",
+  "title": "Gerador de tabela de jogos grátis: monte seu campeonato (4 a 40 times)",
   "h1": "Como montar a tabela de jogos de um campeonato, rodada por rodada",
-  "description": "Gere a tabela de jogos do seu campeonato grátis: digite os times e veja todas as rodadas. Entenda o método do rodízio, a folga e o mando de campo.",
-  "lead": "Montar a tabela no caderno parece fácil até o terceiro time jogar duas vezes na mesma rodada. Existe um método simples que nunca erra, e um gerador aqui embaixo que faz tudo sozinho.",
+  "description": "Gerador grátis de tabela de jogos (pontos corridos, turno e returno, com folga) + tabelas prontas de 4, 5, 6 e 8 times para imprimir.",
+  "lead": "Montar a tabela no caderno parece fácil até o terceiro time jogar duas vezes na mesma rodada. Use o gerador grátis aqui embaixo (de 2 a 40 times, com botão de imprimir) ou copie os modelos prontos de 4, 5, 6 e 8 times.",
   "tag": "Campeonato",
   "app": "tabela",
-  "date": "2026-11-27",
+  "date": "2026-12-14",
   "order": 2,
-  "minutes": 6,
+  "minutes": 7,
   "keywords": ["como montar tabela de campeonato", "gerador de tabela de jogos", "tabela de jogos pontos corridos", "rodízio de times", "tabela de campeonato para imprimir"],
   "related": ["quantos-jogos-tem-um-campeonato", "criterios-de-desempate-no-futebol"],
   "faq": [
@@ -103,8 +103,61 @@ Unidos da Vila</textarea>
         </div>
         <p>São 15 jogos, exatamente o que a fórmula de <a href="../quantos-jogos-tem-um-campeonato/">quantos jogos tem um campeonato</a> prevê para 6 times.</p>
 
-        <h2>Número ímpar de times: a folga</h2>
+        <h2>Número ímpar de times: a folga (exemplo com 5 times)</h2>
         <p>Com 5, 7 ou 9 times, acrescente um time imaginário chamado <strong>Folga</strong> e monte a tabela normalmente. Quem "enfrenta" a Folga descansa naquela rodada. Cada time folga exatamente uma vez por turno, e o campeonato ganha uma rodada a mais.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Rodada</th><th>Jogos (5 times)</th><th>Folga</th></tr></thead>
+            <tbody>
+              <tr><td>1ª</td><td>Time 2 × Time 5 · Time 3 × Time 4</td><td>Time 1</td></tr>
+              <tr><td>2ª</td><td>Time 1 × Time 5 · Time 2 × Time 3</td><td>Time 4</td></tr>
+              <tr><td>3ª</td><td>Time 1 × Time 4 · Time 5 × Time 3</td><td>Time 2</td></tr>
+              <tr><td>4ª</td><td>Time 1 × Time 3 · Time 4 × Time 2</td><td>Time 5</td></tr>
+              <tr><td>5ª</td><td>Time 1 × Time 2 · Time 4 × Time 5</td><td>Time 3</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Modelos prontos de 4 e 8 times</h2>
+        <p>Se você só quer copiar rápido para um torneio de um dia ou final de semana, aqui estão os dois tamanhos mais comuns:</p>
+        <h3>Tabela pronta de 4 times (3 rodadas, 6 jogos)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Rodada</th><th>Jogos</th></tr></thead>
+            <tbody>
+              <tr><td>1ª</td><td>Time 1 × Time 4 · Time 2 × Time 3</td></tr>
+              <tr><td>2ª</td><td>Time 1 × Time 3 · Time 4 × Time 2</td></tr>
+              <tr><td>3ª</td><td>Time 1 × Time 2 · Time 3 × Time 4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Tabela pronta de 8 times (7 rodadas, 28 jogos)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Rodada</th><th>Jogos</th></tr></thead>
+            <tbody>
+              <tr><td>1ª</td><td>1×8 · 2×7 · 3×6 · 4×5</td></tr>
+              <tr><td>2ª</td><td>1×7 · 8×6 · 2×5 · 3×4</td></tr>
+              <tr><td>3ª</td><td>1×6 · 7×5 · 8×4 · 2×3</td></tr>
+              <tr><td>4ª</td><td>1×5 · 6×4 · 7×3 · 8×2</td></tr>
+              <tr><td>5ª</td><td>1×4 · 5×3 · 6×2 · 7×8</td></tr>
+              <tr><td>6ª</td><td>1×3 · 4×2 · 5×8 · 6×7</td></tr>
+              <tr><td>7ª</td><td>1×2 · 3×8 · 4×7 · 5×6</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Pontos corridos, grupos ou mata-mata: qual escolher?</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Formato</th><th>Ideal para</th><th>Jogos por time</th></tr></thead>
+            <tbody>
+              <tr><td>Pontos corridos (turno único)</td><td>4 a 10 times com várias semanas</td><td>N − 1 jogos</td></tr>
+              <tr><td>Grupos + <a href="../chaveamento-mata-mata/">mata-mata</a></td><td>8 a 32 times (estilo Copa)</td><td>3 jogos nos grupos + eliminatórias</td></tr>
+              <tr><td>Mata-mata direto</td><td>Torneio de 1 dia com muitos times</td><td>1 a 4 jogos (eliminação simples)</td></tr>
+            </tbody>
+          </table>
+        </div>
 
         <h2>Mando de campo e returno</h2>
         <p>O rodízio já alterna o mando do time fixo, para ele não jogar sempre em casa. Se o campeonato tem returno, repita as rodadas na mesma ordem e troque o mando: quem foi mandante no turno é visitante no returno.</p>
