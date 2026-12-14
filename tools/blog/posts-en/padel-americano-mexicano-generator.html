@@ -1,0 +1,99 @@
+<!--
+{
+  "key": "padel-americano",
+  "title": "Padel Americano & Mexicano: How to Run One + Free Generator",
+  "h1": "How to run a Padel Americano & Mexicano (with free round generator)",
+  "description": "Free Padel Americano schedule generator for 8 players (7 rounds, 2 courts). Learn 16, 21, 24 & 32-point scoring rules and when to pick Americano, Mexicano or Pozo.",
+  "lead": "Padel Americano lets players sign up solo and rotate partners every round. Generate a balanced 8-player schedule below in seconds — and see when to switch to Mexicano or King of the Court (Pozo).",
+  "tag": "Padel",
+  "app": "padel",
+  "date": "2026-12-14",
+  "order": 1,
+  "minutes": 5,
+  "keywords": ["padel americano generator", "padel mexicano rules", "padel americano 8 players", "24 point padel americano", "king of the court padel", "pozo padel tournament"],
+  "related": ["beach-tennis-super-8-americano-generator", "how-to-build-a-round-robin-schedule"],
+  "faq": [
+    {"q": "What is the difference between Padel Americano and Mexicano?", "a": "In Americano, all rounds are scheduled upfront so everyone partners with everyone else. In Mexicano, each new round is generated dynamically from the live leaderboard: #1 + #4 play #2 + #3, #5 + #8 play #6 + #7, keeping matches tighter as the tournament progresses."},
+    {"q": "How many points do you play in Padel Americano?", "a": "Clubs usually play 16, 21, 24 or 32 fixed points per match (4 serves per player). In a 24-point match, entering 15 for one pair automatically means 9 for the other."},
+    {"q": "How long does an 8-player Americano take on 2 courts?", "a": "With 24-point matches (about 12–15 minutes each), all 7 rounds on 2 courts take roughly 1h45 to 2 hours."},
+    {"q": "What if we have 6, 10, 12 or 16 players?", "a": "Americano supports 5 to 20 players with rotating byes whenever the count isn't a multiple of 4. For 8 to 32 players, Mexicano or Pozo (King of the Court) scales cleanly across multiple courts."}
+  ]
+}
+-->
+<section class="tool" id="gerador">
+          <h3>Free 8-Player Padel Americano Generator</h3>
+          <form id="pa" onsubmit="return false">
+            <label>8 players (one per line)
+              <textarea id="pa-nomes" spellcheck="false">Alex
+Carlos
+Sofia
+Marco
+Elena
+David
+Lucas
+Emma</textarea>
+            </label>
+            <div class="row" style="margin-top:12px">
+              <label class="check"><input id="pa-sorteio" type="checkbox" /> Shuffle order</label>
+            </div>
+            <button type="button" id="pa-print">Print</button>
+          </form>
+          <div class="result" id="pa-out" aria-live="polite"></div>
+        </section>
+        <script>
+          (() => {
+            const $ = (id) => document.getElementById(id);
+            const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+            const rounds = [
+              [[0, 1, 2, 3], [4, 5, 6, 7]],
+              [[0, 2, 4, 6], [1, 3, 5, 7]],
+              [[0, 3, 4, 7], [1, 2, 5, 6]],
+              [[0, 4, 1, 5], [2, 6, 3, 7]],
+              [[0, 5, 2, 7], [1, 4, 3, 6]],
+              [[0, 6, 3, 5], [1, 7, 2, 4]],
+              [[0, 7, 1, 6], [2, 5, 3, 4]],
+            ];
+            let order = null;
+            function render() {
+              let names = $('pa-nomes').value.split('\n').map((s) => s.trim()).filter(Boolean);
+              if (names.length !== 8) {
+                $('pa-out').innerHTML = `<p class="tip">Enter exactly 8 players (currently ${names.length}). For 5–20 players or Mexicano up to 32, use the Padel Americano app.</p>`;
+                return;
+              }
+              if ($('pa-sorteio').checked) {
+                if (!order) order = [0, 1, 2, 3, 4, 5, 6, 7].sort(() => Math.random() - 0.5);
+                names = order.map((i) => names[i]);
+              } else order = null;
+              $('pa-out').innerHTML = `<p><strong>8 players, 7 rounds, 14 matches on 2 courts.</strong> Every player partners with everyone else exactly once.</p><div class="rounds">${rounds.map((qs, i) => `<div class="round"><b>Round ${i + 1}</b><ul>${qs.map(([a, b, c, d], q) => `<li>Court ${q + 1}: ${esc(names[a])} &amp; ${esc(names[b])} vs ${esc(names[c])} &amp; ${esc(names[d])}</li>`).join('')}</ul></div>`).join('')}</div>`;
+            }
+            $('pa').addEventListener('input', render);
+            $('pa-print').addEventListener('click', () => { document.body.classList.add('print-rounds'); window.print(); });
+            window.addEventListener('afterprint', () => document.body.classList.remove('print-rounds'));
+            render();
+          })();
+        </script>
+
+        <h2>How Padel Americano Scoring Works</h2>
+        <p>Instead of playing full sets, each <strong>Padel Americano</strong> match uses a fixed total number of points — most commonly <strong>16, 21, 24 or 32 points</strong>. Each player serves 4 times in a row, keeping every court finishing at the same time.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Match total</th><th>Serves per player</th><th>Average duration (7 rounds)</th></tr></thead>
+            <tbody>
+              <tr><td>16 points</td><td>4 serves each</td><td>~1h15</td></tr>
+              <tr><td>21 points</td><td>5 serves (no ties)</td><td>~1h35</td></tr>
+              <tr><td>24 points (most popular)</td><td>6 serves each</td><td>~1h50</td></tr>
+              <tr><td>32 points</td><td>8 serves each</td><td>~2h20</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Every point won counts toward each player's <strong>individual leaderboard</strong>. If a match ends <strong>15–9</strong>, both winners earn 15 points and both opponents earn 9 points. Ties on total points are broken by <strong>point difference</strong> and then <strong>wins</strong>.</p>
+
+        {{cta}}
+
+        <h2>Americano vs. Mexicano vs. Pozo (King of the Court)</h2>
+        <ul>
+          <li><strong>Americano (5–20 players)</strong>: best for social mixers — guarantees everyone plays with and against everyone else.</li>
+          <li><strong>Mexicano (8–32 players)</strong>: best for mixed skill levels. After every round, live standings pair <strong>#1 + #4 vs #2 + #3</strong> on Court 1, #5 + #8 vs #6 + #7 on Court 2, delivering ultra-balanced matches.</li>
+          <li><strong>King of the Court / Pozo (8–40 players)</strong>: winners move up a court, losers move down, and pairs split after every round — fast-paced Friday night action.</li>
+        </ul>
+        <div class="tip">Club tip: in the Padel Americano app, type one side's score (e.g. 15) and the other side (9) fills automatically — plus you can export clean WhatsApp standings cards or broadcast live on your club TV.</div>

@@ -67,6 +67,13 @@ const locales = {
         iosId: '6845692726',
         pitch: 'Super 8 (de 5 a 20 jogadores), Rei da Quadra e torneio de duplas: placar em games, tie-break, ranking automático, imagem pro WhatsApp e PDF.',
       },
+      padel: {
+        name: 'Tabela de Padel',
+        icon: 'tabela-de-padel.png',
+        id: 'com.prancheta.tabeladepadel',
+        iosId: '6847098635',
+        pitch: 'Americano (5 a 20 jogadores), Mexicano (até 32), Pozo (Rei da Quadra), grupos e mata-mata: placar em 16/21/24/32 pontos ou sets, ranking na hora, imagem pro WhatsApp, PDF e Modo TV.',
+      },
       quadro: {
         name: 'Quadro Tático',
         icon: 'quadro-tatico.png',
@@ -150,6 +157,13 @@ const locales = {
         iosId: '6845692726',
         pitch: 'Super 8 (de 5 a 20 jugadores), Rey de la Cancha y torneos de parejas: marcador en juegos, tie-break, ranking automático, imagen para WhatsApp y PDF.',
       },
+      padel: {
+        name: 'Pádel Americano',
+        icon: 'tabela-de-padel.png',
+        id: 'com.prancheta.tabeladepadel',
+        iosId: '6847098635',
+        pitch: 'Americano (5 a 20 jugadores), Mexicano (hasta 32), Pozo (Rey de la Pista), grupos y eliminatorias: marcador a 16/21/24/32 puntos o sets, ranking en vivo, imagen para WhatsApp, PDF y Modo TV.',
+      },
       quadro: {
         name: 'Pizarra Táctica',
         icon: 'quadro-tatico.png',
@@ -232,6 +246,13 @@ const locales = {
         id: 'com.prancheta.tabeladebeachtennis',
         iosId: '6845692726',
         pitch: 'Super 8 (5 to 20 players), King of the Court and doubles tournaments: game scores, tiebreaks, automatic rankings, WhatsApp images and PDFs.',
+      },
+      padel: {
+        name: 'Padel Americano',
+        icon: 'tabela-de-padel.png',
+        id: 'com.prancheta.tabeladepadel',
+        iosId: '6847098635',
+        pitch: 'Americano (5 to 20 players), Mexicano (up to 32), King of the Court (Pozo), groups & brackets: 16/21/24/32-point scoring or sets, live rankings, WhatsApp cards, PDF & Live TV Mode.',
       },
       quadro: {
         name: 'Tactical Board',

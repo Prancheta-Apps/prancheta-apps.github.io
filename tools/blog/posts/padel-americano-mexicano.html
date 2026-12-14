@@ -1,0 +1,99 @@
+<!--
+{
+  "key": "padel-americano",
+  "title": "Padel Americano e Mexicano: como organizar + gerador grátis",
+  "h1": "Padel Americano e Mexicano: como organizar (com gerador de rodadas)",
+  "description": "Gere as 7 rodadas do Padel Americano grátis: todo mundo joga com cada parceiro uma vez. Entenda a pontuação de 16, 21, 24 ou 32 pontos e a diferença para Mexicano e Pozo.",
+  "lead": "No Padel Americano, todo mundo joga junto sem precisar de dupla fixa, trocando de parceiro a cada rodada. Gere a tabela de 8 jogadores pronta aqui embaixo e entenda quando escolher Americano, Mexicano ou Pozo.",
+  "tag": "Padel",
+  "app": "padel",
+  "date": "2026-12-14",
+  "order": 1,
+  "minutes": 5,
+  "keywords": ["padel americano", "padel mexicano", "torneio americano de padel", "gerador padel americano", "pozo padel", "tabela de padel", "pontuação 24 pontos padel"],
+  "related": ["super-8-beach-tennis", "como-montar-tabela-de-jogos-do-campeonato"],
+  "faq": [
+    {"q": "Qual a diferença entre Padel Americano e Mexicano?", "a": "No Americano todas as rodadas já nascem sorteadas para que cada jogador faça dupla com todos os outros (1x cada no de 8 jogadores). No Mexicano as rodadas são montadas dinamicamente pelo ranking ao vivo: 1º + 4º jogam contra 2º + 3º, deixando os jogos cada vez mais equilibrados."},
+    {"q": "Quantos pontos tem uma partida de Padel Americano?", "a": "Os formatos mais usados são 16, 21, 24 ou 32 pontos fixos por jogo (cada dupla saca 4 vezes seguidas). Quando uma dupla faz 15 pontos no de 24, a outra automaticamente fica com 9."},
+    {"q": "Quanto tempo dura um Americano de 8 jogadores em 2 quadras?", "a": "Com partidas de 24 pontos (cerca de 12 a 15 minutos cada), as 7 rodadas em 2 pistas duram aproximadamente 1h45 a 2 horas."},
+    {"q": "E se o grupo tiver 10, 12 ou 16 jogadores?", "a": "O Americano funciona de 5 a 20 jogadores (com folgas rotativas quando não fecha múltiplo de 4), e o Mexicano ou Pozo (Rei da Quadra) funcionam muito bem para 8, 12, 16 ou até 32 jogadores."}
+  ]
+}
+-->
+<section class="tool" id="gerador">
+          <h3>Gerador grátis de Padel Americano (8 jogadores)</h3>
+          <form id="pa" onsubmit="return false">
+            <label>8 jogadores (um por linha)
+              <textarea id="pa-nomes" spellcheck="false">Lucas
+Rafael
+Diego
+Carlos
+Gabriel
+Mateus
+Bruno
+Pedro</textarea>
+            </label>
+            <div class="row" style="margin-top:12px">
+              <label class="check"><input id="pa-sorteio" type="checkbox" /> Sortear a ordem</label>
+            </div>
+            <button type="button" id="pa-print">Imprimir</button>
+          </form>
+          <div class="result" id="pa-out" aria-live="polite"></div>
+        </section>
+        <script>
+          (() => {
+            const $ = (id) => document.getElementById(id);
+            const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+            const rodadas = [
+              [[0, 1, 2, 3], [4, 5, 6, 7]],
+              [[0, 2, 4, 6], [1, 3, 5, 7]],
+              [[0, 3, 4, 7], [1, 2, 5, 6]],
+              [[0, 4, 1, 5], [2, 6, 3, 7]],
+              [[0, 5, 2, 7], [1, 4, 3, 6]],
+              [[0, 6, 3, 5], [1, 7, 2, 4]],
+              [[0, 7, 1, 6], [2, 5, 3, 4]],
+            ];
+            let ordem = null;
+            function gerar() {
+              let nomes = $('pa-nomes').value.split('\n').map((s) => s.trim()).filter(Boolean);
+              if (nomes.length !== 8) {
+                $('pa-out').innerHTML = `<p class="tip">Digite exatamente 8 jogadores (agora há ${nomes.length}). Para 5 a 20 jogadores ou Mexicano até 32, use o app Tabela de Padel.</p>`;
+                return;
+              }
+              if ($('pa-sorteio').checked) {
+                if (!ordem) ordem = [0, 1, 2, 3, 4, 5, 6, 7].sort(() => Math.random() - 0.5);
+                nomes = ordem.map((i) => nomes[i]);
+              } else ordem = null;
+              $('pa-out').innerHTML = `<p><strong>8 jogadores, 7 rodadas, 14 jogos em 2 pistas.</strong> Cada jogador faz dupla 1x com cada participante.</p><div class="rounds">${rodadas.map((qs, i) => `<div class="round"><b>${i + 1}ª rodada</b><ul>${qs.map(([a, b, c, d], q) => `<li>Quadra ${q + 1}: ${esc(nomes[a])} &amp; ${esc(nomes[b])} × ${esc(nomes[c])} &amp; ${esc(nomes[d])}</li>`).join('')}</ul></div>`).join('')}</div>`;
+            }
+            $('pa').addEventListener('input', gerar);
+            $('pa-print').addEventListener('click', () => { document.body.classList.add('print-rounds'); window.print(); });
+            window.addEventListener('afterprint', () => document.body.classList.remove('print-rounds'));
+            gerar();
+          })();
+        </script>
+
+        <h2>Como funciona a pontuação no Padel Americano</h2>
+        <p>Diferente de um torneio tradicional de sets, no <strong>Padel Americano</strong> cada jogo tem um total fixo de pontos disputados — normalmente <strong>16, 21, 24 ou 32 pontos</strong>. Cada jogador saca 4 vezes seguidas e passa o saque, mantendo o ritmo rápido e previsível para o clube.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Pontos por jogo</th><th>Saques por jogador</th><th>Duração média (7 rodadas)</th></tr></thead>
+            <tbody>
+              <tr><td>16 pontos</td><td>4 saques cada</td><td>~1h15</td></tr>
+              <tr><td>21 pontos</td><td>5 saques (sem empate)</td><td>~1h35</td></tr>
+              <tr><td>24 pontos (mais popular)</td><td>6 saques cada</td><td>~1h50</td></tr>
+              <tr><td>32 pontos</td><td>8 saques cada</td><td>~2h20</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Os pontos ganhos na partida vão direto para o <strong>ranking individual</strong> de cada jogador da dupla. Se a partida terminou <strong>15 × 9</strong>, os dois vencedores somam 15 pontos e os dois adversários somam 9 pontos. Em caso de empate no total de pontos, desempata por <strong>saldo de pontos</strong> e depois <strong>vitórias</strong>.</p>
+
+        {{cta}}
+
+        <h2>Americano, Mexicano ou Pozo: qual escolher?</h2>
+        <ul>
+          <li><strong>Americano (5 a 20 jogadores)</strong>: melhor para eventos sociais e confraternizações, pois garante que todos joguem com e contra todos.</li>
+          <li><strong>Mexicano (8 a 32 jogadores)</strong>: ideal quando há níveis diferentes no clube. A cada nova rodada o ranking ao vivo pareia <strong>1º + 4º contra 2º + 3º</strong> (5º + 8º vs 6º + 7º e assim por diante), criando jogos super equilibrados do início ao fim.</li>
+          <li><strong>Pozo / Rei da Quadra (8 a 40 jogadores)</strong>: quem vence sobe de pista, quem perde desce e as duplas se desfazem a cada rodada. Emoção pura para sexta à noite na arena.</li>
+        </ul>
+        <div class="tip">Dica de clube: no app Tabela de Padel você só digita o placar de um lado (ex.: 15) e o app já completa o outro lado (9) automaticamente, calcula o ranking na hora e ainda deixa transmitir ao vivo no telão do clube.</div>
