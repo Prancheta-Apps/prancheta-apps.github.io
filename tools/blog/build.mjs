@@ -396,8 +396,10 @@ ${altHtml ? `${altHtml}\n` : ''}    <meta property="og:type" content="${type}" /
     <link rel="apple-touch-icon" href="${assetDepth}assets/icone-192.png" />
     <link rel="preload" href="${assetDepth}assets/oswald-600.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="${assetDepth}styles.css" />
+    <script src="${assetDepth}assets/meta-pixel.js" defer></script>
   </head>
   <body>
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1480358016869042&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
     <header class="doc-header">
       <a class="doc-brand" href="${homeHref}"><img src="${assetDepth}assets/logo.png" alt="" width="40" height="40" />Prancheta <span>Apps</span></a>
       <div class="header-right">

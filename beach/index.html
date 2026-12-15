@@ -25,6 +25,7 @@
       .redirect-back { display: inline-block; margin-top: 20px; color: var(--muted); font-size: 0.88rem; text-decoration: none; }
       .redirect-back:hover { text-decoration: underline; }
     </style>
+    <script src="../assets/meta-pixel.js"></script>
     <script>
       (function () {
         var qs = new URLSearchParams(window.location.search);
@@ -34,9 +35,10 @@
         var isAndroid = /Android/i.test(ua);
         var iosUrl = 'https://apps.apple.com/app/id6845692726';
         var androidBase = 'https://play.google.com/store/apps/details?id=com.prancheta.tabeladebeachtennis';
+        var go = window.pranchetaTrackStoreRedirect || function (_, __, url) { window.location.replace(url); };
 
         if (isIOS && iosUrl) {
-          window.location.replace(iosUrl);
+          go('tabela-de-beach-tennis', 'ios', iosUrl);
           return;
         }
         if (isAndroid) {
@@ -45,12 +47,13 @@
             if (qs.get(k)) utm.push(k + '=' + qs.get(k));
           });
           var target = utm.length ? androidBase + '&referrer=' + encodeURIComponent(utm.join('&')) : androidBase;
-          window.location.replace(target);
+          go('tabela-de-beach-tennis', 'android', target);
         }
       })();
     </script>
   </head>
   <body>
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1480358016869042&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
     <main class="redirect-card">
       <img src="../assets/tabela-de-beach-tennis.png" alt="Tabela de Beach Tennis" width="96" height="96" />
       <h1>Tabela de Beach Tennis</h1>
