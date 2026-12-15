@@ -399,7 +399,7 @@ ${altHtml ? `${altHtml}\n` : ''}    <meta property="og:type" content="${type}" /
     <script src="${assetDepth}assets/meta-pixel.js" defer></script>
   </head>
   <body>
-    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1480358016869042&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1632443334849658&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
     <header class="doc-header">
       <a class="doc-brand" href="${homeHref}"><img src="${assetDepth}assets/logo.png" alt="" width="40" height="40" />Prancheta <span>Apps</span></a>
       <div class="header-right">
