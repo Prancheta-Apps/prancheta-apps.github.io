@@ -33,7 +33,8 @@
         ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) {
           if (qs.get(k)) utm.push(k + '=' + qs.get(k));
         });
-        var rawCt = (qs.get('ct') || qs.get('utm_campaign') || qs.get('utm_source') || '').trim();
+        if (!utm.length) utm.push('utm_source=prancheta_beach');
+        var rawCt = (qs.get('ct') || qs.get('utm_campaign') || qs.get('utm_source') || 'prancheta_beach').trim();
         var ct = rawCt.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 40);
         var iosUrl = ct
           ? 'https://apps.apple.com/app/apple-store/id6845692726?pt=129969771&ct=' + encodeURIComponent(ct) + '&mt=8'
@@ -73,8 +74,8 @@
       <h1>Tabela de Beach Tennis</h1>
       <p>Super 8, Rei da Quadra e torneio de duplas: placar em games, classificação, chave e imagem pro grupo.</p>
       <div class="redirect-actions">
-        <a class="button" href="https://apps.apple.com/app/id6845692726" rel="noopener">Baixar na App Store (iPhone / iPad)</a>
-        <a class="button button-outline" href="https://play.google.com/store/apps/details?id=com.prancheta.tabeladebeachtennis&amp;hl=pt-BR" rel="noopener">Baixar no Google Play (Android)</a>
+        <a class="button" href="https://apps.apple.com/app/apple-store/id6845692726?pt=129969771&amp;ct=prancheta_beach&amp;mt=8" rel="noopener">Baixar na App Store (iPhone / iPad)</a>
+        <a class="button button-outline" href="https://play.google.com/store/apps/details?id=com.prancheta.tabeladebeachtennis&amp;hl=pt-BR&amp;referrer=utm_source%3Dprancheta_beach" rel="noopener">Baixar no Google Play (Android)</a>
       </div>
       <a class="redirect-back" href="../">Ver todos os apps da Prancheta →</a>
     </main>
