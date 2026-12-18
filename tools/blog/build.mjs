@@ -370,7 +370,7 @@ ${entries.map((code) => `          <option value="${code === currentCode ? '' : 
       </label>`;
 };
 
-const head = ({ loc, title, description, url, type, jsonLd, assetDepth, homeHref, blogHref, alternates }) => {
+const head = ({ loc, title, description, url, type, jsonLd, assetDepth, homeHref, blogHref, alternates, extraHead = '' }) => {
   const altHtml = alternateLinks(alternates);
   const pickerHtml = langPicker(loc.code, assetDepth, alternates);
   return `<!doctype html>
@@ -396,7 +396,7 @@ ${altHtml ? `${altHtml}\n` : ''}    <meta property="og:type" content="${type}" /
     <link rel="apple-touch-icon" href="${assetDepth}assets/icone-192.png" />
     <link rel="preload" href="${assetDepth}assets/oswald-600.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="${assetDepth}styles.css" />
-    <script src="${assetDepth}assets/meta-pixel.js" defer></script>
+${extraHead ? `${extraHead}\n` : ''}    <script src="${assetDepth}assets/meta-pixel.js" defer></script>
   </head>
   <body>
     <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1632443334849658&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
@@ -517,6 +517,13 @@ ${related.map((s) => `            <li><a href="../${s}/">${esc(bySlug[s].h1)}</a
       .replace(/\{\{cta\}\}/g, cta)
       .replace(/\{\{(quadra|campo) ([^}]+?) :: ([^}]+)\}\}/g, (_, kind, spec, title) => quadra(spec, title, kind))
       .trim();
+    const hasGenerator = body.includes('data-prancheta-gerador');
+    const extraHead = hasGenerator
+      ? `    <link rel="stylesheet" href="${loc.postAssetDepth}assets/gerador/widget.css" />
+    <script src="${loc.postAssetDepth}assets/gerador/config.js" defer></script>
+    <script src="${loc.postAssetDepth}assets/gerador/engine.js" defer></script>
+    <script src="${loc.postAssetDepth}assets/gerador/widget.js" defer></script>`
+      : '';
     const html =
       head({
         loc,
@@ -529,6 +536,7 @@ ${related.map((s) => `            <li><a href="../${s}/">${esc(bySlug[s].h1)}</a
         homeHref: loc.postHomeHref,
         blogHref: '../',
         alternates,
+        extraHead,
       }) +
       `    <main>
       <article class="post">
@@ -624,7 +632,7 @@ ${posts
 `;
   writeFileSync(join(outBase, 'feed.xml'), rss);
 
-  const home = posts.slice(0, 6);
+  const home = posts.filter((p) => !p.hideFromHome).slice(0, 6);
   const homeHtml = `      <!-- blog-home -->
       <section id="blog" class="section home-blog">
         <h2>${esc(loc.homeHeading)}</h2>
