@@ -31,6 +31,8 @@
     ['id6845692726', 'tabela-de-beach-tennis'],
     ['com.prancheta.tabeladepadel', 'tabela-de-padel'],
     ['id6847098635', 'tabela-de-padel'],
+    ['com.prancheta.tabeladepickleball', 'tabela-de-pickleball'],
+    ['com.prancheta.tabeladevolei', 'tabela-de-volei'],
     ['com.prancheta.quadrotaticodeesportes', 'quadro-tatico'],
     ['id6845693041', 'quadro-tatico'],
     ['com.prancheta.financafacil', 'caixa-da-pelada'],

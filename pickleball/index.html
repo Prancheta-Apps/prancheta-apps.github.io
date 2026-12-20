@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Tabela de Pickleball — Baixar grátis</title>
+    <meta name="description" content="Torneios de pickleball no celular: simples, duplas e duplas mistas, games até 11, 15 ou 21 pontos, ranking automático, imagem pro WhatsApp e PDF." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tabela de Pickleball — Baixar grátis" />
+    <meta property="og:description" content="Monte torneios de pickleball em simples ou duplas. Ranking na hora e imagem pronta pro WhatsApp." />
+    <meta property="og:url" content="https://prancheta.cloud/pickleball/" />
+    <meta property="og:image" content="https://prancheta.cloud/assets/tabela-de-pickleball.png" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="../assets/icone-192.png" type="image/png" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      body { min-height: 100svh; display: grid; place-items: center; padding: 24px; }
+      .redirect-card { width: 100%; max-width: 420px; background: var(--card); border-radius: 20px; padding: 32px 24px; text-align: center; box-shadow: 0 12px 32px rgba(7, 27, 61, 0.1); border: 1px solid rgba(7, 27, 61, 0.08); }
+      .redirect-card img { width: 96px; height: 96px; border-radius: 22px; margin-bottom: 16px; box-shadow: 0 6px 16px rgba(7, 27, 61, 0.16); }
+      .redirect-card h1 { font-size: 1.75rem; margin-bottom: 10px; }
+      .redirect-card p { color: var(--muted); margin: 0 0 24px; font-size: 0.96rem; }
+      .redirect-actions { display: flex; flex-direction: column; gap: 10px; }
+      .redirect-actions .button { width: 100%; text-align: center; justify-content: center; }
+      .redirect-actions .button[hidden] { display: none; }
+      .redirect-back { display: inline-block; margin-top: 20px; color: var(--muted); font-size: 0.88rem; text-decoration: none; }
+      .redirect-back:hover { text-decoration: underline; }
+    </style>
+    <script src="../assets/meta-pixel.js"></script>
+    <script>
+      (function () {
+        var qs = new URLSearchParams(window.location.search);
+        var utm = [];
+        ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) {
+          if (qs.get(k)) utm.push(k + '=' + qs.get(k));
+        });
+        if (!utm.length) utm.push('utm_source=prancheta_pickleball');
+        var rawCt = (qs.get('ct') || qs.get('utm_campaign') || qs.get('utm_source') || 'prancheta_pickleball').trim();
+        var ct = rawCt.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 40);
+        var IOS_APP_ID = '';
+        var iosUrl = !IOS_APP_ID
+          ? ''
+          : ct
+            ? 'https://apps.apple.com/app/apple-store/id' + IOS_APP_ID + '?pt=129969771&ct=' + encodeURIComponent(ct) + '&mt=8'
+            : 'https://apps.apple.com/app/id' + IOS_APP_ID;
+        var androidBase = 'https://play.google.com/store/apps/details?id=com.prancheta.tabeladepickleball';
+        var androidUrl = utm.length ? androidBase + '&referrer=' + encodeURIComponent(utm.join('&')) : androidBase;
+
+        document.addEventListener('DOMContentLoaded', function () {
+          var links = document.querySelectorAll('.redirect-actions a[href]');
+          for (var i = 0; i < links.length; i++) {
+            var href = links[i].getAttribute('href') || '';
+            if (href.indexOf('apps.apple.com') !== -1 && iosUrl) {
+              links[i].setAttribute('href', iosUrl);
+              links[i].removeAttribute('hidden');
+            }
+            if (href.indexOf('play.google.com') !== -1 && utm.length) links[i].setAttribute('href', androidUrl + '&hl=pt-BR');
+          }
+        });
+
+        if (qs.get('no-redirect') === '1') return;
+        var ua = navigator.userAgent || '';
+        var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+        var isAndroid = /Android/i.test(ua);
+        var go = window.pranchetaTrackStoreRedirect || function (_, __, url) { window.location.replace(url); };
+
+        if (isIOS && iosUrl) {
+          go('tabela-de-pickleball', 'ios', iosUrl);
+          return;
+        }
+        if (isAndroid) {
+          go('tabela-de-pickleball', 'android', androidUrl);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1632443334849658&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
+    <main class="redirect-card">
+      <img src="../assets/tabela-de-pickleball.png" alt="Tabela de Pickleball" width="96" height="96" />
+      <h1>Tabela de Pickleball</h1>
+      <p>Simples, duplas e duplas mistas: games até 11, 15 ou 21 pontos, ranking, chave e imagem pro grupo.</p>
+      <div class="redirect-actions">
+        <a class="button" href="https://apps.apple.com/" rel="noopener" hidden>Baixar na App Store (iPhone e iPad)</a>
+        <a class="button" href="https://play.google.com/store/apps/details?id=com.prancheta.tabeladepickleball&amp;hl=pt-BR&amp;referrer=utm_source%3Dprancheta_pickleball" rel="noopener">Baixar no Google Play (Android)</a>
+      </div>
+      <a class="redirect-back" href="../">Ver todos os apps da Prancheta →</a>
+    </main>
+  </body>
+</html>
