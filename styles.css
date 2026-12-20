@@ -146,7 +146,7 @@ h1 span { color: var(--yellow); }
 
 .app .button + .button { margin-top: 4px; }
 
-.more { margin: 24px 0 0; }
+.more { display: flex; flex-wrap: wrap; gap: 10px 24px; margin: 24px 0 0; }
 
 .more a { color: var(--navy-2); font-weight: 700; text-decoration: none; }
 

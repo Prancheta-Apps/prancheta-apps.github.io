@@ -315,6 +315,9 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 const playLink = (loc, appKey, campaign) =>
   `https://play.google.com/store/apps/details?id=${loc.apps[appKey].id}&amp;hl=${loc.hl}&amp;referrer=utm_source%3Dblog%26utm_medium%3Dpost%26utm_campaign%3D${campaign}`;
 
+const iosLink = (loc, appKey, campaign) =>
+  `https://apps.apple.com/app/apple-store/id${loc.apps[appKey].iosId}?pt=129969771&amp;ct=${`blog_${campaign}`.slice(0, 40)}&amp;mt=8`;
+
 const org = { '@type': 'Organization', '@id': `${site}/#org`, name: 'Prancheta Apps', url: `${site}/`, logo: `${site}/assets/logo.png` };
 
 const postsByLocale = {};
@@ -487,7 +490,7 @@ for (const code of activeLocales) {
     const ctaButtons = app.iosId
       ? `<div class="cta-actions">
             <a class="button" href="${playLink(loc, p.app, p.slug)}" target="_blank" rel="noopener">Google Play</a>
-            <a class="button button-outline" href="https://apps.apple.com/app/id${app.iosId}" target="_blank" rel="noopener">App Store</a>
+            <a class="button button-outline" href="${iosLink(loc, p.app, p.slug)}" target="_blank" rel="noopener">App Store</a>
           </div>`
       : `<a class="button" href="${playLink(loc, p.app, p.slug)}" target="_blank" rel="noopener">${loc.ui.downloadFree}</a>`;
     const cta = `<aside class="cta">
