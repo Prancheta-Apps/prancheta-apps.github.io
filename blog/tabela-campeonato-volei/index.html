@@ -7,6 +7,10 @@
     <title>Tabela de campeonato de vôlei: gerador grátis (pontos corridos e mata-mata)</title>
     <meta name="description" content="Crie a tabela do seu torneio de vôlei de quadra ou vôlei de praia grátis: gere rodadas ou chaveamento mata-mata, lance placares em sets e baixe a imagem pro WhatsApp." />
     <link rel="canonical" href="https://prancheta.cloud/blog/tabela-campeonato-volei/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/tabela-campeonato-volei/" />
+    <link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/volleyball-tournament-bracket-generator/" />
+    <link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-organizar-torneo-de-voley/" />
+    <link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/tabela-campeonato-volei/" />
     <meta property="og:type" content="article" />
     <meta property="og:url" content="https://prancheta.cloud/blog/tabela-campeonato-volei/" />
     <meta property="og:title" content="Tabela de campeonato de vôlei: gerador grátis (pontos corridos e mata-mata)" />
@@ -36,6 +40,13 @@
         <a href="../../">Apps</a>
         <a href="../" aria-current="page">Blog</a>
       </nav>
+      <label class="lang-picker" aria-label="Idioma / Language">
+        <select onchange="if (this.value) location.href = this.value">
+          <option value="" selected>🇧🇷 Português</option>
+          <option value="../../en/blog/volleyball-tournament-bracket-generator/">🇬🇧 English</option>
+          <option value="../../es/blog/como-organizar-torneo-de-voley/">🇪🇸 Español</option>
+        </select>
+      </label>
       </div>
     </header>
     <main>
@@ -61,22 +72,21 @@
 
         <h2>Ordem de desempate recomendada</h2>
         <ul>
-          <li><strong>1º Pontos na classificação:</strong> cada vitória soma 3 pontos na tabela.</li>
+          <li><strong>1º Pontos na classificação (padrão FIVB):</strong> vitória por 3 × 0 ou 3 × 1 vale 3 pontos, vitória por 3 × 2 vale 2, derrota por 2 × 3 vale 1 e as demais derrotas valem 0. Em melhor de 3: 2 × 0 vale 3, 2 × 1 vale 2 e 1 × 2 vale 1.</li>
           <li><strong>2º Número de vitórias:</strong> premia quem venceu mais partidas.</li>
-          <li><strong>3º Saldo de sets (ou pontos):</strong> diferença entre sets ganhos e perdidos — calculado na hora pelo gerador acima.</li>
-          <li><strong>4º Sets pró:</strong> quem venceu mais sets no total fica na frente.</li>
+          <li><strong>3º Set average:</strong> sets ganhos divididos pelos sets perdidos.</li>
+          <li><strong>4º Point average:</strong> pontos feitos divididos pelos pontos sofridos.</li>
+          <li><strong>5º Confronto direto:</strong> quem venceu o jogo entre os empatados.</li>
         </ul>
+        <p>O gerador acima é uma versão rápida e dá 3 pontos por vitória. O app Tabela de Vôlei aplica a pontuação FIVB completa (3, 2, 1 ou 0) e todos esses desempates sozinho.</p>
         <div class="tip">Dica para interclasse: imprima a tabela em PDF antes de começar e deixe o navegador aberto na mesa do mesário — cada placar digitado já atualiza o ranking e o chaveamento do mata-mata sozinho.</div>
         <aside class="cta">
-          <img src="../../assets/tabela-de-futebol.png" alt="" width="72" height="72" loading="lazy" />
+          <img src="../../assets/tabela-de-volei.png" alt="" width="72" height="72" loading="lazy" />
           <div>
-            <strong>Tabela de Futebol</strong>
-            <p>Cadastre os times, o app monta os jogos e a classificação sai sozinha a cada placar. Mata-mata, grupos, artilharia e PDF para o grupo.</p>
+            <strong>Tabela de Vôlei</strong>
+            <p>Vôlei de quadra, vôlei de praia e futevôlei: grupos, liga, mata-mata, Super 8 e Rei da Praia, placar set a set com tie-break, classificação FIVB, imagem pro WhatsApp e PDF.</p>
           </div>
-          <div class="cta-actions">
-            <a class="button" href="https://play.google.com/store/apps/details?id=com.prancheta.tabeladefutebol&amp;hl=pt-BR&amp;referrer=utm_source%3Dblog%26utm_medium%3Dpost%26utm_campaign%3Dtabela-campeonato-volei" target="_blank" rel="noopener">Google Play</a>
-            <a class="button button-outline" href="https://apps.apple.com/app/apple-store/id6841417165?pt=129969771&amp;ct=blog_tabela-campeonato-volei&amp;mt=8" target="_blank" rel="noopener">App Store</a>
-          </div>
+          <a class="button" href="https://play.google.com/store/apps/details?id=com.prancheta.tabeladevolei&amp;hl=pt-BR&amp;referrer=utm_source%3Dblog%26utm_medium%3Dpost%26utm_campaign%3Dtabela-campeonato-volei" target="_blank" rel="noopener">Baixar grátis</a>
         </aside>
         <section class="faq">
           <h2>Perguntas frequentes</h2>

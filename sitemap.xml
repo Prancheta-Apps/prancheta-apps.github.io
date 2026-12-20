@@ -76,8 +76,30 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/" />
   </url>
+  <url>
+    <loc>https://prancheta.cloud/blog/como-organizar-torneio-de-pickleball/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/como-organizar-torneio-de-pickleball/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/pickleball-round-robin-generator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-organizar-torneo-de-pickleball/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/como-organizar-torneio-de-pickleball/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/blog/rei-da-praia-volei/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/rei-da-praia-volei/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/king-of-the-beach-format/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/rei-da-praia-volei/" />
+  </url>
   <url><loc>https://prancheta.cloud/blog/tabela-campeonato-futevolei/</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://prancheta.cloud/blog/tabela-campeonato-volei/</loc><lastmod>2026-12-18</lastmod></url>
+  <url>
+    <loc>https://prancheta.cloud/blog/tabela-campeonato-volei/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/tabela-campeonato-volei/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/volleyball-tournament-bracket-generator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-organizar-torneo-de-voley/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/tabela-campeonato-volei/" />
+  </url>
   <url>
     <loc>https://prancheta.cloud/blog/padel-americano-mexicano/</loc>
     <lastmod>2026-12-14</lastmod>
@@ -222,6 +244,29 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/" />
   </url>
   <url>
+    <loc>https://prancheta.cloud/en/blog/pickleball-round-robin-generator/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/como-organizar-torneio-de-pickleball/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/pickleball-round-robin-generator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-organizar-torneo-de-pickleball/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/como-organizar-torneio-de-pickleball/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/en/blog/king-of-the-beach-format/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/rei-da-praia-volei/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/king-of-the-beach-format/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/rei-da-praia-volei/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/en/blog/volleyball-tournament-bracket-generator/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/tabela-campeonato-volei/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/volleyball-tournament-bracket-generator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-organizar-torneo-de-voley/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/tabela-campeonato-volei/" />
+  </url>
+  <url>
     <loc>https://prancheta.cloud/en/blog/padel-americano-mexicano-generator/</loc>
     <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/padel-americano-mexicano/" />
@@ -363,6 +408,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/es/blog/como-organizar-torneo-de-pickleball/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/como-organizar-torneio-de-pickleball/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/pickleball-round-robin-generator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-organizar-torneo-de-pickleball/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/como-organizar-torneio-de-pickleball/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/es/blog/como-organizar-torneo-de-voley/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/tabela-campeonato-volei/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/volleyball-tournament-bracket-generator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/como-organizar-torneo-de-voley/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/blog/tabela-campeonato-volei/" />
   </url>
   <url>
     <loc>https://prancheta.cloud/es/blog/padel-americano-mexicano-como-organizar/</loc>

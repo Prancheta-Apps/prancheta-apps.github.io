@@ -53,6 +53,18 @@ const locales = {
       langLabel: 'Idioma / Language',
     },
     apps: {
+      volei: {
+        name: 'Tabela de Vôlei',
+        icon: 'tabela-de-volei.png',
+        id: 'com.prancheta.tabeladevolei',
+        pitch: 'Vôlei de quadra, vôlei de praia e futevôlei: grupos, liga, mata-mata, Super 8 e Rei da Praia, placar set a set com tie-break, classificação FIVB, imagem pro WhatsApp e PDF.',
+      },
+      pickleball: {
+        name: 'Tabela de Pickleball',
+        icon: 'tabela-de-pickleball.png',
+        id: 'com.prancheta.tabeladepickleball',
+        pitch: 'Round robin com troca de parceiro, Mexicano, Rei da Quadra, grupos e mata-mata: games até 11, 15 ou 21, ranking na hora, imagem pro WhatsApp, PDF e Modo TV.',
+      },
       tabela: {
         name: 'Tabela de Futebol',
         icon: 'tabela-de-futebol.png',
@@ -143,6 +155,18 @@ const locales = {
       langLabel: 'Idioma / Language',
     },
     apps: {
+      volei: {
+        name: 'Vóley y Vóley Playa: Torneos',
+        icon: 'tabela-de-volei.png',
+        id: 'com.prancheta.tabeladevolei',
+        pitch: 'Vóley de pista, vóley playa y futvóley: grupos, liga, eliminatorias, Super 8 y Rey de la Playa, marcador set a set con tie-break, clasificación FIVB, imagen para WhatsApp y PDF.',
+      },
+      pickleball: {
+        name: 'Pickleball: Torneo Round Robin',
+        icon: 'tabela-de-pickleball.png',
+        id: 'com.prancheta.tabeladepickleball',
+        pitch: 'Round robin con cambio de pareja, Mexicano, Rey de la Pista, grupos y eliminatorias: juegos a 11, 15 o 21, ranking al instante, imagen para WhatsApp, PDF y Modo TV.',
+      },
       tabela: {
         name: 'Tabla de Fútbol',
         icon: 'tabela-de-futebol.png',
@@ -233,6 +257,18 @@ const locales = {
       langLabel: 'Language / Idioma',
     },
     apps: {
+      volei: {
+        name: 'Volleyball & Beach Volleyball',
+        icon: 'tabela-de-volei.png',
+        id: 'com.prancheta.tabeladevolei',
+        pitch: 'Indoor volleyball, beach volleyball and footvolley: pools, leagues, brackets, Super 8 and King of the Beach, set-by-set scores with tie-break, FIVB standings, WhatsApp image and PDF.',
+      },
+      pickleball: {
+        name: 'Pickleball Round Robin Maker',
+        icon: 'tabela-de-pickleball.png',
+        id: 'com.prancheta.tabeladepickleball',
+        pitch: 'Rotating-partner round robins, Mexicano, King of the Court, pools and brackets: games to 11, 15 or 21, live standings, shareable image, PDF and TV mode.',
+      },
       tabela: {
         name: 'Football Table',
         icon: 'tabela-de-futebol.png',
