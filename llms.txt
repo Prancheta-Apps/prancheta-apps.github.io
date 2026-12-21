@@ -15,6 +15,10 @@
 - [Prancheta Ao Vivo](https://aovivo.prancheta.cloud/): transmissão ao vivo de torneios criados no Tabela de Futebol, no Tabela de Beach Tennis, no Tabela de Padel, no Tabela de Pickleball ou no Tabela de Vôlei. Gera um link para o celular dos jogadores e um Modo TV para o telão da arena, com placar em tempo real, alerta de placar, recados, marca e patrocinadores da arena e pódio no final. Primeiro torneio grátis por 7 dias; depois, Passe do Campeonato (compra avulsa para 1 torneio por até 60 dias) ou plano Arena (mensal ou anual) dentro dos apps. Tem demonstração ao vivo na página.
 - [Prancheta Inscrições](https://inscricoes.prancheta.cloud/): página de inscrição para torneios (beach tennis, padel, pickleball, vôlei, futebol e outros) feita pelo organizador em poucos minutos, com login por código no e-mail. Categorias com vagas e lista de espera, atleta sem cadastro, Pix direto para a chave do organizador (sem taxa por inscrição), comprovante pelo WhatsApp ou pela página, logo, banner, campos extras (texto, opções, foto ou PDF), duplicar torneio e exportar a lista. Grátis até 16 inscrições por torneio; acima disso, o organizador libera o torneio com um pagamento único. Tem página de exemplo em https://inscricoes.prancheta.cloud/exemplo.
 
+## Ferramentas grátis no navegador
+
+- [Gerador de tabela de campeonato (PT)](https://prancheta.cloud/gerador-de-tabela/) · [Tournament Schedule & Bracket Generator (EN)](https://prancheta.cloud/en/tournament-generator/) · [Generador de fixture de torneo (ES)](https://prancheta.cloud/es/generador-de-fixture/): ferramenta gratuita que roda direto no navegador, de 2 a 64 times ou duplas. Suporta pontos corridos (turno ou turno e returno, método do círculo com folgas), mata-mata com chaveamento visual e byes para cabeças de chave, e fase de grupos + mata-mata. Inclui placares ao vivo com classificação automática (P, J, V, E, D, GP, GC, SG), cópia formatada para WhatsApp, impressão/PDF limpa e salvamento local via localStorage.
+
 ## Mais
 
 - [Todos os apps no Google Play](https://play.google.com/store/apps/dev?id=7964185345858453468)

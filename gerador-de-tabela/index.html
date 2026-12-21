@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b2a3c" />
+    <title>Gerador de tabela de campeonato e chaveamento grátis</title>
+    <meta name="description" content="Gere tabela de campeonato grátis no navegador: pontos corridos, mata-mata com chaveamento e grupos. Placar ao vivo, classificação, WhatsApp e PDF." />
+    <link rel="canonical" href="https://prancheta.cloud/gerador-de-tabela/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/gerador-de-tabela/" />
+    <link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/tournament-generator/" />
+    <link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/generador-de-fixture/" />
+    <link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/gerador-de-tabela/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://prancheta.cloud/gerador-de-tabela/" />
+    <meta property="og:title" content="Gerador de tabela de campeonato e chaveamento grátis" />
+    <meta property="og:description" content="Gere tabela de campeonato grátis no navegador: pontos corridos, mata-mata com chaveamento e grupos. Placar ao vivo, classificação, WhatsApp e PDF." />
+    <meta property="og:image" content="https://prancheta.cloud/assets/og.jpg" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Prancheta Apps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Gerador de tabela de campeonato grátis","url":"https://prancheta.cloud/gerador-de-tabela/","applicationCategory":"SportsApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"pt-BR","description":"Gerador online gratuito de tabela de campeonato e chaveamento para pontos corridos, mata-mata e grupos + mata-mata com placar, classificação, WhatsApp e PDF.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"publisher":{"@type":"Organization","@id":"https://prancheta.cloud/#org","name":"Prancheta Apps","url":"https://prancheta.cloud/","logo":"https://prancheta.cloud/assets/logo.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Prancheta Apps","item":"https://prancheta.cloud/"},{"@type":"ListItem","position":2,"name":"Gerador de tabela","item":"https://prancheta.cloud/gerador-de-tabela/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O gerador de tabela de campeonato é totalmente grátis?","acceptedAnswer":{"@type":"Answer","text":"Sim. Ele roda direto no seu navegador, sem cadastro, sem limite de uso e salva seu campeonato automaticamente no aparelho usando localStorage."}},{"@type":"Question","name":"Quantos times ou duplas posso colocar na tabela?","acceptedAnswer":{"@type":"Answer","text":"Você pode montar campeonatos de 2 a 64 times ou duplas em pontos corridos, mata-mata ou grupos + mata-mata."}},{"@type":"Question","name":"O que acontece quando o número de times é ímpar?","acceptedAnswer":{"@type":"Answer","text":"Nos pontos corridos, o método do círculo cria uma folga (bye) diferente em cada rodada para que todos descansem exatamente uma vez por turno. No mata-mata, a chave fecha na próxima potência de 2 e distribui os byes aos primeiros cabeças de chave."}},{"@type":"Question","name":"Quais critérios de desempate a classificação usa?","acceptedAnswer":{"@type":"Answer","text":"A tabela ordena automaticamente por pontos (3 por vitória, 1 por empate, 0 por derrota), número de vitórias, saldo de gols e gols pró."}},{"@type":"Question","name":"Como compartilhar a tabela no WhatsApp ou salvar em PDF?","acceptedAnswer":{"@type":"Answer","text":"Depois de gerar, clique em Copiar para WhatsApp para enviar os jogos e a classificação em texto pronto, ou em Imprimir / PDF para abrir a folha limpa de impressão."}}]}]}</script>
+    <link rel="icon" href="../assets/icone-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../assets/icone-192.png" />
+    <link rel="preload" href="../assets/oswald-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../assets/tournament-generator/style.css" />
+    <script type="module" src="../assets/tournament-generator/ui.mjs"></script>
+  </head>
+  <body>
+    <header class="doc-header">
+      <a class="doc-brand" href="../"><img src="../assets/logo.png" alt="" width="40" height="40" />Prancheta <span>Apps</span></a>
+      <div class="header-right">
+        <nav class="top-nav" aria-label="Principal">
+          <a href="../">Apps</a>
+          <a href="./" aria-current="page">Gerador</a>
+          <a href="../blog/">Blog</a>
+        </nav>
+        <label class="lang-picker" aria-label="Idioma / Language">
+          <select onchange="if (this.value) location.href = this.value">
+            <option value="" selected>🇧🇷 Português</option>
+            <option value="../en/tournament-generator/">🇬🇧 English</option>
+            <option value="../es/generador-de-fixture/">🇪🇸 Español</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main class="tg-page">
+      <div class="tg-intro">
+        <nav class="crumbs" aria-label="Trilha"><a href="../">Início</a> › Gerador de tabela</nav>
+        <h1>Gerador de tabela de campeonato grátis</h1>
+        <p class="tg-lead">Monte tabelas de pontos corridos, chaveamento mata-mata ou fase de grupos + mata-mata direto no navegador, sem cadastro. Lance placares, copie para o WhatsApp ou salve em PDF.</p>
+      </div>
+
+      <div id="generator-app" data-lang="pt" data-asset-depth="../"></div>
+
+      <section class="tg-guide">
+        <h2>Como funciona cada formato de campeonato</h2>
+        <p>Escolher o formato certo depende do número de participantes, do tempo disponível na quadra ou no campo e de quantos jogos cada equipe espera fazer. O gerador acima cobre os três modelos mais usados em torneios amadores e escolares:</p>
+        <ul>
+          <li><strong>Pontos corridos (round robin):</strong> todos os times enfrentam todos pelo método do círculo (algoritmo de Berger). Em turno único, cada duelo acontece uma vez; em turno e returno, cada par se enfrenta com mandos invertidos. Quando o total de times é ímpar, um time diferente ganha folga (<em>bye</em>) a cada rodada.</li>
+          <li><strong>Mata-mata (chaveamento):</strong> eliminatória simples ajustada automaticamente para a próxima potência de 2 (4, 8, 16, 32 ou 64 vagas). Quando sobram vagas, os <em>byes</em> ficam com os primeiros cabeças de chave da lista — ou você pode marcar a opção de sorteio para embaralhar os confrontos.</li>
+          <li><strong>Grupos + mata-mata:</strong> divide os times em chaves equilibradas (Grupo A, B, C...), gera o todos contra todos dentro de cada grupo e já monta a fase final com cruzamento clássico (como <em>1º A x 2º B</em> e <em>1º B x 2º A</em>), evitando que adversários do mesmo grupo se reencontrem logo na abertura do mata-mata.</li>
+        </ul>
+
+        <h2>Fórmula para calcular o número de jogos</h2>
+        <p>Antes de reservar horários e árbitros, vale conferir quantas partidas o torneio vai exigir. Chamando de <strong>n</strong> o número de times:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Formato</th><th>Fórmula de jogos</th><th>Exemplo com 8 times</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Pontos corridos (turno único)</td><td>n × (n − 1) ÷ 2</td><td>28 jogos em 7 rodadas</td></tr>
+              <tr><td>Pontos corridos (turno e returno)</td><td>n × (n − 1)</td><td>56 jogos em 14 rodadas</td></tr>
+              <tr><td>Mata-mata (eliminação simples)</td><td>n − 1</td><td>7 jogos em 3 fases</td></tr>
+              <tr><td>2 grupos de 4 + semifinal e final</td><td>2 × 6 + 3</td><td>15 jogos em 5 rodadas</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Quer simular outros tamanhos de torneio e estimar o tempo total de quadra? Veja nossa <a href="../blog/quantos-jogos-tem-um-campeonato/">calculadora de quantos jogos tem um campeonato</a> e confira também o guia completo de <a href="../blog/criterios-de-desempate-no-futebol/">critérios de desempate no futebol</a>.</p>
+
+        <h2>Exemplo prático com 8 times</h2>
+        <p>Clique em <strong>Exemplo (8 times)</strong> acima para testar na hora. No formato de pontos corridos em turno único, o gerador distribui 4 partidas por rodada ao longo de 7 rodadas (28 jogos no total), garantindo que nenhum time jogue duas vezes na mesma rodada e que todos se enfrentem exatamente uma vez. Ao digitar qualquer placar, a classificação atualiza automaticamente pontos (P), jogos (J), vitórias (V), empates (E), derrotas (D), gols pró (GP), gols contra (GC) e saldo (SG). Se preferir um torneio de um único dia, troque para <strong>2 grupos + 2 classificados</strong> (15 jogos) ou <strong>mata-mata</strong> (7 jogos).</p>
+
+        <section class="faq">
+          <h2>Perguntas frequentes</h2>
+          <details>
+            <summary>O gerador de tabela de campeonato é totalmente grátis?</summary>
+            <p>Sim. Ele roda direto no seu navegador, sem cadastro, sem anúncios bloqueando o uso e salva seu campeonato automaticamente no aparelho via localStorage.</p>
+          </details>
+          <details>
+            <summary>Quantos times ou duplas posso colocar na tabela?</summary>
+            <p>Você pode cadastrar de 2 a 64 times ou duplas em pontos corridos, mata-mata ou grupos + mata-mata (a partir de 4 times).</p>
+          </details>
+          <details>
+            <summary>O que acontece quando o número de times é ímpar?</summary>
+            <p>Nos pontos corridos, o método do círculo atribui uma folga (bye) por rodada para que cada equipe descanse exatamente uma vez por turno. No mata-mata, os byes são distribuídos aos primeiros cabeças de chave e eles já avançam para a fase seguinte.</p>
+          </details>
+          <details>
+            <summary>Quais critérios de desempate a classificação usa?</summary>
+            <p>A tabela desempata automaticamente por pontos (vitória 3, empate 1, derrota 0), maior número de vitórias, maior saldo de gols e mais gols pró.</p>
+          </details>
+          <details>
+            <summary>Como mandar a tabela no WhatsApp ou salvar em PDF?</summary>
+            <p>Depois de gerar, clique em <strong>Copiar para WhatsApp</strong> para copiar as rodadas e a classificação formatadas, ou em <strong>Imprimir / PDF</strong> para gerar uma folha limpa pronta para impressão ou PDF.</p>
+          </details>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a href="../">Apps</a>
+      <a href="../blog/">Blog</a>
+      <a href="../termos/">Termos e privacidade</a>
+      <a href="mailto:contato@prancheta.cloud">Contato</a>
+      <span>© 2026 Prancheta Apps. Todos os direitos reservados.</span>
+    </footer>
+  </body>
+</html>

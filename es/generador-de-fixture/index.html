@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b2a3c" />
+    <title>Generador de fixture de torneo y llaves gratis online</title>
+    <meta name="description" content="Crea el fixture de tu torneo gratis en el navegador: todos contra todos, llave eliminatoria y fase de grupos. Con tabla de posiciones, WhatsApp y PDF." />
+    <link rel="canonical" href="https://prancheta.cloud/es/generador-de-fixture/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/gerador-de-tabela/" />
+    <link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/tournament-generator/" />
+    <link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/generador-de-fixture/" />
+    <link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/gerador-de-tabela/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://prancheta.cloud/es/generador-de-fixture/" />
+    <meta property="og:title" content="Generador de fixture de torneo y llaves gratis online" />
+    <meta property="og:description" content="Crea el fixture de tu torneo gratis en el navegador: todos contra todos, llave eliminatoria y fase de grupos. Con tabla de posiciones, WhatsApp y PDF." />
+    <meta property="og:image" content="https://prancheta.cloud/assets/og.jpg" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="Prancheta Apps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Generador de fixture de torneo gratis","url":"https://prancheta.cloud/es/generador-de-fixture/","applicationCategory":"SportsApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"es","description":"Generador online gratuito de fixture de torneo: todos contra todos (ida y vuelta), llave eliminatoria con byes y fase de grupos + eliminatorias, con tabla de posiciones, WhatsApp y PDF.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","@id":"https://prancheta.cloud/#org","name":"Prancheta Apps","url":"https://prancheta.cloud/","logo":"https://prancheta.cloud/assets/logo.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Prancheta Apps","item":"https://prancheta.cloud/es/"},{"@type":"ListItem","position":2,"name":"Generador de fixture","item":"https://prancheta.cloud/es/generador-de-fixture/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿El generador de fixture es completamente gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí. Funciona directo en tu navegador, sin registro y guarda tu torneo automáticamente en tu dispositivo mediante localStorage."}},{"@type":"Question","name":"¿Cuántos equipos o parejas puedo agregar al fixture?","acceptedAnswer":{"@type":"Answer","text":"Puedes armar torneos de 2 a 64 equipos o parejas en modalidad todos contra todos, eliminación directa o grupos + eliminatorias."}},{"@type":"Question","name":"¿Qué pasa cuando la cantidad de equipos es impar?","acceptedAnswer":{"@type":"Answer","text":"En todos contra todos, el método del círculo asigna una fecha libre (bye) distinta por jornada para que cada equipo descanse exactamente una vez por rueda. En eliminación directa, la llave sube a la siguiente potencia de 2 y asigna los byes a los primeros cabezas de serie."}},{"@type":"Question","name":"¿Qué criterios de desempate usa la tabla de posiciones?","acceptedAnswer":{"@type":"Answer","text":"La tabla ordena automáticamente por puntos (3 por victoria, 1 por empate, 0 por derrota), partidos ganados, diferencia de gol y goles a favor."}},{"@type":"Question","name":"¿Cómo compartir el fixture por WhatsApp o guardarlo en PDF?","acceptedAnswer":{"@type":"Answer","text":"Luego de generar el fixture, pulsa Copiar para WhatsApp para enviar partidos y posiciones en texto listo, o Imprimir / PDF para abrir una hoja limpia de impresión."}}]}]}</script>
+    <link rel="icon" href="../../assets/icone-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../../assets/icone-192.png" />
+    <link rel="preload" href="../../assets/oswald-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../../assets/tournament-generator/style.css" />
+    <script type="module" src="../../assets/tournament-generator/ui.mjs"></script>
+  </head>
+  <body>
+    <header class="doc-header">
+      <a class="doc-brand" href="../"><img src="../../assets/logo.png" alt="" width="40" height="40" />Prancheta <span>Apps</span></a>
+      <div class="header-right">
+        <nav class="top-nav" aria-label="Principal">
+          <a href="../">Apps</a>
+          <a href="./" aria-current="page">Generador</a>
+          <a href="../blog/">Blog</a>
+        </nav>
+        <label class="lang-picker" aria-label="Idioma / Language">
+          <select onchange="if (this.value) location.href = this.value">
+            <option value="../../gerador-de-tabela/">🇧🇷 Português</option>
+            <option value="../../en/tournament-generator/">🇬🇧 English</option>
+            <option value="" selected>🇪🇸 Español</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main class="tg-page">
+      <div class="tg-intro">
+        <nav class="crumbs" aria-label="Ruta"><a href="../">Inicio</a> › Generador de fixture</nav>
+        <h1>Generador de fixture de torneo gratis</h1>
+        <p class="tg-lead">Arma el fixture de tu torneo en el navegador sin registro: todos contra todos, llave eliminatoria o grupos + eliminatorias. Carga resultados, mira la tabla al instante, copia para WhatsApp o guarda en PDF.</p>
+      </div>
+
+      <div id="generator-app" data-lang="es" data-asset-depth="../../"></div>
+
+      <section class="tg-guide">
+        <h2>Cómo funciona cada formato de torneo</h2>
+        <p>Elegir el formato ideal depende de la cantidad de equipos, las canchas disponibles y la duración del campeonato. Este generador de fixture resuelve los tres sistemas más utilizados:</p>
+        <ul>
+          <li><strong>Todos contra todos (liga):</strong> enfrenta a todos los participantes mediante el método del círculo (sistema Berger). En una rueda cada pareja juega una vez; en ida y vuelta se invierte la localía en la segunda rueda. Si el número de equipos es impar, un equipo distinto queda libre (<em>bye</em>) en cada fecha.</li>
+          <li><strong>Eliminación directa (llave):</strong> construye un cuadro visual ajustado a la siguiente potencia de 2 (4, 8, 16, 32 o 64 lugares). Cuando sobran cupos, los <em>byes</em> se asignan a los primeros cabezas de serie —o puedes activar el sorteo aleatorio— y al ingresar cada marcador el ganador avanza solo a la siguiente ronda.</li>
+          <li><strong>Grupos + eliminatorias:</strong> reparte a los equipos en zonas equilibradas (Grupo A, B, C…), arma el fixture interno de cada grupo y crea el cuadro final con cruces clásicos (como <em>1º A vs 2º B</em> y <em>1º B vs 2º A</em>).</li>
+        </ul>
+
+        <h2>Fórmula para calcular cuántos partidos tiene un torneo</h2>
+        <p>Antes de reservar canchas o árbitros, calcula el total de encuentros según la cantidad de equipos <strong>n</strong>:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Formato</th><th>Fórmula de partidos</th><th>Ejemplo con 8 equipos</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Todos contra todos (una rueda)</td><td>n × (n − 1) ÷ 2</td><td>28 partidos en 7 fechas</td></tr>
+              <tr><td>Todos contra todos (ida y vuelta)</td><td>n × (n − 1)</td><td>56 partidos en 14 fechas</td></tr>
+              <tr><td>Eliminación directa</td><td>n − 1</td><td>7 partidos en 3 fases</td></tr>
+              <tr><td>2 grupos de 4 + semis y final</td><td>2 × 6 + 3</td><td>15 partidos en 5 fechas</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>¿Quieres calcular otros tamaños y estimar la duración total? Usa nuestra <a href="../blog/cuantos-partidos-tiene-un-torneo/">calculadora de cuántos partidos tiene un torneo</a> y repasa los <a href="../blog/criterios-de-desempate-en-futbol/">criterios de desempate en el fútbol</a>.</p>
+
+        <h2>Ejemplo práctico con 8 equipos</h2>
+        <p>Pulsa <strong>Ejemplo (8 equipos)</strong> arriba para probarlo al instante. En todos contra todos a una rueda se generan 4 partidos por fecha durante 7 fechas (28 partidos), sin repetir rival ni hacer jugar a nadie dos veces en la misma jornada. Al cargar resultados, la tabla de posiciones calcula sola puntos (Pts), partidos jugados (PJ), ganados (PG), empatados (PE), perdidos (PP), goles a favor (GF), goles en contra (GC) y diferencia (DG). Si buscas un torneo de un solo día, cambia a <strong>2 grupos con 2 clasificados</strong> (15 partidos) o a <strong>llave eliminatoria</strong> (7 partidos).</p>
+
+        <section class="faq">
+          <h2>Preguntas frecuentes</h2>
+          <details>
+            <summary>¿El generador de fixture es completamente gratis?</summary>
+            <p>Sí. Corre directo en tu navegador, sin crear cuenta ni descargar nada, y guarda tu torneo automáticamente en tu dispositivo mediante localStorage.</p>
+          </details>
+          <details>
+            <summary>¿Cuántos equipos o parejas puedo cargar?</summary>
+            <p>Puedes armar fixtures desde 2 hasta 64 equipos o parejas en liga o eliminación directa, y desde 4 hasta 64 en grupos + eliminatorias.</p>
+          </details>
+          <details>
+            <summary>¿Qué ocurre si la cantidad de equipos es impar?</summary>
+            <p>En todos contra todos, el método del círculo asigna una fecha libre (bye) rotativa para que cada equipo descanse una vez por rueda. En eliminación directa, los primeros cabezas de serie pasan directo a la segunda ronda.</p>
+          </details>
+          <details>
+            <summary>¿Qué criterios de desempate usa la tabla de posiciones?</summary>
+            <p>Suma 3 puntos por triunfo, 1 por empate y 0 por derrota, y desempata en este orden: puntos, victorias, diferencia de gol y goles a favor.</p>
+          </details>
+          <details>
+            <summary>¿Puedo enviar el fixture por WhatsApp o guardarlo en PDF?</summary>
+            <p>Sí. Pulsa <strong>Copiar para WhatsApp</strong> para obtener el texto ordenado de partidos y tabla, o <strong>Imprimir / PDF</strong> para generar una hoja limpia lista para imprimir.</p>
+          </details>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a href="../">Apps</a>
+      <a href="../blog/">Blog</a>
+      <a href="../../termos/">Términos y privacidad</a>
+      <a href="mailto:contato@prancheta.cloud">Contacto</a>
+      <span>© 2026 Prancheta Apps. Todos los derechos reservados.</span>
+    </footer>
+  </body>
+</html>

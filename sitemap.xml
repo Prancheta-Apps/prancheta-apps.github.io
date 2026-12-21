@@ -69,6 +69,30 @@
   <url><loc>https://prancheta.cloud/termos/tabela-de-volei/</loc></url>
   <url><loc>https://prancheta.cloud/termos/prancheta-inscricoes/</loc></url>
   <url><loc>https://prancheta.cloud/termos/caixa-da-pelada/</loc></url>
+  <url>
+    <loc>https://prancheta.cloud/gerador-de-tabela/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/gerador-de-tabela/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/tournament-generator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/generador-de-fixture/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/gerador-de-tabela/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/en/tournament-generator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/gerador-de-tabela/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/tournament-generator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/generador-de-fixture/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/gerador-de-tabela/" />
+  </url>
+  <url>
+    <loc>https://prancheta.cloud/es/generador-de-fixture/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/gerador-de-tabela/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/tournament-generator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/generador-de-fixture/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/gerador-de-tabela/" />
+  </url>
   <!-- blog -->
   <url>
     <loc>https://prancheta.cloud/blog/</loc>
@@ -135,7 +159,7 @@
   </url>
   <url>
     <loc>https://prancheta.cloud/blog/criterios-de-desempate-no-futebol/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/criterios-de-desempate-no-futebol/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/soccer-tiebreaker-rules/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/criterios-de-desempate-en-futbol/" />
@@ -159,7 +183,7 @@
   </url>
   <url>
     <loc>https://prancheta.cloud/blog/futebol-de-botao-como-jogar/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/futebol-de-botao-como-jogar/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/button-football-how-to-play/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/futbol-de-chapas-como-jugar/" />
@@ -167,7 +191,7 @@
   </url>
   <url>
     <loc>https://prancheta.cloud/blog/futebol-de-botao-online/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/futebol-de-botao-online/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/button-football-online/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/futbol-de-chapas-online/" />
@@ -301,7 +325,7 @@
   </url>
   <url>
     <loc>https://prancheta.cloud/en/blog/soccer-tiebreaker-rules/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/criterios-de-desempate-no-futebol/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/soccer-tiebreaker-rules/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/criterios-de-desempate-en-futbol/" />
@@ -325,7 +349,7 @@
   </url>
   <url>
     <loc>https://prancheta.cloud/en/blog/button-football-how-to-play/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/futebol-de-botao-como-jogar/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/button-football-how-to-play/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/futbol-de-chapas-como-jugar/" />
@@ -333,7 +357,7 @@
   </url>
   <url>
     <loc>https://prancheta.cloud/en/blog/button-football-online/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/futebol-de-botao-online/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/button-football-online/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/futbol-de-chapas-online/" />
@@ -460,7 +484,7 @@
   </url>
   <url>
     <loc>https://prancheta.cloud/es/blog/criterios-de-desempate-en-futbol/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/criterios-de-desempate-no-futebol/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/soccer-tiebreaker-rules/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/criterios-de-desempate-en-futbol/" />
@@ -484,7 +508,7 @@
   </url>
   <url>
     <loc>https://prancheta.cloud/es/blog/futbol-de-chapas-como-jugar/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/futebol-de-botao-como-jogar/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/button-football-how-to-play/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/futbol-de-chapas-como-jugar/" />
@@ -492,7 +516,7 @@
   </url>
   <url>
     <loc>https://prancheta.cloud/es/blog/futbol-de-chapas-online/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/blog/futebol-de-botao-online/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/blog/button-football-online/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/blog/futbol-de-chapas-online/" />

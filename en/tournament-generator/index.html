@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b2a3c" />
+    <title>Free Tournament Schedule &amp; Bracket Generator Online</title>
+    <meta name="description" content="Free round robin generator, tournament schedule generator &amp; knockout bracket maker. Supports groups, live standings, byes, WhatsApp copy and clean PDF." />
+    <link rel="canonical" href="https://prancheta.cloud/en/tournament-generator/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://prancheta.cloud/gerador-de-tabela/" />
+    <link rel="alternate" hreflang="en" href="https://prancheta.cloud/en/tournament-generator/" />
+    <link rel="alternate" hreflang="es" href="https://prancheta.cloud/es/generador-de-fixture/" />
+    <link rel="alternate" hreflang="x-default" href="https://prancheta.cloud/gerador-de-tabela/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://prancheta.cloud/en/tournament-generator/" />
+    <meta property="og:title" content="Free Tournament Schedule &amp; Bracket Generator Online" />
+    <meta property="og:description" content="Free round robin generator, tournament schedule generator &amp; knockout bracket maker. Supports groups, live standings, byes, WhatsApp copy and clean PDF." />
+    <meta property="og:image" content="https://prancheta.cloud/assets/og.jpg" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Prancheta Apps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Free Tournament Schedule & Bracket Generator","url":"https://prancheta.cloud/en/tournament-generator/","applicationCategory":"SportsApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","inLanguage":"en","description":"Free online round robin schedule generator, knockout bracket generator and groups + playoffs maker with live standings, automatic byes, WhatsApp text copy and print/PDF export.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","@id":"https://prancheta.cloud/#org","name":"Prancheta Apps","url":"https://prancheta.cloud/","logo":"https://prancheta.cloud/assets/logo.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Prancheta Apps","item":"https://prancheta.cloud/en/"},{"@type":"ListItem","position":2,"name":"Tournament Generator","item":"https://prancheta.cloud/en/tournament-generator/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this tournament schedule generator completely free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It runs directly in your browser with no sign-up, no limits, and saves your tournament locally in your browser using localStorage."}},{"@type":"Question","name":"How many teams or pairs can I add?","acceptedAnswer":{"@type":"Answer","text":"You can generate schedules and brackets for 2 to 64 teams or pairs in round robin, single-elimination knockout, or group stage + knockout formats."}},{"@type":"Question","name":"How are byes handled for odd or non-power-of-2 team counts?","acceptedAnswer":{"@type":"Answer","text":"In round robin, the circle method assigns one bye per round so every team sits out exactly once per leg. In knockout brackets, the tool scales to the next power of 2 and awards byes to the highest seeds automatically."}},{"@type":"Question","name":"How does the standings table break ties?","acceptedAnswer":{"@type":"Answer","text":"Standings update live with 3 points for a win, 1 for a draw, and 0 for a loss, sorting by points, total wins, goal difference, and goals scored."}},{"@type":"Question","name":"Can I share the schedule on WhatsApp or export a PDF?","acceptedAnswer":{"@type":"Answer","text":"Yes. Click Copy for WhatsApp to copy clean formatted fixtures and standings, or click Print / PDF for a clutter-free printable sheet."}}]}]}</script>
+    <link rel="icon" href="../../assets/icone-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="../../assets/icone-192.png" />
+    <link rel="preload" href="../../assets/oswald-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="../../assets/tournament-generator/style.css" />
+    <script type="module" src="../../assets/tournament-generator/ui.mjs"></script>
+  </head>
+  <body>
+    <header class="doc-header">
+      <a class="doc-brand" href="../"><img src="../../assets/logo.png" alt="" width="40" height="40" />Prancheta <span>Apps</span></a>
+      <div class="header-right">
+        <nav class="top-nav" aria-label="Main">
+          <a href="../">Apps</a>
+          <a href="./" aria-current="page">Generator</a>
+          <a href="../blog/">Blog</a>
+        </nav>
+        <label class="lang-picker" aria-label="Language / Idioma">
+          <select onchange="if (this.value) location.href = this.value">
+            <option value="../../gerador-de-tabela/">🇧🇷 Português</option>
+            <option value="" selected>🇬🇧 English</option>
+            <option value="../../es/generador-de-fixture/">🇪🇸 Español</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main class="tg-page">
+      <div class="tg-intro">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › Tournament generator</nav>
+        <h1>Free Tournament Schedule &amp; Bracket Generator</h1>
+        <p class="tg-lead">Build a round robin schedule, knockout bracket, or group stage + playoffs right in your browser—free, no sign-up. Enter scores for live standings, copy for WhatsApp, or print to PDF.</p>
+      </div>
+
+      <div id="generator-app" data-lang="en" data-asset-depth="../../"></div>
+
+      <section class="tg-guide">
+        <h2>How each tournament format works</h2>
+        <p>Picking the right format depends on how many teams enter, how many fields or courts you have, and how long your event lasts. This tournament schedule generator supports the three formats organizers use most:</p>
+        <ul>
+          <li><strong>Round robin generator (league):</strong> every team plays every other team using the standard circle method. Choose single round robin so each pairing happens once, or double round robin (home &amp; away) so every matchup repeats with reversed sides. With an odd number of teams, one team gets a fair <em>bye</em> each round.</li>
+          <li><strong>Knockout bracket generator:</strong> builds a visual single-elimination bracket scaled to the next power of 2 (4, 8, 16, 32, or 64 slots). When entries are not a power of 2, automatic byes go to the top seeds—or check the random draw box to shuffle pairings. Entering match scores automatically advances winners into the next round.</li>
+          <li><strong>Groups + knockout:</strong> splits teams into balanced pools (Group A, B, C…), creates a full round robin inside each group, and generates the playoff bracket with classic cross-seeding (such as <em>1st A vs 2nd B</em> and <em>1st B vs 2nd A</em>).</li>
+        </ul>
+
+        <h2>Formula: how many games in a tournament?</h2>
+        <p>Before booking courts or referees, check how many matches your format requires. With <strong>n</strong> teams:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Format</th><th>Total games formula</th><th>Example with 8 teams</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Single round robin</td><td>n × (n − 1) ÷ 2</td><td>28 games in 7 rounds</td></tr>
+              <tr><td>Double round robin</td><td>n × (n − 1)</td><td>56 games in 14 rounds</td></tr>
+              <tr><td>Single-elimination knockout</td><td>n − 1</td><td>7 games in 3 rounds</td></tr>
+              <tr><td>2 groups of 4 + semis &amp; final</td><td>2 × 6 + 3</td><td>15 games in 5 rounds</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Need to estimate total match time for other team counts? Try our <a href="../blog/how-many-games-in-a-tournament/">tournament game calculator</a> and check our guide to <a href="../blog/soccer-tiebreaker-rules/">football tiebreaker rules</a>.</p>
+
+        <h2>Worked example with 8 teams</h2>
+        <p>Click <strong>Example (8 teams)</strong> above to see it in action. In single round robin, the generator schedules 4 games per round across 7 rounds (28 games total): no team plays twice in the same round, and every pair meets once. Type in scores and the live standings table instantly computes Points (Pts), Played (P), Wins (W), Draws (D), Losses (L), Goals For (GF), Goals Against (GA), and Goal Difference (GD). Short on time? Switch to <strong>2 groups with top 2 advancing</strong> (15 games) or a pure <strong>knockout bracket</strong> (7 games).</p>
+
+        <section class="faq">
+          <h2>Frequently asked questions</h2>
+          <details>
+            <summary>Is this tournament schedule generator completely free?</summary>
+            <p>Yes. It runs 100% in your browser with no account, no paywall, and automatically saves your progress locally via localStorage.</p>
+          </details>
+          <details>
+            <summary>How many teams or pairs can I add?</summary>
+            <p>You can generate schedules for 2 to 64 teams or pairs in round robin or knockout, and 4 to 64 teams in groups + knockout.</p>
+          </details>
+          <details>
+            <summary>How are byes handled for odd or non-power-of-2 team counts?</summary>
+            <p>In round robin, the circle method assigns a rotating bye so every team rests once per leg. In knockout brackets, top seeds receive first-round byes and advance automatically to round two.</p>
+          </details>
+          <details>
+            <summary>How does the standings table break ties?</summary>
+            <p>It awards 3 points for a win, 1 for a draw, and 0 for a loss, then breaks ties by total points, wins, goal difference, and goals scored.</p>
+          </details>
+          <details>
+            <summary>Can I share the fixtures on WhatsApp or save a PDF?</summary>
+            <p>Yes. Use <strong>Copy for WhatsApp</strong> for clean ready-to-paste text, or <strong>Print / PDF</strong> to produce a clean printable sheet without navigation clutter.</p>
+          </details>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a href="../">Apps</a>
+      <a href="../blog/">Blog</a>
+      <a href="../../termos/">Terms and privacy</a>
+      <a href="mailto:contato@prancheta.cloud">Contact</a>
+      <span>© 2026 Prancheta Apps. All rights reserved.</span>
+    </footer>
+  </body>
+</html>
