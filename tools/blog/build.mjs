@@ -537,6 +537,17 @@ for (const code of activeLocales) {
           </div>
           ${ctaButtons}
         </aside>`;
+    const regCta =
+      loc.code === 'pt' && ['beach', 'padel', 'pickleball', 'volei', 'tabela'].includes(p.app)
+        ? `<aside class="cta cta-reg">
+          <img src="${loc.postAssetDepth}assets/icone-192.png" alt="" width="72" height="72" loading="lazy" />
+          <div>
+            <strong>Vai abrir inscrições?</strong>
+            <p>Com o Prancheta Inscrições você cria a página do torneio com categorias, vagas, lista de espera e Pix direto para você. Grátis até 16 inscrições.</p>
+          </div>
+          <a class="button" href="https://inscricoes.prancheta.cloud/?utm_source=blog&amp;utm_campaign=${p.slug}" target="_blank" rel="noopener">Criar página de inscrição</a>
+        </aside>`
+        : '';
     const faq = p.faq?.length
       ? `<section class="faq">
           <h2>${loc.ui.faqTitle}</h2>
@@ -584,7 +595,7 @@ ${related.map((s) => `            <li><a href="../${s}/">${esc(bySlug[s].h1)}</a
         <p class="lead">${p.lead}</p>
         <p class="meta">${loc.ui.by} · <time datetime="${p.date}">${loc.formatDate(p.date)}</time> · ${loc.ui.readMin(p.minutes)}</p>
         ${body}
-        ${cta}
+        ${cta}${regCta ? `\n        ${regCta}` : ''}
         ${faq}
         ${relatedHtml}
       </article>
