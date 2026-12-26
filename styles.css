@@ -152,7 +152,7 @@ h1 span { color: var(--yellow); }
 
 .more a:hover { text-decoration: underline; }
 
-#aovivo { padding-top: 56px; }
+#master { padding-top: 56px; }
 
 .live-card {
   display: grid;
@@ -203,6 +203,8 @@ h1 span { color: var(--yellow); }
   box-shadow: 0 5px 0 var(--line);
 }
 
+.master-card { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+
 .reg-card h2 { margin-top: 12px; }
 
 .reg-card h2::before { display: none; }
@@ -220,7 +222,7 @@ h1 span { color: var(--yellow); }
 .reg-phone img { display: block; width: 100%; height: auto; border-radius: 24px; }
 
 @media (max-width: 860px) {
-  .reg-card { grid-template-columns: minmax(0, 1fr); padding: 22px; }
+  .reg-card, .master-card { grid-template-columns: minmax(0, 1fr); padding: 22px; }
   .reg-phone { transform: none; max-width: 260px; }
 }
 
